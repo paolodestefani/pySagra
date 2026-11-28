@@ -230,6 +230,7 @@ class SortFilterDialog(QDialog):
         super().__init__(parent)
         self.ui = Ui_SortFilterDialog()
         self.ui.setupUi(self)
+        addHelpAction(self, "help/sort_filter_dialog.html")
         # can't be a class variable for translation requirements
         self.ORDERING = [('ASC', _tr('Sort', 'Ascending')),
                          ('DESC', _tr('Sort', 'Descending'))]
@@ -641,7 +642,7 @@ class PrintDialog(QDialog):
         super().__init__(parent)
         self.ui = Ui_PrintDialog()
         self.ui.setupUi(self)
-        addHelpAction(self, "help/print.html")
+        addHelpAction(self, "help/print_dialog.html")
         # can't be a class variable for translation requirements
         self.PDFVERSION = [(QPagedPaintDevice.PdfVersion.PdfVersion_1_4, _tr('Dialog', 'Pdf 1.4')),
                            (QPagedPaintDevice.PdfVersion.PdfVersion_A1b, _tr('Dialog', 'Pdf A-1b')),

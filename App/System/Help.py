@@ -87,7 +87,7 @@ def addHelpAction(widget: QWidget, link: str) -> None:
 def faq(action: QAction, checked: bool = False) -> None:
     "Show FAQ dialog"
     logger.info('Starting faq dialog')
-    dialog = HelpDialog(APPNAME, "help/faq.html", session['mainwin'])
+    dialog = HelpDialog(APPNAME, "help/faq.html", session['mainwin'], home="help/faq.html")
     dialog.show()
     logger.info('Faq dialog shown')
 
@@ -95,8 +95,10 @@ def faq(action: QAction, checked: bool = False) -> None:
 class HelpDialog(QDialog):
     "Dialog showing help content"
 
-    def __init__(self, title: str, source: str, parent: QWidget) -> None:
+    def __init__(self, title: str, source: str, parent: QWidget, home: str = "help/main.html") -> None:
+        "source is the page shown first, home the one of the home button"
         super().__init__(parent)
+        self.home = home
         self.ui = Ui_HelpDialog()
         self.ui.setupUi(self)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
@@ -141,7 +143,7 @@ class HelpDialog(QDialog):
         
     def loadHelpPage(self, page_name: str) -> None:
         """Load a page of the documentation folder of the user language, page_name as
-        "help/login.html" or "help/main.html#gui"; the main page if it doesn't exist.
+        "help/login_dialog.html" or "help/main.html#gui"; the main page if it doesn't exist.
         Links and images are relative to the page, as in a browser"""
         page, _, anchor = page_name.removeprefix('help/').partition('#')
         folder = DOCUMENTATION / session['qlocale'].name()[:2]
@@ -156,8 +158,8 @@ class HelpDialog(QDialog):
         self.ui.textBrowserContent.setSource(url)
 
     def goToCustomHome(self) -> None:
-        "Go to the main help page"
-        self.loadHelpPage('main.html')
+        "Go to the home page: the main help page, or the FAQ for the FAQ"
+        self.loadHelpPage(self.home)
         
     def sliderChangedValue(self, value: int) -> None:
         "Update zoom based on slider"
