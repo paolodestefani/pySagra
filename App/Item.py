@@ -344,6 +344,7 @@ class ItemForm(FormIndexManager):
             self.ui.spinBoxSorting.setEnabled(True)
             self.ui.comboBoxNormalBackgroundColor.setEnabled(True)
             self.ui.comboBoxNormalTextColor.setEnabled(True)
+            self.ui.tableViewPrices.setEnabled(True)
         else:
             self.ui.spinBoxRow.setEnabled(False)
             self.ui.spinBoxColumn.setEnabled(False)
@@ -353,6 +354,7 @@ class ItemForm(FormIndexManager):
             self.ui.spinBoxRow.setValue(0)
             self.ui.spinBoxColumn.setValue(0)
             self.ui.spinBoxSorting.setValue(0)
+            self.ui.tableViewPrices.setEnabled(False)
 
     def salableClicked(self, checked: bool) -> None:
         """Button colors only for salable items, set by the user (clicked, not toggled:
@@ -428,9 +430,15 @@ class ItemForm(FormIndexManager):
         # change: no right to write is checked first, a failed insert clears _new
         if not self.write_perm or not self.model.isEditable:
             return
+        # keep department and item type from the previous item, if any, for the new one
+        dep = self.ui.comboBoxDepartment.currentData()
+        typ = self.ui.comboBoxType.currentData()
         super().new()
         if not self._new:
             return
+        row = self.mapper.currentIndex()
+        self.model.setData(self.model.index(row, itm.DEPARTMENT), dep)
+        self.model.setData(self.model.index(row, itm.TYPE), typ)
         self.ui.lineEditDescription.setFocus()
 
     @scriptMethod

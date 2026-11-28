@@ -1423,7 +1423,7 @@ FROM company.vw_item_availability
 WHERE company_id = system.pa_current_company()
     AND item_type = 'K' 
     AND event_id = %(event)s
-ORDER BY item_description;"""
+ORDER BY department_description,item_description;"""
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, float, str, date, datetime, None = no filter
         self.columns = (("item", _tr('Models', 'Kit ID'), True, 'int'),

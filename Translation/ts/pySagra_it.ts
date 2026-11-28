@@ -1050,112 +1050,112 @@ insieme a questo programma. In caso contrario, consulta
 <context>
     <name>Color</name>
     <message>
-        <location filename="../../App/Common/Gui.py" line="67"/>
+        <location filename="../../App/Common/Gui.py" line="70"/>
         <source>Brown</source>
         <translation>Marrone</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="68"/>
+        <location filename="../../App/Common/Gui.py" line="71"/>
         <source>Dark red</source>
         <translation>Rosso scuro</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="69"/>
+        <location filename="../../App/Common/Gui.py" line="72"/>
         <source>Red</source>
         <translation>Rosso</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="70"/>
+        <location filename="../../App/Common/Gui.py" line="73"/>
         <source>Coral</source>
         <translation>Corallo</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="71"/>
+        <location filename="../../App/Common/Gui.py" line="74"/>
         <source>Orange</source>
         <translation>Arancione</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="72"/>
+        <location filename="../../App/Common/Gui.py" line="75"/>
         <source>Gold</source>
         <translation>Oro</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="73"/>
+        <location filename="../../App/Common/Gui.py" line="76"/>
         <source>Yellow</source>
         <translation>Giallo</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="74"/>
+        <location filename="../../App/Common/Gui.py" line="77"/>
         <source>Dark green</source>
         <translation>Verde scuro</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="75"/>
+        <location filename="../../App/Common/Gui.py" line="78"/>
         <source>Green</source>
         <translation>Verde</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="76"/>
+        <location filename="../../App/Common/Gui.py" line="79"/>
         <source>Green yellow</source>
         <translation>Giallo verde</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="77"/>
+        <location filename="../../App/Common/Gui.py" line="80"/>
         <source>Light green</source>
         <translation>Verde chiaro</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="78"/>
+        <location filename="../../App/Common/Gui.py" line="81"/>
         <source>Dark blue</source>
         <translation>Blu scuro</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="79"/>
+        <location filename="../../App/Common/Gui.py" line="82"/>
         <source>Blue</source>
         <translation>Blu</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="80"/>
+        <location filename="../../App/Common/Gui.py" line="83"/>
         <source>Royal blue</source>
         <translation>Blu reale</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="81"/>
+        <location filename="../../App/Common/Gui.py" line="84"/>
         <source>Sky blue</source>
         <translation>Azzurro cielo</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="82"/>
+        <location filename="../../App/Common/Gui.py" line="85"/>
         <source>Cyan / Aqua</source>
         <translation>Ciano / Acquamarina</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="83"/>
+        <location filename="../../App/Common/Gui.py" line="86"/>
         <source>Magenta / Fuchsia</source>
         <translation>Magenta / Fucsia</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="84"/>
+        <location filename="../../App/Common/Gui.py" line="87"/>
         <source>Purple</source>
         <translation>Viola</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="85"/>
+        <location filename="../../App/Common/Gui.py" line="88"/>
         <source>Black</source>
         <translation>Nero</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="86"/>
+        <location filename="../../App/Common/Gui.py" line="89"/>
         <source>Gray</source>
         <translation>Grigio</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="87"/>
+        <location filename="../../App/Common/Gui.py" line="90"/>
         <source>Light gray</source>
         <translation>Grigio chiaro</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="88"/>
+        <location filename="../../App/Common/Gui.py" line="91"/>
         <source>White</source>
         <translation>Bianco</translation>
     </message>
@@ -1163,17 +1163,17 @@ insieme a questo programma. In caso contrario, consulta
 <context>
     <name>ColorScheme</name>
     <message>
-        <location filename="../../App/Common/Gui.py" line="95"/>
+        <location filename="../../App/Common/Gui.py" line="98"/>
         <source>Light</source>
         <translation>Chiaro</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="96"/>
+        <location filename="../../App/Common/Gui.py" line="99"/>
         <source>Dark</source>
         <translation>Scuro</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="97"/>
+        <location filename="../../App/Common/Gui.py" line="100"/>
         <source>System default</source>
         <translation>Predefinito di sistema</translation>
     </message>
@@ -2255,22 +2255,22 @@ Proseguire ugualmente ?</translation>
 <context>
     <name>IconSet</name>
     <message>
-        <location filename="../../App/Common/Gui.py" line="104"/>
+        <location filename="../../App/Common/Gui.py" line="107"/>
         <source>Oxygen</source>
         <translation>Oxygen</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="105"/>
+        <location filename="../../App/Common/Gui.py" line="108"/>
         <source>Crystal Clear</source>
         <translation>Crystal Clear</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="106"/>
+        <location filename="../../App/Common/Gui.py" line="109"/>
         <source>Fluent UI</source>
         <translation>Fluent UI</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="107"/>
+        <location filename="../../App/Common/Gui.py" line="110"/>
         <source>Flatwoken</source>
         <translation>Flatwoken</translation>
     </message>
@@ -8151,22 +8151,22 @@ Devo procedere comunque?</translation>
 <context>
     <name>TabPosition</name>
     <message>
-        <location filename="../../App/Common/Gui.py" line="125"/>
+        <location filename="../../App/Common/Gui.py" line="128"/>
         <source>Tabs above the pages</source>
         <translation>Schede sopra le pagine</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="126"/>
+        <location filename="../../App/Common/Gui.py" line="129"/>
         <source>Tabs below the pages</source>
         <translation>Schede sotto le pagine</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="127"/>
+        <location filename="../../App/Common/Gui.py" line="130"/>
         <source>Tabs to the left of the pages</source>
         <translation>Schede a sinistra delle pagine</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="128"/>
+        <location filename="../../App/Common/Gui.py" line="131"/>
         <source>Tabs to the right of the pages</source>
         <translation>Schede a destra delle pagine</translation>
     </message>
@@ -8174,27 +8174,27 @@ Devo procedere comunque?</translation>
 <context>
     <name>ToolButtonStyle</name>
     <message>
-        <location filename="../../App/Common/Gui.py" line="114"/>
+        <location filename="../../App/Common/Gui.py" line="117"/>
         <source>Icon only</source>
         <translation>Solo icone</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="115"/>
+        <location filename="../../App/Common/Gui.py" line="118"/>
         <source>Text only</source>
         <translation>Solo testo</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="116"/>
+        <location filename="../../App/Common/Gui.py" line="119"/>
         <source>Text beside icon</source>
         <translation>Testo accanto all&apos;icona</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="117"/>
+        <location filename="../../App/Common/Gui.py" line="120"/>
         <source>Text under icon</source>
         <translation>Testo sotto l&apos;icona</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Gui.py" line="118"/>
+        <location filename="../../App/Common/Gui.py" line="121"/>
         <source>Follow style</source>
         <translation>Segue lo stile</translation>
     </message>

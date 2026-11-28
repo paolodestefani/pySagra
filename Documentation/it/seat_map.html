@@ -7,7 +7,7 @@
     <p>La mappa dei tavoli contiene i tavoli della sala e la loro posizione. Se nelle <a href="settings_dialog.html" title="Impostazioni"><i>Impostazioni</i></a>
     &egrave; attiva l'opzione <i>Utilizza la lista dei tavoli</i>, nella finestra degli ordini il tavolo si sceglie
     con un clic sulla mappa invece di scriverlo.</p>
-    <p><img src="img/seat_map.png" /></p>
+    <p><img src="img/seat_map_edit.png"/></p>
     <p>Impostazioni dei tavoli:</p>
     <ul>
       <li><i>Codice tavolo</i>: il nome del tavolo, quello che si scrive nell'ordine. Due tavoli non possono avere lo stesso codice.</li>
@@ -17,20 +17,23 @@
       <li><i>Obsoleto</i>: il tavolo non si usa pi&ugrave; e non compare nella mappa.</li>
     </ul>
     <h2>Generare i tavoli</h2>
-    <p>Con <i>Genera numeri dei tavoli</i> si crea in un colpo solo un blocco di tavoli:</p>
+    <p>Cliccando su <i>Genera numeri dei tavoli</i> &egrave; possibile creare un blocco di tavoli:</p>
     <ul>
-      <li><i>Riga di inizio</i>, <i>Righe</i> e <i>Colonne</i>: dove comincia il blocco e quanto &egrave; grande.</li>
-      <li><i>Codice tavolo</i>: il codice &egrave; fatto da <i>Prefisso</i>, numero di riga e numero di colonna
-      (<i>riga + colonna</i>) oppure il contrario (<i>colonna + riga</i>), e <i>Suffisso</i>.
-      <i>Riempimento riga</i> e <i>Riempimento colonna</i> aggiungono zeri davanti ai numeri, per esempio 01 invece di 1.</li>
-      <li><i>Colore tasto</i>: i colori dei tavoli generati. Con <i>Cambia il colore di sfondo al cambio di riga/colonna</i>
-      ogni riga, o colonna, prende uno dei dieci colori dei pulsanti colorati, che si possono cambiare con un clic.</li>
+      <li><i>Posizione e numero del tavolo</i>: determina da dove comincia (<i>Riga di inizio</i>) e da quante <i>Righe</i> e <i>Colonne</i> &egrave; composto il blocco</li>
+      <li><i>Codice tavolo</i>: il codice &egrave; fatto da <i>Prefisso</i> + numero di riga e numero di colonna (<i>riga + colonna</i>) oppure il contrario (<i>colonna + riga</i>) + <i>Suffisso</i>; <i>Riempimento riga</i> e <i>Riempimento colonna</i> aggiungono zeri davanti ai numeri, per esempio 01 invece di 1</li>
+      <li><i>Colore tasto</i>: i colori dei tavoli generati. Con <i>Cambia il colore di sfondo al cambio di riga/colonna</i> ogni riga, o colonna, prende uno dei dieci colori dei pulsanti colorati, cliccando sui pulsanti si pu&ograve; impostare il colore</li>
     </ul>
     <p>I tavoli generati si aggiungono a quelli che ci sono e vanno salvati. <i>Cancella tutto</i> elimina tutti i tavoli dell'azienda.</p>
     <h2>Geometria e anteprima</h2>
-    <p><i>Geometria di base</i> imposta righe, colonne e spaziatura della mappa nella finestra degli ordini; <i>Misura minima</i>
-    &egrave; la misura delle celle vuote nell'anteprima. <i>Anteprima</i> mostra la mappa come apparir&agrave; e salva la geometria;
-    <i>Modifica</i> torna all'elenco dei tavoli.</p>
+    <p><i>Geometria di base</i> imposta righe, colonne e spaziatura della mappa nella finestra dell'inserimento ordini e dell'anteprima; <i>Misura minima</i>
+    &egrave; la misura minima delle celle, se il numero di celle da visualizzare &egrave; elevato invece di ridurre la dimensione di una cella sotto il minimo
+    scorre l'area disponibile per l'anteprima o lista dei tavoli dell'inserimento ordini.</p>
+    <p>Tramite <i>Passa a</i>:</p>
+    <ul>
+    	<li><i>Anteprima</i>: mostra la mappa come apparir&agrave; e salva la geometria, vale anche per l'inserimento ordini</li>
+    	<li><i>Modifica</i>: torna all'elenco dei tavoli in modalit&agrave; modifica</p>
+    </ul>
+    <p><img src="img/seat_map_preview.png"/></p>
     <br>
 	<p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
