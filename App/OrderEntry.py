@@ -168,12 +168,13 @@ class ChooseVariantDialog(QDialog):
     Dialog for item variants selection utilizing integer calculations
     """
     
-    def __init__(self, parent: QWidget, item: str, variants: list, decimals) -> None:
+    def __init__(self, parent: QWidget, item: str, variants: list, decimals, quantity: int = 1) -> None:
         super().__init__(parent)
         self._decimals = decimals
         self.ui = Ui_ChooseVariantsDialog()
         self.ui.setupUi(self)
         self.setWindowTitle(item)
+        self.ui.spinBoxQuantity.setValue(quantity)   # the quantity chosen with the 1/5/10 buttons
         self.ui.doubleSpinBoxPriceDelta.setDecimals(decimals)
         
         # Initialize button group to track variant checkboxes
@@ -870,7 +871,8 @@ class BaseOrderDialog(QDialog):
                     variants = [(vd,
                                  int(round(float(pd) * self._price_factor))
                                  ) for vd, pd in get_variants(btn.id)]
-                    dlg = ChooseVariantDialog(self, item_description, variants, self.setting['price_decimal_places'])
+                    quantity = int(self.ui.buttonGroupQuantity.checkedButton().text())
+                    dlg = ChooseVariantDialog(self, item_description, variants, self.setting['price_decimal_places'], quantity)
                     rv = dlg.exec()
                     if rv:
                         ivars, iqty, variant_price = dlg.getVariants()
