@@ -51,6 +51,7 @@ from App.Database.Order import update_order_header_department_status
 from App.Database.Order import set_order_as_processed
 from App.Database.Order import set_order_as_unprocessed
 from App.Database.Models import OrderStatusModel
+from App.Database.Settings import Settings
 from App.Widget.Form import FormViewManager
 from App.Widget.Delegate import GenericDelegate
 from App.Widget.Delegate import RelationDelegate
@@ -142,6 +143,17 @@ def orderProgress(action: QAction, checked: bool = False) -> None:
                             _tr('MessageDialog', "Warning"),
                             _tr('OrderProgress', 'No event available, for order progress '
                                 'is necessary to setup an event for the current date'))
+        return
+    # without the order progress the orders are processed when they are saved: nothing to follow here
+    with gui_exception_context(mw, _tr('OrderProgress', 'Reading the settings')) as outcome:
+        managed = Settings()['manage_order_progress']
+    if not outcome.ok:
+        return
+    if not managed:
+        QMessageBox.warning(mw,
+                            _tr('MessageDialog', "Warning"),
+                            _tr('OrderProgress', 'Order progress is not managed, to use it check '
+                                '"Order progress management" in the settings'))
         return
     opf = OrderProgressForm(mw, title, auth)
     opf.reload()
