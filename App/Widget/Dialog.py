@@ -646,7 +646,8 @@ class PrintDialog(QDialog):
         # can't be a class variable for translation requirements
         self.PDFVERSION = [(QPagedPaintDevice.PdfVersion.PdfVersion_1_4, _tr('Dialog', 'Pdf 1.4')),
                            (QPagedPaintDevice.PdfVersion.PdfVersion_A1b, _tr('Dialog', 'Pdf A-1b')),
-                           (QPagedPaintDevice.PdfVersion.PdfVersion_1_6, _tr('Dialog', 'Pdf 1.6'))]
+                           (QPagedPaintDevice.PdfVersion.PdfVersion_1_6, _tr('Dialog', 'Pdf 1.6')),
+                           (QPagedPaintDevice.PdfVersion.PdfVersion_X4, _tr('Dialog', 'Pdf X-4'))]
 
         self.l10n = l10n or session['l10n']
         self.reportClass = reportClass
