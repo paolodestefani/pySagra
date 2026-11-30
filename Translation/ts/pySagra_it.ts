@@ -398,10 +398,6 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/System/Action.py" line="371"/>
-        <source>Chenge view</source>
-        <translation>Cambia visualizzazione</translation>
-    </message>
-    <message>
         <location filename="../../App/System/Action.py" line="376"/>
         <location filename="../../App/System/Action.py" line="377"/>
         <location filename="../../App/System/Action.py" line="378"/>
@@ -1687,70 +1683,75 @@ Proseguire ugualmente ?</translation>
         <translation>Impossibile caricare il file {}</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="448"/>
+        <location filename="../../App/Widget/Dialog.py" line="449"/>
         <source>New customization saved</source>
         <translation>Nuova personalizzazione salvata</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="508"/>
-        <location filename="../../App/Widget/Dialog.py" line="994"/>
+        <location filename="../../App/Widget/Dialog.py" line="509"/>
+        <location filename="../../App/Widget/Dialog.py" line="996"/>
         <source>Current adaptation set as default for current user</source>
         <translation>Adattamento corrente impostato come predefinito per l&apos;utente corrente</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="521"/>
-        <location filename="../../App/Widget/Dialog.py" line="1007"/>
+        <location filename="../../App/Widget/Dialog.py" line="522"/>
+        <location filename="../../App/Widget/Dialog.py" line="1009"/>
         <source>Current adaptation set as default for class</source>
         <translation>Adattamento corrente impostato come predefinito per la classe</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1121"/>
+        <location filename="../../App/Widget/Dialog.py" line="650"/>
+        <source>Pdf X-4</source>
+        <translation>Pdf X-4</translation>
+    </message>
+    <message>
+        <location filename="../../App/Widget/Dialog.py" line="1123"/>
         <source>Export directory not set</source>
         <translation>Directory di export non impostata</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1125"/>
+        <location filename="../../App/Widget/Dialog.py" line="1127"/>
         <source>File name not set</source>
         <translation>Nome file non impostato</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1131"/>
+        <location filename="../../App/Widget/Dialog.py" line="1133"/>
         <source>Export directory does not exist</source>
         <translation>La directory di Export non esiste</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1147"/>
+        <location filename="../../App/Widget/Dialog.py" line="1149"/>
         <source>File {} exists, overwrite ?</source>
         <translation>IL file {} è già presente, sovrascrivo ?</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1178"/>
+        <location filename="../../App/Widget/Dialog.py" line="1180"/>
         <source>Unable to open default PDF viewer</source>
         <translation>Impossibile aprire il visualizzatore PDF predefinito</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1184"/>
+        <location filename="../../App/Widget/Dialog.py" line="1186"/>
         <source>PDF file created successfully</source>
         <translation>Il file PDF è stato creato correttamente</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1191"/>
+        <location filename="../../App/Widget/Dialog.py" line="1193"/>
         <source>Select export directory</source>
         <translation>Selezionare la directory di destinazione</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1219"/>
+        <location filename="../../App/Widget/Dialog.py" line="1221"/>
         <source>Select a date:</source>
         <translation>Selezionare una data:</translation>
     </message>
     <message>
         <location filename="../../App/Report/Order.py" line="140"/>
-        <location filename="../../App/Widget/Dialog.py" line="1066"/>
+        <location filename="../../App/Widget/Dialog.py" line="1068"/>
         <source>Print preview</source>
         <translation>Anteprima di stampa</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="646"/>
+        <location filename="../../App/Widget/Dialog.py" line="647"/>
         <source>Pdf 1.4</source>
         <translation>Pdf 1.4</translation>
     </message>
@@ -1765,62 +1766,62 @@ Proseguire ugualmente ?</translation>
         <translation>Errore critico non identificato</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="413"/>
+        <location filename="../../App/Widget/Dialog.py" line="414"/>
         <source>Current adaptation was updated</source>
         <translation>La personalizzazione corrente è stata aggiornata</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="479"/>
+        <location filename="../../App/Widget/Dialog.py" line="480"/>
         <source>Current adaptation deleted</source>
         <translation>La personalizzazione corente è stata cancellata</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="647"/>
+        <location filename="../../App/Widget/Dialog.py" line="648"/>
         <source>Pdf A-1b</source>
         <translation>Pdf A-1b</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="648"/>
+        <location filename="../../App/Widget/Dialog.py" line="649"/>
         <source>Pdf 1.6</source>
         <translation>Pdf 1.6</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="492"/>
+        <location filename="../../App/Widget/Dialog.py" line="493"/>
         <source>Current customization sorting updated</source>
         <translation>Ordinamento della personalizzazione corrente aggiornato</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="721"/>
+        <location filename="../../App/Widget/Dialog.py" line="723"/>
         <source>No report available</source>
         <translation>Nessun report disponibile</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="853"/>
+        <location filename="../../App/Widget/Dialog.py" line="855"/>
         <source>Adaptation saved</source>
         <translation>Personalizzazione salvata</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="874"/>
+        <location filename="../../App/Widget/Dialog.py" line="876"/>
         <source>Adaptation deleted</source>
         <translation>Personalizzazione cancellata</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="887"/>
+        <location filename="../../App/Widget/Dialog.py" line="889"/>
         <source>You must fill all the parameters of a new adaptation</source>
         <translation>E&apos; necessario compilare tutti i parametri della nuova personalizzazione</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="895"/>
+        <location filename="../../App/Widget/Dialog.py" line="897"/>
         <source>New adaptation &apos;{}&apos; created</source>
         <translation>La nuova personalizzazione &apos;{}&apos; è stata creata</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="974"/>
+        <location filename="../../App/Widget/Dialog.py" line="976"/>
         <source>Current adaptation sorting updated</source>
         <translation>L&apos;ordinamento della personalizzazione corrente è stato aggiornato</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1048"/>
+        <location filename="../../App/Widget/Dialog.py" line="1050"/>
         <source>No data to render</source>
         <translation>Nessun dato da stampare</translation>
     </message>
@@ -2174,19 +2175,19 @@ Proseguire ugualmente ?</translation>
 <context>
     <name>Help</name>
     <message>
-        <location filename="../../App/System/Help.py" line="188"/>
+        <location filename="../../App/System/Help.py" line="190"/>
         <location filename="../../App/System/Report.py" line="180"/>
         <source>Warning</source>
         <translation>Avviso</translation>
     </message>
     <message>
-        <location filename="../../App/System/Help.py" line="189"/>
+        <location filename="../../App/System/Help.py" line="191"/>
         <location filename="../../App/System/Report.py" line="181"/>
         <source>Text not found</source>
         <translation>Testo non trovato</translation>
     </message>
     <message>
-        <location filename="../../App/System/Help.py" line="130"/>
+        <location filename="../../App/System/Help.py" line="132"/>
         <source>Find</source>
         <translation>Trova</translation>
     </message>
@@ -2196,7 +2197,7 @@ Proseguire ugualmente ?</translation>
         <translation>Aiuto</translation>
     </message>
     <message>
-        <location filename="../../App/System/Help.py" line="177"/>
+        <location filename="../../App/System/Help.py" line="179"/>
         <source>Print preview of</source>
         <translation>Anteprima di stampa di</translation>
     </message>
@@ -2382,22 +2383,22 @@ Proseguire ugualmente ?</translation>
         <translation>Un menu deve trovarsi all&apos;interno di un reparto menu, e un reparto menu può contenere esclusivamente menu</translation>
     </message>
     <message>
-        <location filename="../../App/Item.py" line="440"/>
+        <location filename="../../App/Item.py" line="448"/>
         <source>The description field is mandatory</source>
         <translation>Il campo descrizione è obbligatorio</translation>
     </message>
     <message>
-        <location filename="../../App/Item.py" line="441"/>
+        <location filename="../../App/Item.py" line="449"/>
         <source>The customer description field is mandatory</source>
         <translation>Il campo descrizione cliente è obbligatorio</translation>
     </message>
     <message>
-        <location filename="../../App/Item.py" line="449"/>
+        <location filename="../../App/Item.py" line="457"/>
         <source>The department field is mandatory</source>
         <translation>Il campo reparto è obbligatorio</translation>
     </message>
     <message>
-        <location filename="../../App/Item.py" line="458"/>
+        <location filename="../../App/Item.py" line="466"/>
         <source>Delete this item ?</source>
         <translation>Cancello questo articolo ?</translation>
     </message>
@@ -2871,12 +2872,12 @@ Proseguire ugualmente ?</translation>
     <message>
         <location filename="../../App/Common/ExceptionHandler.py" line="203"/>
         <location filename="../../App/Event.py" line="206"/>
-        <location filename="../../App/OrderEntry.py" line="1097"/>
-        <location filename="../../App/OrderEntry.py" line="1110"/>
-        <location filename="../../App/OrderEntry.py" line="1134"/>
-        <location filename="../../App/OrderEntry.py" line="1139"/>
-        <location filename="../../App/OrderEntry.py" line="1146"/>
-        <location filename="../../App/OrderEntry.py" line="1158"/>
+        <location filename="../../App/OrderEntry.py" line="1099"/>
+        <location filename="../../App/OrderEntry.py" line="1112"/>
+        <location filename="../../App/OrderEntry.py" line="1136"/>
+        <location filename="../../App/OrderEntry.py" line="1141"/>
+        <location filename="../../App/OrderEntry.py" line="1148"/>
+        <location filename="../../App/OrderEntry.py" line="1160"/>
         <location filename="../../App/System/Company.py" line="232"/>
         <location filename="../../App/System/MainWindow.py" line="574"/>
         <location filename="../../App/System/User.py" line="376"/>
@@ -2912,27 +2913,28 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Inventory.py" line="90"/>
         <location filename="../../App/Inventory.py" line="184"/>
         <location filename="../../App/Item.py" line="183"/>
-        <location filename="../../App/Item.py" line="443"/>
-        <location filename="../../App/Item.py" line="448"/>
+        <location filename="../../App/Item.py" line="451"/>
+        <location filename="../../App/Item.py" line="456"/>
         <location filename="../../App/OrderArchive.py" line="194"/>
         <location filename="../../App/OrderedDelivered.py" line="84"/>
         <location filename="../../App/OrderedDelivered.py" line="162"/>
         <location filename="../../App/OrderedDelivered.py" line="168"/>
         <location filename="../../App/OrderEntry.py" line="121"/>
         <location filename="../../App/OrderEntry.py" line="127"/>
-        <location filename="../../App/OrderEntry.py" line="396"/>
-        <location filename="../../App/OrderEntry.py" line="463"/>
-        <location filename="../../App/OrderEntry.py" line="497"/>
-        <location filename="../../App/OrderEntry.py" line="1177"/>
-        <location filename="../../App/OrderEntry.py" line="1255"/>
-        <location filename="../../App/OrderEntry.py" line="1263"/>
-        <location filename="../../App/OrderEntry.py" line="1329"/>
+        <location filename="../../App/OrderEntry.py" line="397"/>
+        <location filename="../../App/OrderEntry.py" line="464"/>
+        <location filename="../../App/OrderEntry.py" line="498"/>
+        <location filename="../../App/OrderEntry.py" line="1179"/>
+        <location filename="../../App/OrderEntry.py" line="1257"/>
+        <location filename="../../App/OrderEntry.py" line="1265"/>
+        <location filename="../../App/OrderEntry.py" line="1331"/>
         <location filename="../../App/OrderNumbering.py" line="82"/>
         <location filename="../../App/OrderPrintSettings.py" line="106"/>
         <location filename="../../App/OrderPrintSettings.py" line="166"/>
-        <location filename="../../App/OrderProgress.py" line="136"/>
-        <location filename="../../App/OrderProgress.py" line="142"/>
-        <location filename="../../App/OrderProgress.py" line="273"/>
+        <location filename="../../App/OrderProgress.py" line="137"/>
+        <location filename="../../App/OrderProgress.py" line="143"/>
+        <location filename="../../App/OrderProgress.py" line="154"/>
+        <location filename="../../App/OrderProgress.py" line="285"/>
         <location filename="../../App/PriceList.py" line="99"/>
         <location filename="../../App/PriceList.py" line="164"/>
         <location filename="../../App/SalesSummary.py" line="99"/>
@@ -2974,13 +2976,13 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/UpdateWOS.py" line="114"/>
         <location filename="../../App/UpdateWOS.py" line="123"/>
         <location filename="../../App/Widget/Dialog.py" line="176"/>
-        <location filename="../../App/Widget/Dialog.py" line="464"/>
-        <location filename="../../App/Widget/Dialog.py" line="860"/>
-        <location filename="../../App/Widget/Dialog.py" line="886"/>
-        <location filename="../../App/Widget/Dialog.py" line="1121"/>
-        <location filename="../../App/Widget/Dialog.py" line="1125"/>
-        <location filename="../../App/Widget/Dialog.py" line="1131"/>
-        <location filename="../../App/Widget/Dialog.py" line="1177"/>
+        <location filename="../../App/Widget/Dialog.py" line="465"/>
+        <location filename="../../App/Widget/Dialog.py" line="862"/>
+        <location filename="../../App/Widget/Dialog.py" line="888"/>
+        <location filename="../../App/Widget/Dialog.py" line="1123"/>
+        <location filename="../../App/Widget/Dialog.py" line="1127"/>
+        <location filename="../../App/Widget/Dialog.py" line="1133"/>
+        <location filename="../../App/Widget/Dialog.py" line="1179"/>
         <location filename="../../App/Widget/View.py" line="503"/>
         <location filename="../../App/Widget/View.py" line="535"/>
         <location filename="../../App/Widget/View.py" line="561"/>
@@ -3027,21 +3029,21 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Tools.py" line="314"/>
         <location filename="../../App/Tools.py" line="332"/>
         <location filename="../../App/UpdateWOS.py" line="163"/>
-        <location filename="../../App/Widget/Dialog.py" line="412"/>
-        <location filename="../../App/Widget/Dialog.py" line="447"/>
-        <location filename="../../App/Widget/Dialog.py" line="478"/>
-        <location filename="../../App/Widget/Dialog.py" line="491"/>
-        <location filename="../../App/Widget/Dialog.py" line="507"/>
-        <location filename="../../App/Widget/Dialog.py" line="520"/>
-        <location filename="../../App/Widget/Dialog.py" line="720"/>
-        <location filename="../../App/Widget/Dialog.py" line="852"/>
-        <location filename="../../App/Widget/Dialog.py" line="873"/>
-        <location filename="../../App/Widget/Dialog.py" line="894"/>
-        <location filename="../../App/Widget/Dialog.py" line="973"/>
-        <location filename="../../App/Widget/Dialog.py" line="993"/>
-        <location filename="../../App/Widget/Dialog.py" line="1006"/>
-        <location filename="../../App/Widget/Dialog.py" line="1047"/>
-        <location filename="../../App/Widget/Dialog.py" line="1183"/>
+        <location filename="../../App/Widget/Dialog.py" line="413"/>
+        <location filename="../../App/Widget/Dialog.py" line="448"/>
+        <location filename="../../App/Widget/Dialog.py" line="479"/>
+        <location filename="../../App/Widget/Dialog.py" line="492"/>
+        <location filename="../../App/Widget/Dialog.py" line="508"/>
+        <location filename="../../App/Widget/Dialog.py" line="521"/>
+        <location filename="../../App/Widget/Dialog.py" line="722"/>
+        <location filename="../../App/Widget/Dialog.py" line="854"/>
+        <location filename="../../App/Widget/Dialog.py" line="875"/>
+        <location filename="../../App/Widget/Dialog.py" line="896"/>
+        <location filename="../../App/Widget/Dialog.py" line="975"/>
+        <location filename="../../App/Widget/Dialog.py" line="995"/>
+        <location filename="../../App/Widget/Dialog.py" line="1008"/>
+        <location filename="../../App/Widget/Dialog.py" line="1049"/>
+        <location filename="../../App/Widget/Dialog.py" line="1185"/>
         <location filename="../../App/Widget/View.py" line="455"/>
         <location filename="../../App/Widget/View.py" line="523"/>
         <location filename="../../App/Widget/View.py" line="549"/>
@@ -3052,20 +3054,20 @@ Proseguire ugualmente ?</translation>
     <message>
         <location filename="../../App/Event.py" line="259"/>
         <location filename="../../App/Event.py" line="276"/>
-        <location filename="../../App/Item.py" line="460"/>
+        <location filename="../../App/Item.py" line="468"/>
         <location filename="../../App/OrderArchive.py" line="325"/>
-        <location filename="../../App/OrderEntry.py" line="508"/>
-        <location filename="../../App/OrderEntry.py" line="1274"/>
-        <location filename="../../App/OrderEntry.py" line="1287"/>
-        <location filename="../../App/OrderEntry.py" line="1300"/>
-        <location filename="../../App/OrderEntry.py" line="1320"/>
-        <location filename="../../App/OrderEntry.py" line="1383"/>
-        <location filename="../../App/OrderEntry.py" line="1428"/>
+        <location filename="../../App/OrderEntry.py" line="509"/>
+        <location filename="../../App/OrderEntry.py" line="1276"/>
+        <location filename="../../App/OrderEntry.py" line="1289"/>
+        <location filename="../../App/OrderEntry.py" line="1302"/>
+        <location filename="../../App/OrderEntry.py" line="1322"/>
+        <location filename="../../App/OrderEntry.py" line="1385"/>
+        <location filename="../../App/OrderEntry.py" line="1430"/>
         <location filename="../../App/OrderPrintSettings.py" line="171"/>
-        <location filename="../../App/OrderProgress.py" line="284"/>
-        <location filename="../../App/OrderProgress.py" line="348"/>
-        <location filename="../../App/OrderProgress.py" line="372"/>
-        <location filename="../../App/OrderProgress.py" line="390"/>
+        <location filename="../../App/OrderProgress.py" line="296"/>
+        <location filename="../../App/OrderProgress.py" line="360"/>
+        <location filename="../../App/OrderProgress.py" line="384"/>
+        <location filename="../../App/OrderProgress.py" line="402"/>
         <location filename="../../App/PriceList.py" line="183"/>
         <location filename="../../App/SeatMap.py" line="182"/>
         <location filename="../../App/SeatMap.py" line="196"/>
@@ -3091,9 +3093,9 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/System/User.py" line="289"/>
         <location filename="../../App/Tools.py" line="259"/>
         <location filename="../../App/Tools.py" line="318"/>
-        <location filename="../../App/Widget/Dialog.py" line="468"/>
-        <location filename="../../App/Widget/Dialog.py" line="864"/>
-        <location filename="../../App/Widget/Dialog.py" line="1146"/>
+        <location filename="../../App/Widget/Dialog.py" line="469"/>
+        <location filename="../../App/Widget/Dialog.py" line="866"/>
+        <location filename="../../App/Widget/Dialog.py" line="1148"/>
         <location filename="../../App/Widget/Form.py" line="307"/>
         <location filename="../../App/Widget/View.py" line="509"/>
         <location filename="../../App/Widget/View.py" line="661"/>
@@ -5183,224 +5185,224 @@ Proseguire ugualmente ?</translation>
         <translation>Nessun evento disponibile, per inserire ordini è necessario impostare un evento per la data corrente</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="268"/>
+        <location filename="../../App/OrderEntry.py" line="269"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="269"/>
+        <location filename="../../App/OrderEntry.py" line="270"/>
         <source>Variants</source>
         <translation>Varianti</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="270"/>
+        <location filename="../../App/OrderEntry.py" line="271"/>
         <source>Item</source>
         <translation>Articolo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="271"/>
+        <location filename="../../App/OrderEntry.py" line="272"/>
         <source>Quantity</source>
         <translation>Quantità</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="272"/>
+        <location filename="../../App/OrderEntry.py" line="273"/>
         <source>Price</source>
         <translation>Prezzo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="273"/>
+        <location filename="../../App/OrderEntry.py" line="274"/>
         <source>Amount</source>
         <translation>Importo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="319"/>
+        <location filename="../../App/OrderEntry.py" line="320"/>
         <source>Change Event and date</source>
         <translation>Cambia evento e data</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="325"/>
+        <location filename="../../App/OrderEntry.py" line="326"/>
         <source>Set focus on web order input</source>
         <translation>Imposta il focus sull&apos;imput dell&apos;ordine web</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="365"/>
+        <location filename="../../App/OrderEntry.py" line="366"/>
         <source>cash desk name to set</source>
         <translation>nome cassa da impostare</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="381"/>
+        <location filename="../../App/OrderEntry.py" line="382"/>
         <source>Select the date for event selection:</source>
         <translation>Selezionare la data per la selezione dell&apos;evento:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="437"/>
+        <location filename="../../App/OrderEntry.py" line="438"/>
         <source>Warning: No order inserted since {} seconds.
 It is recommended to update the window data, Update it now ?</source>
         <translation>Attenzione: non è stato inserito nessun ordine da {} secondi
 Si consiglia di aggiornare i dati della finestra. Aggiorno adesso ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="441"/>
+        <location filename="../../App/OrderEntry.py" line="442"/>
         <source>Question</source>
         <translation>Richiesta</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="461"/>
+        <location filename="../../App/OrderEntry.py" line="462"/>
         <source>Warning: the number of covers is greater than {}</source>
         <translation>Attenzione: il numero di coperti è maggiore di {}</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="482"/>
+        <location filename="../../App/OrderEntry.py" line="483"/>
         <source>Order</source>
         <translation>Ordine</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="480"/>
+        <location filename="../../App/OrderEntry.py" line="481"/>
         <source>Tables</source>
         <translation>Tavoli</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="370"/>
+        <location filename="../../App/OrderEntry.py" line="371"/>
         <source>Company: {} User: {} Event: {} Cash Desk: {}  [Press ESC to quit, {} for help]</source>
         <translation>Azienda: {} Utente: {} Evento: {} Cassa: {}  [Premere ESC per uscire, {} per aiuto]</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="397"/>
+        <location filename="../../App/OrderEntry.py" line="398"/>
         <source>No event for the selected date, the current event is kept</source>
         <translation>Non esiste un evento per la data selezionata, viene mantenuto l&apos;evento corrente</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="498"/>
+        <location filename="../../App/OrderEntry.py" line="499"/>
         <source>No event available. For order entry it is necessary to setup an event for the current date.</source>
         <translation>Nessun evento disponibile. Per inserire un ordine è necessario impostare un evento per la data odierna.</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="509"/>
+        <location filename="../../App/OrderEntry.py" line="510"/>
         <source>There are items already entered, the item list will be cleared. Proceed anyway ?</source>
         <translation>Sono già presenti degli articoli, l&apos;elenco verrà cancellato. Procedere comunque?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="558"/>
+        <location filename="../../App/OrderEntry.py" line="559"/>
         <source>Loading tables from database</source>
         <translation>Caricamento dei tavoli dal database</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="652"/>
+        <location filename="../../App/OrderEntry.py" line="653"/>
         <source>Loading items from database</source>
         <translation>Caricamento degli articoli dal database</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="668"/>
+        <location filename="../../App/OrderEntry.py" line="669"/>
         <source>Item &apos;{}&apos; lacks layout position settings, will not be created.</source>
         <translation>l&apos;articolo &apos;{}&apos; manca dell&apos;impostazione della posizione, non verrà creato.</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="670"/>
-        <location filename="../../App/OrderEntry.py" line="898"/>
+        <location filename="../../App/OrderEntry.py" line="671"/>
+        <location filename="../../App/OrderEntry.py" line="900"/>
         <source>Warning</source>
         <translation>Avviso</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="862"/>
+        <location filename="../../App/OrderEntry.py" line="863"/>
         <source>Any button must have an ID</source>
         <translation>Tutti i pulsanti devono avere un ID</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="898"/>
+        <location filename="../../App/OrderEntry.py" line="900"/>
         <source>Not enough stock available.</source>
         <translation>Giacenza non disponibile.</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1053"/>
+        <location filename="../../App/OrderEntry.py" line="1055"/>
         <source>Department note</source>
         <translation>Nota del reparto</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1054"/>
+        <location filename="../../App/OrderEntry.py" line="1056"/>
         <source>Message text for {}</source>
         <translation>Messaggio per {}</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1096"/>
+        <location filename="../../App/OrderEntry.py" line="1098"/>
         <source>Unrecognized QRC structure:</source>
         <translation>Struttura del QRC non riconosciuta:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1103"/>
+        <location filename="../../App/OrderEntry.py" line="1105"/>
         <source>Unrecognized QRC format:</source>
         <translation>Formato del QRC non riconosciuto:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1105"/>
+        <location filename="../../App/OrderEntry.py" line="1107"/>
         <source>Unrecognized delivery option:</source>
         <translation>Opzione di consegna non riconosciuta:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1107"/>
+        <location filename="../../App/OrderEntry.py" line="1109"/>
         <source>Unrecognized covers number:</source>
         <translation>Numero di coperti non coerente:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1109"/>
+        <location filename="../../App/OrderEntry.py" line="1111"/>
         <source>Unrecognized parameters:</source>
         <translation>Parametri non riconosciuti:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1133"/>
+        <location filename="../../App/OrderEntry.py" line="1135"/>
         <source>Unrecognized item id:</source>
         <translation>Articolo non riconosciuto:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1138"/>
+        <location filename="../../App/OrderEntry.py" line="1140"/>
         <source>Unrecognized quantity:</source>
         <translation>Quantità non coerente:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1145"/>
+        <location filename="../../App/OrderEntry.py" line="1147"/>
         <source>Unrecognized price:</source>
         <translation>Prezzo non riconosciuto:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1159"/>
+        <location filename="../../App/OrderEntry.py" line="1161"/>
         <source>Item NOT available in buttons&apos; grid, web order skipped.</source>
         <translation>Articolo NON disponibile nella griglia dei pulsanti, ordine web saltato.</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1174"/>
+        <location filename="../../App/OrderEntry.py" line="1176"/>
         <source>These items are not available and not included in the order:
 </source>
         <translation>Questi articoli non sono disponibili e non saranno inclusi nell&apos;ordine:
 </translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1254"/>
+        <location filename="../../App/OrderEntry.py" line="1256"/>
         <source>No item inserted!</source>
         <translation>Nessun articolo inserito!</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1262"/>
+        <location filename="../../App/OrderEntry.py" line="1264"/>
         <source>The table number is missing!</source>
         <translation>Manca il numero del tavolo!</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1272"/>
+        <location filename="../../App/OrderEntry.py" line="1274"/>
         <source>The table number does not exist, use it anyway ?</source>
         <translation>Il numero del tavolo non esiste, lo uso lo stesso?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1285"/>
+        <location filename="../../App/OrderEntry.py" line="1287"/>
         <source>Customer&apos;s name is missing! proced anyway?</source>
         <translation>Il nome del cliente non è presente! Procedo comunque ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1296"/>
+        <location filename="../../App/OrderEntry.py" line="1298"/>
         <source>Warning: there are no covers even though delivery to the table has been indicated,
 do you want to correct it?</source>
         <translation>Attenzione: non sono presenti coperti nonostante sia stata indicata la consegna al tavolo
 Vuoi correggere ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1317"/>
+        <location filename="../../App/OrderEntry.py" line="1319"/>
         <source>Warning: the following items are not available for take away:
 - {}
 
@@ -5411,17 +5413,17 @@ Do i proceed anyway ?</source>
 Procedo comunque ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1328"/>
+        <location filename="../../App/OrderEntry.py" line="1330"/>
         <source>Discount amount greater than the total amount!</source>
         <translation>L&apos;importo dello sconto supera il totale ordine!</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1373"/>
+        <location filename="../../App/OrderEntry.py" line="1375"/>
         <source>Checking stock availability</source>
         <translation>Verifica della disponibilità</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1379"/>
+        <location filename="../../App/OrderEntry.py" line="1381"/>
         <source>Warning: these items are unavailable for the current order:
 
 - {0}
@@ -5434,12 +5436,12 @@ Do i proceed anyway ?</source>
 Devo procedere comunque?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1394"/>
+        <location filename="../../App/OrderEntry.py" line="1396"/>
         <source>Saving order to database</source>
         <translation>Memorizzo l&apos;ordine sul database</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1426"/>
+        <location filename="../../App/OrderEntry.py" line="1428"/>
         <source>Do you want to exit the order entry?</source>
         <translation>Vuoi uscire dall&apos;inserimento ordini ?</translation>
     </message>
@@ -5546,139 +5548,149 @@ Devo procedere comunque?</translation>
 <context>
     <name>OrderProgress</name>
     <message>
-        <location filename="../../App/OrderProgress.py" line="137"/>
+        <location filename="../../App/OrderProgress.py" line="138"/>
         <source>No access right to this feature</source>
         <translation>Nessun diritto di accesso a questa funzionalità</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="143"/>
+        <location filename="../../App/OrderProgress.py" line="144"/>
         <source>No event available, for order progress is necessary to setup an event for the current date</source>
         <translation>Nessun evento disponibile, per l&apos;avanzamento degli ordini è necessario impostare un evento per la data corrente</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="190"/>
+        <location filename="../../App/OrderProgress.py" line="202"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="191"/>
+        <location filename="../../App/OrderProgress.py" line="203"/>
         <source>Barcode</source>
         <translation>Codice a barre</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="192"/>
+        <location filename="../../App/OrderProgress.py" line="204"/>
         <source>Num</source>
         <translation>Num</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="193"/>
+        <location filename="../../App/OrderProgress.py" line="205"/>
         <source>Date</source>
         <translation>Data</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="194"/>
+        <location filename="../../App/OrderProgress.py" line="206"/>
         <source>Time</source>
         <translation>Ora</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="195"/>
+        <location filename="../../App/OrderProgress.py" line="207"/>
         <source>Delivery</source>
         <translation>Consegna</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="115"/>
-        <location filename="../../App/OrderProgress.py" line="196"/>
+        <location filename="../../App/OrderProgress.py" line="116"/>
+        <location filename="../../App/OrderProgress.py" line="208"/>
         <source>Table</source>
         <translation>Tavolo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="116"/>
+        <location filename="../../App/OrderProgress.py" line="117"/>
         <source>Take Away</source>
         <translation>Asporto</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="119"/>
+        <location filename="../../App/OrderProgress.py" line="120"/>
         <source>Lunch</source>
         <translation>Pranzo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="120"/>
+        <location filename="../../App/OrderProgress.py" line="121"/>
         <source>Dinner</source>
         <translation>Cena</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="123"/>
+        <location filename="../../App/OrderProgress.py" line="124"/>
         <source>Acquired</source>
         <translation>Acquisito</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="124"/>
+        <location filename="../../App/OrderProgress.py" line="125"/>
         <source>In progress</source>
         <translation>In corso</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="125"/>
+        <location filename="../../App/OrderProgress.py" line="126"/>
         <source>Processed</source>
         <translation>Evaso</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="197"/>
+        <location filename="../../App/OrderProgress.py" line="148"/>
+        <source>Reading the settings</source>
+        <translation>Lettura delle impostazioni</translation>
+    </message>
+    <message>
+        <location filename="../../App/OrderProgress.py" line="155"/>
+        <source>Order progress is not managed, to use it check &quot;Order progress management&quot; in the settings</source>
+        <translation>L&apos;Avanzamento degli ordini non è gestito, per utilizzarlo attivare &quot;Gestione dell&apos;avanzamento degli ordini&quot; nelle Impostazioni</translation>
+    </message>
+    <message>
+        <location filename="../../App/OrderProgress.py" line="209"/>
         <source>Customer</source>
         <translation>Cliente</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="198"/>
+        <location filename="../../App/OrderProgress.py" line="210"/>
         <source>Department</source>
         <translation>Reparto</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="199"/>
+        <location filename="../../App/OrderProgress.py" line="211"/>
         <source>Fulfillment date</source>
         <translation>Data evasione</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="265"/>
+        <location filename="../../App/OrderProgress.py" line="277"/>
         <source>Error on getting order details</source>
         <translation>Errore nel recuperare i dettagli dell&apos;ordine</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="274"/>
+        <location filename="../../App/OrderProgress.py" line="286"/>
         <source>Order not found</source>
         <translation>Ordine non trovato</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="285"/>
+        <location filename="../../App/OrderProgress.py" line="297"/>
         <source>Order already processed, process again ?</source>
         <translation>Ordine già elaborato, lo elaboro ancora ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="296"/>
-        <location filename="../../App/OrderProgress.py" line="356"/>
+        <location filename="../../App/OrderProgress.py" line="308"/>
+        <location filename="../../App/OrderProgress.py" line="368"/>
         <source>Update order status</source>
         <translation>Aggiorna lo stato dell&apos;ordine</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="349"/>
+        <location filename="../../App/OrderProgress.py" line="361"/>
         <source>Set current selected order as unprocessed ?</source>
         <translation>Imposto l&apos;ordine selezionato come non elaborato ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="373"/>
+        <location filename="../../App/OrderProgress.py" line="385"/>
         <source>Mark the selected order as Processed ?</source>
         <translation>Imposto l&apos;ordine selezionato come Evaso ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="380"/>
+        <location filename="../../App/OrderProgress.py" line="392"/>
         <source>Mark order as processed</source>
         <translation>Imposta l&apos;ordine selezionato come Evaso</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="391"/>
+        <location filename="../../App/OrderProgress.py" line="403"/>
         <source>Mark the selected order as Unprocessed ?</source>
         <translation>Imposto l&apos;ordine selezionato come Non evaso ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderProgress.py" line="398"/>
+        <location filename="../../App/OrderProgress.py" line="410"/>
         <source>Mark order as unprocessed</source>
         <translation>Imposto l&apos;ordine selezionato come Non evaso</translation>
     </message>
@@ -6663,74 +6675,74 @@ Devo procedere comunque?</translation>
 <context>
     <name>ReportDialog</name>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="652"/>
+        <location filename="../../App/Widget/Dialog.py" line="654"/>
         <source>None</source>
         <translation>Nessuno</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="797"/>
+        <location filename="../../App/Widget/Dialog.py" line="799"/>
         <source>Get report adaptation list</source>
         <translation>Ottieni la lista delle personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="814"/>
-        <location filename="../../App/Widget/Dialog.py" line="847"/>
+        <location filename="../../App/Widget/Dialog.py" line="816"/>
+        <location filename="../../App/Widget/Dialog.py" line="849"/>
         <source>Save adaptation settings</source>
         <translation>Salva le impostazioni delle personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="868"/>
+        <location filename="../../App/Widget/Dialog.py" line="870"/>
         <source>Delete adaptation</source>
         <translation>Elimina la personalizzazione</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="889"/>
+        <location filename="../../App/Widget/Dialog.py" line="891"/>
         <source>Save new adaptation as</source>
         <translation>Salva la nuova personalizzazione come</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="920"/>
+        <location filename="../../App/Widget/Dialog.py" line="922"/>
         <source>Get adaptation settings</source>
         <translation>Ottieni le impostazioni della personalizzazione</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="968"/>
+        <location filename="../../App/Widget/Dialog.py" line="970"/>
         <source>Set adaptation sorting</source>
         <translation>Imposta l&apos;ordinamento delle personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="985"/>
+        <location filename="../../App/Widget/Dialog.py" line="987"/>
         <source>Set adaptation user default</source>
         <translation>Imposta la personalizzazione come predefinita per l&apos;utente</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1001"/>
+        <location filename="../../App/Widget/Dialog.py" line="1003"/>
         <source>Set adaptation class default</source>
         <translation>Imposta la peersonalizzazione come predefinita per la classe</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1041"/>
-        <location filename="../../App/Widget/Dialog.py" line="1051"/>
+        <location filename="../../App/Widget/Dialog.py" line="1043"/>
+        <location filename="../../App/Widget/Dialog.py" line="1053"/>
         <source>Generate report</source>
         <translation>Genera il report</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1079"/>
+        <location filename="../../App/Widget/Dialog.py" line="1081"/>
         <source>Print preview</source>
         <translation>Anteprima di stampa</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1096"/>
+        <location filename="../../App/Widget/Dialog.py" line="1098"/>
         <source>Print</source>
         <translation>Stampa</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1106"/>
+        <location filename="../../App/Widget/Dialog.py" line="1108"/>
         <source>Print direct</source>
         <translation>Stampa immediata</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="1165"/>
+        <location filename="../../App/Widget/Dialog.py" line="1167"/>
         <source>Print PDF</source>
         <translation>Stampa PDF</translation>
     </message>
@@ -7715,12 +7727,12 @@ Devo procedere comunque?</translation>
 <context>
     <name>Sort</name>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="234"/>
+        <location filename="../../App/Widget/Dialog.py" line="235"/>
         <source>Ascending</source>
         <translation>Crescente</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="235"/>
+        <location filename="../../App/Widget/Dialog.py" line="236"/>
         <source>Descending</source>
         <translation>Decrescente</translation>
     </message>
@@ -7804,52 +7816,52 @@ Devo procedere comunque?</translation>
         <translation>Classe</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="322"/>
+        <location filename="../../App/Widget/Dialog.py" line="323"/>
         <source>Load adaptation list</source>
         <translation>Carica la lista delle personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="359"/>
+        <location filename="../../App/Widget/Dialog.py" line="360"/>
         <source>Load adaptation settings</source>
         <translation>Carica le impostazioni delle personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="365"/>
+        <location filename="../../App/Widget/Dialog.py" line="366"/>
         <source>Load adaptation limit</source>
         <translation>Carica il limite delle personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="401"/>
+        <location filename="../../App/Widget/Dialog.py" line="402"/>
         <source>Update adaptation settings</source>
         <translation>Aggiorna le impostazioni delle personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="406"/>
+        <location filename="../../App/Widget/Dialog.py" line="407"/>
         <source>Set adaptation limit</source>
         <translation>Imposta il limite delle personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="442"/>
+        <location filename="../../App/Widget/Dialog.py" line="443"/>
         <source>Create new adaptation</source>
         <translation>Crea una nuova personalizzazione</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="472"/>
+        <location filename="../../App/Widget/Dialog.py" line="473"/>
         <source>Delete current adaptation</source>
         <translation>Elimina la personalizzazione corrente</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="486"/>
+        <location filename="../../App/Widget/Dialog.py" line="487"/>
         <source>Set adaptation sorting</source>
         <translation>Imposta l&apos;ordinamento della personalizzazione</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="499"/>
+        <location filename="../../App/Widget/Dialog.py" line="500"/>
         <source>Set adaptation user default</source>
         <translation>Imposta come predefinita per l&apos;utente</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="515"/>
+        <location filename="../../App/Widget/Dialog.py" line="516"/>
         <source>Set adaptation class default</source>
         <translation>Imposta come predefinita per la classe</translation>
     </message>
@@ -8920,18 +8932,18 @@ Apro il file generato ?</translation>
         <translation>Il layout corrente è stato impostato come predefinito per la classe</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="465"/>
-        <location filename="../../App/Widget/Dialog.py" line="861"/>
+        <location filename="../../App/Widget/Dialog.py" line="466"/>
+        <location filename="../../App/Widget/Dialog.py" line="863"/>
         <source>System adaptation cannot be deleted</source>
         <translation>Le personalizzazioni di sistema non possono esere cancellate</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="469"/>
+        <location filename="../../App/Widget/Dialog.py" line="470"/>
         <source>Are you sure to delete the current adaptation?</source>
         <translation>Sei sicuro di voler cancellare la personalizzazione corrente?</translation>
     </message>
     <message>
-        <location filename="../../App/Widget/Dialog.py" line="865"/>
+        <location filename="../../App/Widget/Dialog.py" line="867"/>
         <source>Are you sure to delete the current adaptation ?</source>
         <translation>Sei sicuro di voler cancellare la personalizzazione corrente ?</translation>
     </message>
