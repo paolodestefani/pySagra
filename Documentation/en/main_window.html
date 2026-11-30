@@ -1,0 +1,179 @@
+<html lang="en">
+  <head>
+    <title>
+      pySagra - Main window
+    </title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>
+       Main window
+    </h1>
+<p>The user interface of <b>pySagra</b> is the one of a typical desktop application. The main window of the program is made of:</p>
+<ul>
+	<li>a menu bar</li>
+	<li>the title bar</li>
+	<li>some specific toolbars</li>
+	<li>the status bar</li>
+</ul>
+<p align="left"><img src="img/main_window.png"/></p>
+<h2>Menu</h2>
+<p>The menu follows the rules of the platform in use. On MacOS the first entry, after the <i>Apple</i> menu, is
+the name of the application, then come the menus of the application, and the operating system
+adds entries by its own rules anyway. On Windows the menu is the one of the application, starting from <i>System</i>.</p>
+<p>The menus call <i>actions</i> that, for example, add forms or open other windows.</p>
+<p align="left"><img src="img/ui_menu.png"/></p>
+<ul>
+	<li><i>System</i> has the actions to manage companies, profiles and users, set up the print reports and configure the graphic preferences of the interface for each user.</li>
+	<li><i>File</i> has the actions to manage the archives of the application: cash desks, departments, tables, items, orders, etc., and it also gives access to the settings of the current company.</li>
+	<li><i>Edit</i> has the actions to manage the archives and export/print them.</li>
+	<li><i>Activity</i> gives access to the entry and progress of the orders and to the reports on the results.</li>
+	<li><i>Statistics</i> prints and exports statistical data.</li>
+	<li><i>Tools</i> has utilities to change/delete/update/rebuild the archives of the company in bulk.</li>
+	<li><i>Help</i> shows the documentation of the program and information about the current installation.</li>
+</ul>
+<h2>Title bar</h2>
+<p>The title bar shows the description of the application and of the company you are working on</p>
+<p align="left"><img src="img/ui_titlebar.png"/></p>
+<h2>Status bar</h2>
+<p>The status bar, at the bottom right, shows the code of the user currently connected and the description
+of the company in use</p>
+<p align="left"><img src="img/ui_statusbar.png"/></p>
+<h2>Main window</h2>
+<p>The main window holds the forms opened by the <i>actions</i> called from the menus.
+For example the menus <i>File</i> &rarr; <i>Cash desk</i>, <i>File</i> &rarr; <i>Departments</i>, <i>File</i> &rarr; <i>Items</i> open the management of these archives in their own forms. The forms can be moved left or right as you like, by dragging them with the mouse pointer.
+The menus can also open dialog windows, for example <i>File</i> &rarr; <i>Settings</i> or <i>Tools</i> &rarr; <i>Copy tool</i>.</p>
+<p align="left"><img src="img/ui_mainwindow.png"/></p>
+<p>The context menu hides the tab bar or closes all the forms at once</p>
+<p align="left"><img src="img/ui_tab_management.png"/></p>
+<h2>Form or grid view</h2>
+<p>Some forms have two kinds of view:</p>
+<ul>
+	<li>As a form (<i>form</i>)</li>
+	<li>As a grid (<i>grid</i>)</li>
+</ul>
+<p>The <i>Change view</i> action, in the <i>Edit</i> menu and in the <i>Edit</i> toolbar, switches from one view to the other.</p>
+<p>For example the items archive has the form view:</p>
+<p align="left"><img src="img/ui_form_view.png"/></p>
+<p>The same information in the grid view:</p>
+<p align="left"><img src="img/ui_grid_view.png"/></p>
+<h2>Toolbar</h2>
+<p>The toolbars quickly call some <i>actions</i> of the menus.</p>
+<p align="left"><img src="img/ui_toolbar.png"/></p>
+<p>Two default toolbars are provided:</p>
+<ul>
+	<li><i>Edit</i>: it has the same actions as the Edit menu</li>
+	<li><i>Quick access</i>: it can hold actions from any menu entry, by default it only calls the <i>Order entry</i></li>
+</ul>
+<h3>Edit toolbar</h3>
+<table valign="middle">
+	<tr>
+    	<th>Button</th>
+    	<th>Function</th>
+    	<th>Notes</th>
+  	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_new.png"/></td>
+		<td><i>Insert new record</i></td>
+		<td>Disabled while there are changes in progress</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_save.png"/></td>
+		<td><i>Save record</i></td>
+		<td>Enabled after a new record is entered or the data are changed</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_delete.png"/></td>
+		<td><i>Delete record</i></td>
+		<td>Disabled when there is a new record or a change not saved yet</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_reload.png"/></td>
+		<td><i>Undo/Reload</i></td>
+		<td>Always available</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_tofirst.png"/></td>
+		<td><i>Go to first record</i></td>
+		<td>Disabled when there is only one record or you are already on the first one</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_toprevious.png"/></td>
+		<td><i>Go to previous record</i></td>
+		<td>Disabled when there is only one record or you are already on the first one</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_counter.png"/></td>
+		<td><i>Counter</i></td>
+		<td>Shows the number of the current record and the total of the records. It gets a red border when, because of the filters applied, not all the records of the archive are considered</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_tonext.png"/></td>
+		<td><i>Go to next record</i></td>
+		<td>Disabled when there is only one record or you are already on the last one</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_tolast.png"/></td>
+		<td><i>Go to last record</i></td>
+		<td>Disabled when there is only one record or you are already on the last one</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_filter.png"/></td>
+		<td><i>Edit filters</i></td>
+		<td>Changes the current filter and sorting settings</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_view.png"/></td>
+		<td><i>Change view</i></td>
+		<td>Switches to the form or to the grid view</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_print.png"/></td>
+		<td><i>Print</i></td>
+		<td>Generates a preview/print/PDF from a report</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_export.png"/></td>
+		<td><i>Export</i></td>
+		<td>A CSV file with the data of the archive is generated</td>
+	</tr>
+</table>
+<h3>Quick access toolbar</h3>
+<table valign="middle">
+	<tr>
+    	<th>Button</th>
+    	<th>Function</th>
+    	<th>Notes</th>
+  	</tr>
+	<tr>
+		<td><img src="img/ui_toolbar_orderentry.png"/></td>
+		<td><i>Order entry</i></td>
+		<td>Opens the order entry dialog</td>
+	</tr>
+</table>
+<p>Operations can be added to the Quick access toolbar from <i>System &rarr; Toolbars</i></p>
+<h2>Master detail</h2>
+<p>In the archives made of several linked tables, for example the items archive, which is linked to
+ the variants, the price list prices and the components of kits and menus, there are 2 more buttons:</p>
+<table valign="middle">
+	<tr>
+    	<th>Button</th>
+    	<th>Function</th>
+    	<th>Notes</th>
+  	</tr>
+	<tr>
+		<td><img src="img/ui_add.png"/></td>
+		<td><i>Add a new record</i></td>
+		<td>The record is added at the end of a detail table</td>
+	</tr>
+	<tr>
+		<td><img src="img/ui_remove.png"/></td>
+		<td><i>Remove the selected row</i></td>
+		<td>it always concerns a detail table</td>
+	</tr>
+</table>
+<p><b>Keyboard on macOS</b>: to reach the buttons with the Tab key too, the ones of the confirmation
+messages included, turn on <i>Keyboard navigation</i> in <i>System Settings &rarr; Keyboard</i>;
+otherwise the buttons can be used with the mouse only. Windows and Linux need nothing.</p>
+<p><a class="top" href="#top" title="top">Top of page</a></p>
+ </body>
+</html>

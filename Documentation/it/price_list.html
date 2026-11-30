@@ -5,13 +5,17 @@
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Listini</h1>
     <p>Un listino &egrave; un elenco di prezzi degli articoli. Si possono avere pi&ugrave; listini, per esempio uno per la
-    sagra d'estate e uno per quella d'autunno: ogni evento usa il listino scelto nella scheda <i>Eventi</i>, e nella
-    finestra degli ordini i prezzi sono quelli di quel listino.</p>
+    sagra d'estate e uno per quella d'autunno: ogni evento usa il listino scelto nella scheda 
+    <a href="event.html" title="Eventi"><i>Eventi</i></a>, e nella
+    finestra di <a href="order_entry_dialog.html" title="Inserimento ordini"><i>Inserimento ordini</i></a> i prezzi sono quelli di quel listino.</p>
     <p><img src="img/price_list.png" /></p>
+    <h2>Impostazioni</h2>
     <ul>
-      <li><i>Descrizione listino</i>: il nome del listino, obbligatorio.</li>
-      <li><i>Prezzi di listino</i>: gli articoli e il loro prezzo. Un articolo pu&ograve; comparire una sola volta
-      in ogni listino. I prezzi si possono vedere e modificare anche nella scheda <i>Prezzi</i> degli <i>Articoli</i>.</li>
+      <li><i>Descrizione listino</i>: il nome del listino, obbligatorio</li>
+      <li><i>Articolo</i>: vengono proposti solo articoli vendibili</li>
+      <li><i>Prezzo</i>: prezzo dell'articolo selezionato. Un articolo pu&ograve; comparire una sola volta
+      in ogni listino. I prezzi si possono vedere e modificare anche nella scheda <i>Prezzi</i> degli 
+      <a href="item.html" title="Articoli"><i>Articoli</i></a></li>
     </ul>
     <p>Un articolo vendibile senza prezzo nel listino dell'evento compare nella finestra degli ordini con prezzo zero.</p>
     <h2>Duplicare un listino</h2>
@@ -20,5 +24,6 @@
     <h2>Cancellazione</h2>
     <p>Prima di cancellare un listino il programma elenca gli eventi che lo usano: dopo la cancellazione restano senza
     listino, e nella finestra degli ordini i loro prezzi diventano zero.</p>
+	<p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
 </html>

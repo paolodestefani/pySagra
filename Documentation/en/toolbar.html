@@ -1,17 +1,27 @@
 <html lang="en">
   <head>
-    <title>pySagra - Toolbars</title>
+    <title>pySagra - Toolbar</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>Toolbars</h1>
-    <p>The toolbars of the main window, with the buttons of the most used functions. As the menus they are organized as a tree,
-    and every user gets a toolbar for each company.</p>
+    <h1>Toolbar</h1>
+    <p>The toolbars of the main window hold buttons that quickly call some of the most frequently used functions. As the menus, their structure is a tree, but with two levels only. Every user gets a toolbar for each company.</p>
     <p><img src="img/toolbar.png" /></p>
+    <h2>Settings</h2>
     <ul>
-      <li><i>Code</i> and <i>Description</i>.</li>
-      <li><i>System toolbar</i>: it can not be changed nor deleted.</li>
-      <li>The tree of the entries: bars, actions, separators and widgets, with description, sorting and action.</li>
+      <li><i>Code</i>: alphanumeric identifier of the toolbar, once created it can not be changed</li>
+      <li> <i>Description</i>: description of the toolbar, always editable</li>
+      <li><i>System toolbar</i>: a system toolbar can not be changed nor deleted</li>
+      <li>The tree of the entries: bars, actions, separators and widgets, with description, sorting and action</li>
     </ul>
-    <p>As for the menus, the entries used by a system toolbar too are read only, and the context menu of the tree saves the column layout.</p>
+    <p>As for the menus, the entries used by a system toolbar too are read only, and the context menu of the tree
+    saves the column layout.</p>
+    <p>To create a new toolbar you need to:</p>
+    <ul>
+    	<li>Create the new configuration</li>
+    	<li>Add a level that identifies the toolbar</li>
+    	<li>Add to it a sublevel that holds the actions or the separators</li>
+    </ul>
+    <p>The structure of the toolbars always has two levels: toolbar code, contained items (actions or separators)</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

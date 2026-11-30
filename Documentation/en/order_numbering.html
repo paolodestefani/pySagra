@@ -1,24 +1,30 @@
 <html lang="en">
   <head>
-    <title>pySagra - Order numbers</title>
+    <title>pySagra - Order numbering</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>Order numbers</h1>
-    <p>It shows, and lets correct, the last order number used. The program keeps a counter for each event, day and day part
-    (lunch or dinner), and updates it by itself with every order.</p>
+    <h1>Order numbering</h1>
+    <p>This form shows the last order number used and lets you correct it. The program keeps a counter for each event,
+    day and day part (lunch or dinner), and updates it by itself at every order correctly entered.
+    Changing the counter can be useful when you do not want to start again from 1 or when you want to manage ranges of order numbers.
+    The change is always manual only: the system proposes as number of the next order
+    the one in the counter increased by 1.</p>
     <p><img src="img/order_numbering.png" /></p>
+    <h2>Settings</h2>
     <ul>
-      <li><i>Event</i>, <i>Event date</i> and <i>Day part</i>: which turn the counter is for. There is one row for each turn.</li>
+      <li><i>Event</i>, <i>Event date</i> and <i>Day part</i>: the shift the counter refers to.
+      There is only one row for each shift.</li>
       <li><i>Current value</i>: the last number used; the next order takes the following one.</li>
     </ul>
-    <p>The <i>Order number based on</i> option of the <i>Settings</i> decides when the numbers start again from 1:</p>
+    <p>The <i>Order number based on</i> option of the <a href="settings_dialog.html" title="Settings"><i>Settings</i></a> decides when the numbering starts again from 1:</p>
     <ul>
       <li><i>Event</i>: the numbers go on for the whole event.</li>
       <li><i>Day</i>: they start again every day.</li>
       <li><i>Day part</i>: they start again at every lunch and every dinner.</li>
     </ul>
-    <p>The option can be changed during an event too. The same number can come again in different days or turns, but not twice
-    in the same turn: lowering the current value below a number already used stops the next order from being saved. The filter
-    chooses event, date and day part to see.</p>
+    <p>The option can be changed during an event too. The same number can repeat on different days or shifts,
+    but not twice in the same shift: if the current value is lowered below a number already used, the next order
+    is not saved. With the filter you choose the event, date and day part to see.</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

@@ -1,0 +1,24 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Update the Web Order Server</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>Update the Web Order Server</h1>
+    <p>It sends the event data to the web order server: dates, tables, departments, items available on the web with prices
+    and variants. The site uses them to let the customer compose the order, which is then shown at the cash desk with a QR code.</p>
+    <p><img src="img/update_wos.png" /></p>
+    <h2>Parameters</h2>
+    <ul>
+      <li><i>Event</i>: the event the information to send is taken from</li>
+      <li><i>Server, port and encoding</i>: the address of the FTP server, the port (usually 21) and the encoding of the names (usually utf-8)</li>
+      <li><i>User</i> and <i>Password</i>: the credentials used for the FTP access</li>
+      <li><i>File name</i>: the path and the name of the file on the server, as the FTP user sees them, for example
+      <i>event_data.xml</i>; they depend on the configuration of the server</li>
+    </ul>
+    <p>The data are prepared and sent directly, without creating temporary files on the computer. If the server does not answer within 30 seconds
+    the upload stops with a message. The parameters are saved only after a successful upload and proposed again for the next one.</p>
+    <p>Only the <a href="item.html" title="Items"><i>items</i></a> with <i>Web available</i> checked are considered,
+     in the order set by <i>Web sorting</i>.</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

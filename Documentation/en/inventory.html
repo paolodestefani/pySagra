@@ -4,26 +4,37 @@
   </head>
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Inventory</h1>
-    <p>The stock of the items with <i>Inventory control</i>, event by event. On opening it works on the running event;
-    the filter chooses another one.</p>
+    <p>In this form you enter the stock, initial or counted, of the <a href="item.html" title="Items">items</a>
+        with <i>Inventory control</i> on, event by event. When it opens you work on the current event;
+        another one can be chosen with the filter.</p>
+    <p>From the entered orders, or from the delivered items when the <i>Order progress management</i> is on in the
+        <a href="settings_dialog.html" title="Settings">Settings</a>,
+        the system updates and shows the current availability of items, kits and menus.</p>
     <p><img src="img/inventory.png" /></p>
-    <h2>Normal items inventory</h2>
+    <h2>Inventory of the normal items</h2>
     <ul>
-      <li><i>Item</i>: add the rows of the items to control; an item can appear only once for each event.</li>
-      <li><i>Load</i>: the loaded quantity, for example the pieces that arrived.</li>
-      <li><i>Unload</i>: the delivered quantity, that is read in <i>Order progress</i>.</li>
-      <li><i>Stock</i>: load minus unload, what is still there.</li>
-      <li><i>Ordered</i>: the quantity in the orders not delivered yet. Without the <i>Order progress management</i> of the
-      <i>Settings</i> it stays at zero, because everything goes to unload at once.</li>
-      <li><i>Available</i>: stock minus ordered, what can still be sold. It is the value shown on the buttons of the order
-      entry window.</li>
-      <li><i>New stock</i>: for a count, type the counted stock and the program corrects the load.</li>
+      <li><i>Item</i>: enter a row for each item to control; only the <a href="item.html" title="Items">items</a> with <i>Inventory control</i> on are shown;
+         an item can appear only once for each event</li>
+      <li><i>Load</i>: the loaded quantity, for example the pieces that arrived, to be entered by hand</li>
+      <li><i>Unload</i>: the delivered quantity, that is scanned in <a href="order_progress.html" title="Order progress">Order progress</a>;
+         if the <i>Order progress management</i> is not on in the <a href="settings_dialog.html" title="Settings">Settings</a> the ordered
+         quantity is considered delivered automatically and so it is included in this column; in any case the unload is computed automatically</li>
+      <li><i>Stock</i>: load minus unload, what is still available for sale, read only</li>
+      <li><i>Ordered</i>: the quantity in the orders not delivered yet. If the <i>Order progress
+      management</i> is not on in the <a href="settings_dialog.html" title="Settings">Settings</a>
+      the ordered quantity is considered delivered automatically and this field is always zero;
+      in any case the value is computed automatically and it is read only</li>
+      <li><i>Available</i>: stock minus ordered, what can still be sold. It is the value shown on the
+      buttons of the order window, computed automatically and read only</li>
+      <li><i>New stock</i>: for a recount, enter by hand the counted stock and the program corrects the loaded quantity automatically</li>
     </ul>
-    <p>The stock and available columns take the warning and critical colors by the levels of the <i>Settings</i>. On save the
-    inventory is computed again from the orders of the event, so an item added after it was already sold starts with the
-    right values.</p>
-    <h2>Kit and menu availability</h2>
-    <p>Kits and menus have no stock of their own: the <i>Kit availability</i> and <i>Menu availability</i> tables show how many of them can still be sold,
+    <p>The stock and available columns take the warning and critical colors according to the levels in the <a href="settings_dialog.html" title="Settings">Settings</a>.
+    When saving, the inventory is computed again from the orders of the event, so an item added after it has
+    already been sold starts with the correct values. There is a <a href="event_tool_dialog.html" title="Inventory rebuild">tool that rebuilds the inventory of an event</a>.</p>
+    <h2>Availability of kits and menus</h2>
+    <p>The kits and the menus have no stock of their own: the <i>Kit availability</i> and <i>Menu availability</i> tables show how many can still be sold,
     computed from the components with inventory control.</p>
+    <p>The availability of a kit is the availability of its component with the lowest availability. The same goes for the menus.</p>
+    <p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

@@ -1,0 +1,25 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Event based tool</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>Event based tool</h1>
+    <p>This form runs maintenance operations on the data of an event.
+        Choose the <i>Event</i> and the operation to run: the
+    <i>Warning</i> box explains what it does, and the program asks for confirmation before running it.</p>
+    <p><img src="img/event_tool.png" /></p>
+    <h2>Available operations:</h2>
+    <ul>
+      <li><i>Delete Orders</i>: deletes all the orders of the event, with ordered/delivered and numbering, and resets
+      the unloaded and ordered quantities of the inventory. It can not be undone: it is useful for example to remove the test orders
+      before the opening</li>
+      <li><i>Inventory rebuild</i>: computes again the unloaded and ordered quantities of the inventory from the orders. It is needed after
+      changing the controls of the items or the components of a kit</li>
+      <li><i>Ordered delivered rebuild</i>: computes again the ordered and delivered quantities from the orders</li>
+      <li><i>Numbering Rebuild</i>: computes again the order numbers from the saved orders</li>
+      <li><i>Mark Orders as Processed</i>: marks as processed, at the order date, all the orders not processed yet;
+      it is useful for example when closing the event, if the order progress was not used</li>
+    </ul>
+    <p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

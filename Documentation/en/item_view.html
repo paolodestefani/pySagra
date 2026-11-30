@@ -1,0 +1,48 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Grid view</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>Grid view</h1>
+    <p>The forms that show the data in a grid have some features in common. Visibility, size, position and other properties
+    of the columns belong to a <i>layout</i>.</p>
+    <p><img src="img/item_view.png" /></p>
+    <h2>Context menu</h2>
+    <p>The context menu, usually opened with the right mouse click, manages the grid. The standard menu has these entries:</p>
+    <p><img src="img/item_view_menu_base.png" /></p>
+    <p>Actions of the menu entries:</p>
+    <ul>
+    	<li><i>Column sorting</i>: turns on the sorting of a column by clicking its header</li>
+    	<li><i>Column movable</i>: turns on moving the columns by dragging their header</li>
+    	<li><i>Show vertical header</i>: turns on the vertical header that shows the row number</li>
+    	<li><i>Resize columns to contents</i>: resizes the width of all the columns to their contents</li>
+    	<li><i>Resize rows to contents</i>: resizes the height of all the rows to their contents</li>
+    	<li><i>Export to CSV file</i>: exports the content of the grid, visible elements only, to a CSV file</li>
+    	<li><i>Set layout</i>: changes the layout of the grid, choosing one of the layouts available in the submenu</li>
+    	<li><i>Set current layout as user default</i>: the current layout becomes the default of the user and is applied automatically when the form opens</li>
+    </ul>
+     <p>For the users that can edit the views the menu is the following:</p>
+    <p><img src="img/item_view_menu_full.png" /></p>
+    <p>Additional actions of the menu entries for the users that can edit the views:</p>
+    <ul>
+    	<li><i>Update current layout</i>: the changes made are stored in the current layout</li>
+    	<li><i>Delete current layout</i>: deletes the currently selected layout from the list of the layouts</li>
+    	<li><i>Set current layout as class default</i>: sets the current layout as the default of the class; when there is no user default layout, the class default is selected and applied automatically when the form opens</li>
+    	<li><i>Save current layout as ...</i>: gives a layout name, stores the current settings in the new layout and makes it the active one</li>
+    	<li><i>Hide current column</i>: hides the selected column. A column is selected when one of its cells is active</li>
+    	<li><i>Show all columns</i>: shows all the columns, whatever the current layout says. To go back to the previous configuration apply a layout again</li>
+    	<li><i>Reset view state</i>: shows the 'original' grid, as if no layout had been applied</li>
+    	<li><i>Manage settings</i>: opens the window that manages the configuration of the layout</li>
+    </ul>
+    <h2>Manage settings</h2>
+    <p>The <i>Manage settings</i> entry opens another window:</p>
+    <p><img src="img/item_view_menu_manage.png" /></p>
+    <p>This window lets you:</p>
+    <ul>
+    	<li>change the position of a column by dragging its field up/down</li>
+    	<li>set the visibility of a column by checking <i>Visible</i></li>
+    	<li>set the width of a column in points/pixels</li>
+    </ul>
+    <p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

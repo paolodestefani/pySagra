@@ -4,21 +4,31 @@
   </head>
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Python scripting</h1>
-    <p>Small Python programs that change the behavior of the forms without changing the program: for example one more check
-    when an item is saved.</p>
+    <p>Some python scripts can be stored in the database and run when some conditions happen. This way the behavior of the forms and windows can be changed without changing the source code of the program. For example an extra check can be added when an item is saved.</p>
     <p><img src="img/scripting.png" /></p>
+    <p>In the example in the picture some messages are printed on the console (if available) and an information MessageBox opens <b>after</b> the cash desks archive is opened, only when working in the <i>Pro loco</i> company</p>
+    <h2>Settings</h2>
     <ul>
-      <li><i>Class</i>: the form or window the script applies to.</li>
-      <li><i>Method</i>: the operation of the form, for example save, delete or new; <i>__init__</i> is the opening of the form.</li>
-      <li><i>Trigger</i>: <i>Before</i>, <i>After</i> or <i>Instead</i> of that operation. Opening scripts (<i>__init__</i>)
-      run only with <i>After</i>.</li>
-      <li><i>Company</i>: the company the script is valid in.</li>
-      <li><i>Active</i>: only active scripts run. It can be changed with no write right too, to turn off a script that gives problems.</li>
-      <li><i>System</i>: a script of the program, which can not be changed nor deleted.</li>
-      <li><i>Python script</i> and <i>Note</i>: the code and a description of it. In the code <i>self</i> is the form and
-      <i>session</i> the session data.</li>
+      <li><i>Class</i>: the form or the window the script applies to</li>
+      <li><i>Method</i>: the operation of the form, for example save, delete or new; <i>__init__</i> is the opening of the form</li>
+      <li><i>Trigger</i>: <i>Before</i>, <i>After</i> or <i>Instead</i> of that operation. The opening scripts
+      (<i>__init__</i>) run only with <i>After</i></li>
+      <li><i>Company</i>: the company the script applies to</li>
+      <li><i>Active</i>: only the active scripts run. This flag can be changed without the write right too</li>
+      <li><i>System</i>: a system script can not be changed nor deleted, but it can be turned on or off</li>
+      <li><i>Python script</i>: the python code of the script</li>
+      <li><i>Note</i>: an additional, informative description of the script</li>
     </ul>
-    <p>Scripts are saved and loaded to and from files with <i>Download ...</i>, <i>Upload ...</i>, <i>Download all scripts...</i>
-    and <i>Upload all scripts ...</i>. An error in a script is shown with a message, and the operation of the form goes on.</p>
+    <p>The scripts have no code: they get an automatic ID and they are identified by the combination of <i>Class</i>, <i>Method</i>, <i>Trigger</i> and <i>Company</i>. So two scripts can not be entered for the same combination of these parameters.</p>
+    <p>The font and the font size used in the <i>Python script</i> box can be set</p>
+    <p>The scripts can be uploaded from the filesystem to the database and downloaded from the database to the filesystem with the buttons:</p>
+    <ul>
+    	<li><i>Download ...</i>: saves the current script to a file. Only the place in the filesystem is asked, the file name is built as &lt;company&gt;_&lt;class&gt;_&lt;method&gt;_&lt;trigger&gt;.scp.zip</li>
+    	<li><i>Upload ...</i>: imports a script into the database from an scp.zip file</li>
+    	<li><i>Download all scripts...</i>: saves all the scripts into a folder of the filesystem, the names follow the rule above</li>
+    	<li><i>Upload all scripts ...</i>: imports into the database all the scp.zip scripts of a folder</li>
+    </ul>
+    <p>The scp.zip format is a text file with all the settings of the script, compressed in zip format.</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

@@ -15,7 +15,7 @@ client/server</li>
 a basso/nessun costo a chiunque la richieda</li>
 </ul>
 <p>Per la realizzazione di questo applicativo in base alle premesse
-precedenti sono stati scelti questi strumenti:</p>
+precedenti ed alle mie conoscenze di programmazione sono stati scelti questi strumenti:</p>
 <ul>
     <li>il linguaggio di programmazione <a href="https://www.python.org/">Python</a>
 nella versione 3.14</li>
@@ -33,9 +33,10 @@ di <a href="https://dellustrations.com">dellustrations.com</a></li>
 </ul>
 <p>Tutti gli strumenti elencati sono multipiattaforma e
 disponibili gratuitamente</p>
-<p>Il programma &egrave; un'<b>applicazione desktop</b> scritta in python con PySide6 per gestire l'interfaccia grafica e le stampe e utilizza la libreria psycopg per accedere al database PostgreSQL.
+<p>Il programma &egrave; un'<b>applicazione desktop</b> scritta in python con PySide6 per gestire l'interfaccia grafica e le stampe
+mentre per accedere al database PostgreSQL utilizza la libreria psycopg.
 Il <b>server di database</b> deve essere installato precedentemente ed avere un database applicativo di 
-<i>pySagra</i> gi&agrave; installato.</p>
+<b>pySagra</b> gi&agrave; installato.</p>
 <p>Ogni client accede al <b>database</b> creando un'unica connessione che rimane attiva fino alla chiusura del programma. 
 Ogni client dialoga direttamente con il database, non ci sono livelli software intermedi. Come conseguenza il controllo di concorrenza
 viene gestito direttamente dal server PostgreSQL.</p> 

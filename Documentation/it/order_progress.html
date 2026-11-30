@@ -4,11 +4,13 @@
   </head>
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Avanzamento ordini</h1>
-    <p>Segue la preparazione degli ordini, reparto per reparto. Ogni copia reparto ha un codice a barre: quando il reparto
-    consegna, si legge il codice e quella parte dell'ordine diventa evasa.</p>
-    <p>Funziona se nelle <i>Impostazioni</i> &egrave; attiva <i>Gestione dell'avanzamento degli ordini (ordinato consegnato)</i>.
+    <p>Questa scheda permette di seguire la preparazione degli ordini, reparto per reparto. 
+        Ogni copia reparto ha un codice a barre: quando il reparto consegna i suoi articoli, 
+        si legge il codice a barre e quella parte dell'ordine diventa evasa. Quando tutti i 
+        reparti presenti su un ordine sono evasi l'ordine complessivamente si considera evaso.</p>
+    <p>Funziona se nelle <a href="settings_dialog.html" title="Impostazioni">Impostazioni</a> &egrave; attiva <i>Gestione dell'avanzamento degli ordini (ordinato consegnato)</i>.
     Altrimenti le copie reparto non hanno il codice a barre, ogni ordine &egrave; evaso appena salvato e le sue quantit&agrave;
-    vanno subito in consegnato.</p>
+    vanno subito in consegnato. In questo caso, questa scheda, risultando non necessaria, non si apre segnalando il motivo.</p>
     <p><img src="img/order_progress.png" /></p>
     <h2>Stato degli ordini</h2>
     <ul>
@@ -31,5 +33,6 @@
     </ul>
     <p>La lettura sposta le quantit&agrave; da ordinato a consegnato: aggiorna la gestione <i>Ordinato consegnato</i> e la
     scarica dell'<i>Inventario</i>.</p>
+    <p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
 </html>

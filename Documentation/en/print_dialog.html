@@ -1,0 +1,92 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Print</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>Print</h1>
+    <p>The print window is the same for all the reports: archives, orders, statistics.</p>
+     <p>The print settings to use are chosen in the box under the buttons.
+     In the example <i>Detail</i> is the active print configuration.</p>
+    <p><img src="img/print.png" /></p>
+    <p>There are four buttons to start the print on the different devices.</p>
+<table valign="middle">
+	<tr>
+    	<th align="left">Button</th>
+    	<th align="left">Function</th>
+    	<th align="left">Notes</th>
+  	</tr>
+	<tr>
+		<td><img src="img/print_preview.png"/></td>
+		<td><i>Print preview</i></td>
+		<td>Shows the on-screen preview of the requested print</td>
+	</tr>
+	<tr>
+		<td><img src="img/print_print.png"/></td>
+		<td><i>Print</i></td>
+		<td>Prints the report directly on a printer, asking for the device to use</td>
+	</tr>
+	<tr>
+		<td><img src="img/print_direct.png"/></td>
+		<td><i>Print direct</i></td>
+		<td>Starts the print directly on the device set in <i>Options</i> &rarr; <i>Direct print to</i></td>
+	</tr>
+	<tr>
+		<td><img src="img/print_pdf.png"/></td>
+		<td><i>Export PDF</i></td>
+		<td>Creates a PDF file of the selected report with the parameters in <i>Options</i> &rarr; <i>Export to PDF file</i></td>
+	</tr>
+</table>
+    <p>The window always has four tabs:</p>
+    <ul>
+    	<li><i>Parameters</i>: the specific parameters required by the selected report</li>
+    	<li><i>Filters</i>: filters the data to consider in the print</li>
+    	<li><i>Options</i>: sets some options about the printer choice, the PDF export and the default configuration</li>
+    	<li><i>Customize</i>: creates and changes the print configurations</li>
+    </ul>
+    <p>The <i>Parameters</i> tab is disabled when the selected report needs no parameters.</p>
+    <p>The <i>Customize</i> tab is visible and available only to the users that can edit reports.</p>
+    <h2>Options</h2>
+    <p><img src="img/print_options.png"/></p>
+    <p>The tab sets the following parameters:</p>
+    <ul>
+    	<li><i>Direct print to</i>: choose the printer to use for the direct print</li>
+    	<li><i>Set as default</i>: sets the current configuration as the default of the user; the default configuration is proposed automatically when the print window opens</li>
+    	<li><i>Export to PDF file</i>: sets the parameters for the generation of the PDF file</li>
+    		<ul>
+    			<li><i>Directory</i>: the place on the filesystem where the PDF file is saved</li>
+    			<li><i>File name</i>: the name of the PDF file to create</li>
+    			<li><i>Open PDF file after creation</i>: when checked the file is opened after its creation
+    			with the program the operating system uses for PDF files</li>
+    			<li><i>PDF version</i>: the <a href="https://doc.qt.io/" title="Qt documentation">Qt</a> libraries can generate PDF files in one of these formats:
+    				<ul>
+    					<li>PDF 1.4</li>
+    					<li>PDF/A-1b</li>
+    					<li>PDF 1.6</li>
+    					<li>PDF/X-4</li>
+    				</ul>
+    			</li>
+    			<li><i>Resolution</i>:  The default resolution of 100 dpi should be right in all situations and operating systems. If the page turns out too small or too large for its content, this parameter can be changed. Usually on Windows the resolution to use is 96 dpi while on MacOS it is 72 dpi</li>
+    		</ul>
+    </ul>
+    <h2>Customize</h2>
+    <p><img src="img/print_customize.png"/></p>
+    <p>The tab creates, changes and deletes the print configurations used often.</p>
+    <p>In the <i>Current customization</i> box these actions are available:</p>
+    <ul>
+    	<li><i>Update</i>: stores the settings of <i>Parameters</i> and <i>Filters</i> in the current configuration</li>
+    	<li><i>Delete</i>: deletes the current configuration</li>
+    	<li><i>Set as class default</i>: the class default configuration is proposed automatically when the window opens if there is no user default configuration</li>
+    	<li><i>Set sorting to</i>: sets the order of the configurations in the selection box, by the index given</li>
+    </ul>
+    <p>To <u>create a new print configuration</u> you need to:</p>
+    <ul>
+    	<li>Choose the report to use in <i>Print method / Report class / Report</i></li>
+    	<li>Enter the name in <i>New adaptation</i></li>
+    	<li>Click <i>Create</i>: the new customization is selected and activated automatically</li>
+    	<li>set the <i>Parameters</i> and <i>Filters</i> you need</li>
+    	<li>click <i>Current customization</i> &rarr; <i>Update</i></li>
+    </ul>
+    <p>The window works the same way for <i>Driver</i> reports and for <i>Esc/Pos</i> reports.</p>
+    <p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

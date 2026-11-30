@@ -1,0 +1,21 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Connection history</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>Connection history</h1>
+    <p>It shows the list of the past logins that are over, with both the login and the logout date, with the same information
+    as the <a href="connection.html" title="Connections">Connections</a> form plus the logout date and time.</p>
+    <p><img src="img/connection_history.png" /></p>
+    <p>To keep the number of records from growing too much there are these functions:</p>
+    <ul>
+      <li><i>Delete older records</i>: deletes the logins older than a number of days, asked afterwards.</li>
+      <li><i>Delete all records</i>: empties the history, a confirmation is asked before going on.</li>
+      <li><i>Automatic deletion after</i>: when checked it turns on the automatic deletion of the old log records.</li>
+      <li><i>days</i>: the number of days, from the logout date, used to decide whether a record has to be deleted.</li>
+      <li><i>Update setting</i>: updates the parameters of the automatic cleaning.</li>
+    </ul>
+    <p>When the <u>automatic deletion</u> is on, it runs every time any client logs out, through an Sql trigger, and deletes the records whose number of days between the current date and the logout date is greater than the one set.</p>
+<p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

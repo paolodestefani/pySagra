@@ -7,7 +7,7 @@
     <p>E' possibile memorizzare nel database alcuni script in python che vengono eseguiti allo scattare di alcune condizioni. In questo modo &egrave; possibile cambiare il comportamento delle schede e finestre senza modificare il codice sorgente del programma. Ad esempio si pu&ograve; attivare un controllo in pi&ugrave; al salvataggio di un articolo.</p>
     <p><img src="img/scripting.png" /></p>
     <p>Nell'esempio in figura vengono stampati dei messaggi in console (se disponibile) e viene aperta una MessageBox di informazioni <b>dopo</b> l'apertura dell'anagrafica delle casse solo se si &egrave; sull'azienda <i>Pro loco</i></p>
-    <p>Impostazioni dell'anagrafica degli script:</p>
+    <h2>Impostazioni</h2>
     <ul>
       <li><i>Classe</i>: la scheda o la finestra a cui si applica lo script</li>
       <li><i>Metodo</i>: l'operazione della scheda, per esempio salvataggio, cancellazione o nuovo; <i>__init__</i> &egrave; l'apertura della scheda</li>
@@ -21,7 +21,7 @@
     </ul>
     <p>Gli script non hanno un codice, gli viene attribuito un ID automatico e sono identificati dalla combinazione di <i>Classe</i>, <i>Metodo</i>, <i>Scatta</i> e <i>Azienda</i>. Di conseguenza non possono essere inseriti 2 script per la stessa combinazione di parametri indicata.</p>
     <p>E' possibile impostare il font e la dimensione del carattere da utilizzare nel riquadro <i>Script python</i></p>
-    <p>Gli script possono essere caricati da filesystema a database e scaricati da database a filesystem tramite i tasti:</p>
+    <p>Gli script possono essere caricati da filesystem a database e scaricati da database a filesystem tramite i tasti:</p>
     <ul>
     	<li><i>Scarica ...</i>: memorizza su un file lo script corrente. Viene richiesta solo la posizione nel filesystem, il nome del file viene costruito come &lt;azienda&gt;_&lt;classe&gt;_&lt;metodo&gt;_&lt;scatta&gt;.scp.zip</li>
     	<li><i>Carica ...</i>: importa da file in formato scp.zip uno script su database</li>
@@ -29,7 +29,6 @@
     	<li><i>Carica tutti gli script ...</i>: importa tutti gli script presenti in una cartella in file scp.zip nel database</li>
     </ul>
     <p>Il formato scp.zip &egrave; un file di testo contenente tutte le impostazioni dell'anagrafica dello script e compresso in formato zip.</p>
-    <br>
 	<p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
 </html>

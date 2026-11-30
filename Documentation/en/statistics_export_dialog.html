@@ -1,0 +1,22 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Export statistical data</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>Export statistical data</h1>
+    <p>This form exports the statistical data to two CSV files, header and detail, to be opened with a spreadsheet:</p>
+    <p><img src="img/statistics_export.png" /></p>
+    <h2>Parameters</h2>
+    <ul>
+      <li><i>Headers file</i>: name and path of the file with one row for each order (date, time, day part, cash desk, delivery, table,
+      customer, covers, amounts).</li>
+      <li><i>Details file</i>: name and path of the file with one row for each ordered item (department, item, variants,
+      quantity, price, amount).</li>
+      <li><i>From event</i> and <i>To event</i>: choose the events to export, or <i>Include ALL events</i>
+        to take all of them at once.</li>
+    </ul>
+    <p>The fields are separated by a semicolon and the numbers use the decimal separator of the user's language.
+    If there is an error, for example a file that can not be written, the window stays open to correct and try again.</p>
+    <p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

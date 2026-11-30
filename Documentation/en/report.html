@@ -1,20 +1,35 @@
 <html lang="en">
   <head>
-    <title>pySagra - Reports</title>
+    <title>pySagra - Report</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>Reports</h1>
-    <p>The definitions of the reports used by the program, saved in the database. Every report has its print method (driver for the
-    printers of the operating system, ESC/POS for the thermal printers), a class that says where it is used and a language.</p>
+    <h1>Report</h1>
+    <p>The definitions of the reports used by the program are created and changed in this form and saved in the database.
+    Every report has its <i>Print method</i> (driver for the printers of the operating system, ESC/POS for the thermal printers),
+    a <i>Class</i> that says where it is used and a <i>Language/Country</i>.</p>
     <p><img src="img/report.png" /></p>
+    <h2>Settings</h2>
     <ul>
-      <li><i>Print Method</i>, <i>Code</i>, <i>Language/Country</i>, <i>Class</i> and <i>Description</i>.</li>
-      <li><i>System report</i>: a report of the program, which can not be changed nor deleted.</li>
-      <li><i>XML report definition</i>: the text of the report, with the search (<i>Find text</i>) and the font choice.</li>
-      <li><i>Download ...</i> and <i>Upload ...</i> save and load a report to and from a file; <i>Download all ...</i> and
-      <i>Upload all ...</i> do the same with all the reports of a folder, for example after an update. At the end the program says
-      how many reports it could not handle.</li>
+      <li><i>Print method</i>: it can be "Driver" or "ESC/POS"</li>
+      <li><i>Code</i>: alphanumeric string that identifies the report</li>
+      <li><i>Language/Country</i>: the language the report was made for</li>
+      <li><i>Class</i>: a group of reports with a specific purpose</li>
+      <li><i>Description</i>: the description of the report, always editable</li>
+      <li><i>System report</i>: a system report can not be changed nor deleted</li>
+      <li><i>XML report definition</i>: the XML text of the report definition; tags, structure, elements, etc. differ between "Driver" and "ESC/POS" reports</li>
+      <li><i>Find text</i>: searches for text strings in the XML definition of the report</li>
+      <li><i>Font</i>: chooses the font, and its size, used to show the XML report definition</li>
     </ul>
-    <p>The print of a report is tried with the <a href="print.html">Print</a> window.</p>
+    <p>The buttons let you:</p>
+    <ul>
+      <li><i>Image to clipboard</i>: copies the content of an image (bmp, png, jpg) to the clipboard in base64 format, so that it can be pasted as text into the report definition: useful to embed images in the report definition</li>
+      <li><i>Delete All</i>: deletes, after confirmation, ALL the reports in the database</li>
+      <li><i>Download ...</i>: saves the current report to the filesystem, compressed in zip format, asking only for the place; the file name is built as &lt;report_code&gt;_&lt;localization&gt;.rpt.zip</li>
+      <li><i>Upload ...</i>: loads a report from a .rpt.zip file</li>
+      <li><i>Download all ...</i>: saves all the reports to the filesystem in rpt.zip format, asking only for the folder; the file names are built as above but with a two characters counter as prefix, &lt;counter&gt;_&lt;report_code&gt;_&lt;localization&gt;.rpt.zip. The list is sorted, so unless reports with new codes are added the counter given is always the same, and it is better to export the whole list of reports every time rather than only the changed ones</li>
+      <li><i>Upload all ...</i>: imports into the database all the rpt.zip reports in a folder of the filesystem</li>
+    </ul>
+    <p>Printing a report always goes through the <a href="print_dialog.html">Print</a> window, in the <i>Edit</i> menu and toolbar.</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

@@ -4,19 +4,30 @@
   </head>
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Ordinato consegnato</h1>
-    <p>Per ogni articolo con <i>Controllo consegnato</i> mostra, giorno per giorno e per pranzo e cena, quanto &egrave;
-    stato ordinato e non ancora consegnato e quanto &egrave; stato consegnato. Serve per esempio alla cucina o alla griglia per
-    sapere quante porzioni preparare.</p>
-    <p>Senza la <i>Gestione dell'avanzamento degli ordini</i> delle <i>Impostazioni</i>, tutto va subito in consegnato.</p>
+    <p>Questa scheda mostra per ogni <a href="item.html" title="Articoli">articolo</a> con <i>Controllo consegnato</i>,
+         giorno per giorno e per pranzo e cena, quanto &egrave; stato ordinato e non ancora consegnato e quanto
+         &egrave; stato consegnato. Serve per esempio alla cucina o alla griglia per sapere quante porzioni preparare.</p>
+    <p>Senza la <i>Gestione dell'avanzamento degli ordini</i> delle <a href="settings_dialog.html" title="Impostazioni">Impostazioni</a>, 
+        le quantit&agrave; ordinate vengono subito considerate consegnate.</p>
     <p><img src="img/ordered_delivered.png" /></p>
+    <h2>Informazioni visualizzate</h2>
     <ul>
-      <li><i>Evento</i>, <i>Data dell'evento</i> e <i>P/C</i> (pranzo o cena): il turno.</li>
-      <li><i>Descrizione articolo</i>.</li>
-      <li><i>Ordinato</i>: la quantit&agrave; negli ordini il cui reparto non ha ancora consegnato.</li>
-      <li><i>Consegnato</i>: la quantit&agrave; gi&agrave; consegnata, cio&egrave; letta in <i>Avanzamento ordini</i>.</li>
+      <li><i>Evento</i>: evento corrente o selezionato tramite il tasto dei filtri</li>
+      <li><i>Data dell'evento</i>: data all'interno dell'evento che ha ordini inseriti</li>
+      <li><i>P/C</i>: (pranzo o cena) ovvero il turno.</li>
+      <li><i>Descrizione articolo</i>: articolo presente negli ordini</li>
+      <li><i>Ordinato</i>: la quantit&agrave; residua degli ordini ovvero ordinata ma non ancora consegnata</li>
+      <li><i>Consegnato</i>: la quantit&agrave; gi&agrave; consegnata, cio&egrave; letta in 
+        <a href="order_progress.html" title="Avanzamento ordini">Avanzamento ordini</a> se &egrave; attiva 
+        la <i>Gestione dell'avanzamento degli ordini</i> delle <a href="settings_dialog.html" title="Impostazioni">Impostazioni</a>
+        altrimenti coincide con l'<i>Ordinato</i></li>
+      <li><i>Totale</i>: somma di <i>Ordinato</i> e <i>Consegnato</i></li>
     </ul>
-    <p><i>Solo Ordinato &gt; 0</i> nasconde gli articoli senza ordinato. Con il filtro si scelgono evento, data e parte del
-    giorno; la stampa usa lo stesso filtro.</p>
-    <p>Un kit conta come kit intero; un menu viene contato nei suoi articoli.</p>
+    <p><i>Solo Ordinato &gt; 0</i> nasconde gli articoli senza ordinato ovvero quelli che non hanno ordini inevasi. 
+        Con il filtro si scelgono evento, data e parte del giorno; la stampa usa lo stesso filtro.</p>
+    <p>Un kit conta come kit intero ovvero come gli altri articoli non kit; un menu viene contato nei suoi articoli.</p>
+    <p>&Egrave; disponibile un <a href="event_tool_dialog.html" title="Ricalcolo ordinato consegnato">tool di ricalcolo 
+        dell'ordinato consegnato per evento</a>.</p>
+    <p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
 </html>

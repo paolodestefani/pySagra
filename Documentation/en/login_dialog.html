@@ -1,0 +1,106 @@
+<html lang="en">
+  <head>
+    <title>
+      Login procedure
+    </title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>
+      Login procedure
+    </h1>
+    <p>To use <b>pySagra</b> the program must connect
+    to a PostgreSQL database server where a <b>pySagra</b>
+    application database is already installed. See
+    the <a href="installation.html">installation instructions</a> of the server and of the
+    application database.</p>
+    <p>
+     The first time the application starts it asks for the connection parameters
+	 of the server, and the window looks like in the picture:
+	 <p><img src="img/login1.png"/></p>
+    </p>
+    <h2>
+      Parameters
+    </h2>
+    <p>To connect to the database server you need to set:</p>
+    <ul>
+      <li>
+        <b>User:</b> enter the application user code. The text entered
+        is case sensitive, so "Paolo" and "paolo" are
+        two different users.
+      </li>
+      <li>
+        <b>Password:</b> enter the password of the selected
+        user. It may be optional, depending on
+        how the authentication of the users
+		is configured.
+      </li>
+      <li>
+        <b>Server:</b> enter the name of the computer that acts
+        as database server. The ip address of the server
+        can be entered too (e.g. 192.168.1.1). If the
+        program runs on the same computer where
+        the database server runs, you can
+        enter the computer name 'localhost' or the ip
+        127.0.0.1
+      </li>
+      <li>
+        <b>Port:</b> the TCP port to use for the
+        connection. PostgreSQL installations usually
+        use port 5432; ask the network administrator
+        if a different port is used
+      </li>
+      <li>
+        <b>Database:</b> the name of the database to
+        connect to
+      </li>
+      <li>
+        <b>DB User:</b> the name of the database user
+        to log in to the database server and access the application database.
+        This is a user of the PostgreSQL server and has
+        nothing to do with the application user asked above.
+      </li>
+      <li>
+        <b>DB Password:</b> the password of the database user
+        above.
+      </li>
+    </ul>
+    <p>The <b>Clear local stored settings</b> button
+	  resets the settings of the application
+	  stored locally on the PC, not in the database,
+	  that caused problems. Typical examples are:
+	  all the toolbars hidden by mistake,
+	  a window size changed so that the window is no longer visible, etc.</p>
+	<h2>Default users</h2>
+    <p>There are 2 default application system users that
+		 can not be changed:
+		<ul>
+			<li><b>system</b> with password <i>system</i></li>
+			<li><b>sistema</b> with password <i>sistema</i></li>
+		</ul>
+		<p>These users are administrators and have
+		a menu and a profile that give them full access
+		 to all the features of the program. It is advisable
+		 to change their password at the first login, but it is not
+		 required</p>
+		<p>There are also 2 more preloaded users:</p>
+		<ul>
+			<li><b>user</b> with password <i>user</i></li>
+			<li><b>utente</b> with password <i>utente</i></li>
+		</ul>
+		<p>Being normal users they can be changed and deleted too.
+		They have various limitations, but any
+		administrator can change their permissions, profiles and menus</p>
+	<h2>Next logins</h2>
+    <p>
+      The first time you access a server <b>ALL</b> these
+      parameters must be set. The next times
+      the same parameters already used successfully
+      are proposed again, except the application user name and
+      its password:
+	  <p><img src="img/login2.png"/></p>
+	  To change the parameters click the
+	  <i>Connection details</i> box
+	</p>
+    <p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

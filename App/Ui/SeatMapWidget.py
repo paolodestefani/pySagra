@@ -501,7 +501,7 @@ class Ui_SeatMapWidget(object):
         self.groupBoxTableCode.setTitle(QCoreApplication.translate("SeatMapWidget", u"Table code", None))
         self.radioButtonRowColumn.setText(QCoreApplication.translate("SeatMapWidget", u"row + column", None))
         self.radioButtonColumnRow.setText(QCoreApplication.translate("SeatMapWidget", u"column + row", None))
-        self.label_9.setText(QCoreApplication.translate("SeatMapWidget", u"Pefix", None))
+        self.label_9.setText(QCoreApplication.translate("SeatMapWidget", u"Prefix", None))
         self.label_10.setText(QCoreApplication.translate("SeatMapWidget", u"Row padding", None))
         self.label_11.setText(QCoreApplication.translate("SeatMapWidget", u"Column padding", None))
         self.label_12.setText(QCoreApplication.translate("SeatMapWidget", u"Suffix", None))

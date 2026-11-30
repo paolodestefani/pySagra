@@ -1,21 +1,30 @@
 <html lang="en">
   <head>
-    <title>pySagra - Menus</title>
+    <title>pySagra - Menu</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>Menus</h1>
-    <p>The menu of the main window, organized as a tree: every entry can be an action, a submenu or a separator. Every user gets
-    a menu for each company.</p>
-    <p><img src="img/menu.png" /></p>
+    <h1>Menu</h1>
+    <p>This form creates, changes and deletes the menus of the main window. Every menu is a tree where every entry can be an:</p>
     <ul>
-      <li><i>Code</i> and <i>Description</i> of the menu.</li>
-      <li><i>System menu</i>: a menu of the program, which can not be changed nor deleted. To change it, make a copy with
-      <i>Duplicate</i>.</li>
-      <li>The tree of the entries: for each entry the code, the shown description, the sorting, the type (action, menu or separator)
-      and the action. The buttons add an entry under the chosen one or after it, or remove it.</li>
+    	<li><i>Action</i></li>
+    	<li><i>Submenu</i></li>
+    	<li><i>Separator</i></li>
     </ul>
-    <p>A submenu can be used by several menus, and a change applies to all the ones that use it. The submenus used by a system menu
-    too are read only: to change them, create a new one with another code.</p>
-    <p>The context menu of the tree saves width, position and visibility of the columns.</p>
+    <p>The <i>Action</i> opens the management of an archive or a window of the program. <i>Submenus</i> and <i>Separators</i> change the structure and the look of the menu.</p>
+    <p>Every user, for each company, gets a menu when logging in to the program or changing company.</p>
+    <p><img src="img/menu.png" /></p>
+    <h2>Settings</h2>
+    <ul>
+      <li><i>Code</i>: alphanumeric field that identifies the menu. It can not be changed</li>
+      <li><i>Description</i>: the description of the menu, always editable</li>
+      <li><i>System</i>: a system menu can not be changed nor deleted</li>
+      <li>The <i>tree of the entries</i>: for every entry the code, the description shown, the sorting, the type (action, menu or
+      separator) and the action. The buttons add an entry under the chosen one or after it, or remove it.</li>
+    </ul>
+    <p>A submenu can be used by several menus, and a change applies to all the menus that use it. The submenus used
+    by a system menu too are read only: to change them, create a new one with another code.</p>
+    <p>With the context menu of the tree you save width, position and visibility of the columns.</p>
+    <p>Since a system menu can not be changed, you can make a copy of it with <i>Duplicate</i> and then change the new menu.</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

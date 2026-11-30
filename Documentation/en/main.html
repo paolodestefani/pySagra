@@ -1,180 +1,153 @@
 <html lang="en">
   <head>
     <title>
-      Documentation on pySagra
+      pySagra documentation
     </title>
   </head>
-  <body>
+  <body style="font-family: Arial, Sans-Serif;">
     <h1>
-      Documentation on pySagra
+      pySagra documentation
     </h1>
-<center><img src="img/pySagra.png"></center>
-
-<p>Table of contents:</p>
-<ul>
-    <li><a href="#overview">Overview</a></li>
-    <li><a href="#framework">System Architecture</a></li>
-    <li><a href="#user_interface">User Interface</a></li>
-</ul>
-
+<img src="img/pySagra.png">
 <h2 id="overview">Overview</h2>
-<p>One of the traditional and cultural characteristics across Italy is
-the presence of <b>Sagre</b> (local festivals). As clarified by 
-<a href="https://en.wikipedia.org/wiki/Sagra_(festival)">wikipedia</a>, a
-sagra is a popular local festival held annually.
-It traditionally originates from a religious celebration, held
-on the occasion of a consecration or to commemorate a saint 
+<p>One of the folk traditions all over Italy is
+the <b>Sagra</b>. As
+<a href="https://it.wikipedia.org/wiki/Sagra_(festa)">wikipedia</a> explains,
+a sagra is a popular local festival held every year,
+which traditionally comes from a religious feast, held
+for a consecration or to commemorate a saint
 (usually the patron saint), but it is also used to celebrate
-the harvest or to promote a local food and wine product. During a 
-sagra, a local fair, a market, and various celebrations usually take place. 
-The most important area of the festival, at least
-from a culinary perspective, is the food stand.  
-<b>pySagra</b> was born from the need to manage the food stand 
-of my hometown's festival. The management workflow starts from 
-taking product orders, typically first courses,
-second courses, drinks, etc., and the subsequent distribution of order tickets,
-which act as actual <i>production</i> orders, to the various departments of the stand,
-such as the bar, the kitchen, as well as the pizzeria, ice cream station, etc. 
-Order entry takes place at the cash desks and must be as 
+the harvest or to promote a local food or wine product. During a
+sagra there are usually the local fair, the market and various
+celebrations. The most important place of the sagra, at least
+from the culinary point of view, is the food stand.</p>
+<p><b>pySagra</b> was born from the need to manage the food stand
+of the sagra of my home town. The work to manage starts from
+taking the orders of the products, usually first courses,
+second courses, drinks, etc., and the following distribution of the order tickets,
+real <i>production</i> orders, to the various departments of the stand,
+for example bar, kitchen, but also pizzeria, ice cream stand, etc.
+The orders are entered at the cash desks and this must be as
 fast and simple as possible. Once entered, the order
-is divided by department and routed to the relevant stations.
-Managing order fulfillment and product stock is
-usually unnecessary for this type of activity, which 
-prioritizes the speed of order handling and food delivery.
-At the end of the day or at the conclusion of the festival, results are verified
-through a revenue summary and various sales and consumption statistics.</p> 
-<p>The program allows managing all these aspects, from order loading
-to product delivery and final statistics.</p>
-<p>The features of the application can be summarized
+is split by department and sent to the departments involved.
+Managing the fulfillment of the orders and the stock of the products is
+usually unnecessary for this kind of activity, which
+puts first the speed of the order handling and of the delivery of the dishes.
+At the end of the day or of the sagra the results are checked
+with a summary of the takings and various sales
+and consumption statistics.</p> 
+<p>The program manages all these aspects, from the entry
+of the order to the delivery of the products and to the final statistics.</p>
+<p>The features of the application can be summed up
 in the following points:</p>
 <ul>
-<li><b>Event</b> management: all operations are always
- referenced to a specific event (e.g., Pepper Festival,
+	<li>Management of the <b>events</b>: all the operations always
+ refer to a specific event (e.g. Pepper Festival,
   Beer Festival, etc.).</li>
-<li><b>Department</b> management (e.g., Bar, Kitchen, Pizzeria, etc.).
- Some departments may be unavailable for specific events.</li>
-<li>Management of sales and consumption <b>items</b>, distinguishing them
-into basic items, <b>kits</b> - composite items (e.g., trio platter:
- sausages + ribs + pork chop) and <b>menus</b> - groupings
-  of items from various departments (e.g., festival menu: beer + trio platter
-  + french fries). Kits must consist only of
-      basic items. Menus can contain kits.</li>
-<li>Management of item <b>variants</b> (e.g., pizza
-margherita without mozzarella, with spicy salami, etc.). The variant
-can include a price surcharge.</li>
-<li>Management of <b>dine-in (table)</b> or <b>takeout</b> delivery.</li>
-<li><b>Stock</b> control: for basic items
-that need monitoring, it is possible to input the
-available stock. The program automatically updates the
-availability based on sales made and subsequent consumption.</li>
-<li><b>Ordered - Delivered</b> control: for
-items that need monitoring, it is possible to track 
-the committed quantity and the subsequent delivery, also managing
-order fulfillment. The program automatically updates the
-order status (entered, processing, fulfilled) based on the
+	<li>Management of the <b>departments</b> (e.g. Bar, Kitchen, Pizzeria, etc.).
+ Some departments can be unavailable for specific events.</li>
+	<li>Management of the sale and consumption <b>items</b>, split into
+basic items, <b>kits</b> - composite items (e.g. trio:
+ sausages + ribs + chop) and <b>menus</b> - groups
+  of items of various departments (e.g. sagra menu: beer + trio
+  + chips). The kits must be made of basic
+      items only. The menus can contain kits.</li>
+	<li>Management of the item <b>variants</b> (e.g. pizza
+margherita without mozzarella, with salami, etc.). A variant
+can add a price increase.</li>
+	<li>Management of the delivery to the <b>table</b> or for <b>takeaway</b>.</li>
+	<li><b>Stock</b> control: for the basic items
+you want to monitor, the available stock can be
+entered. The program updates the availability
+automatically, according to the sales made and the
+resulting consumption.</li>
+	<li><b>Ordered - delivered</b> control: for the
+items you want to monitor, the committed quantity
+and the following delivery can be tracked, managing the
+fulfillment of the order too. The program updates the
+status of the order (acquired, in progress, processed) automatically, according to the
 deliveries made.</li>
-<li><b>Sales order</b> management via a loading screen
- optimized and designed to achieve the
-maximum entry speed. Check for the existence of the
-indicated table. Possibility to select the table from
-an interactive layout map of existing tables. Check for the 
-availability of the entered items, considering the 
-components for kits and menus. Automatic calculation of 
-order total, amount received, any value discounts
-  (e.g., vouchers), change due, etc. Display of possible variants.</li>
-<li>Possibility to insert notes per department</li>
-<li>Orders can also be entered in a web application
-that generates a QR Code that can be scanned at the cash desk for quick acquisition,
-followed only by payment.</li>
-<li>Generation of the <b>order printout</b> for the customer, 
-specific printouts for the various departments involved, and one for
- table covers only. All these printouts are optional and available in various formats</li>
-<li>Printout of <b>revenue</b> by day and half-day</li>
-<li>Continuous display and printing of item availability 
-or the components of kits and menus.</li>
-<li>Management of various <b>sales and consumption statistics</b>, including
+	<li>Management of the <b>sales orders</b> with an entry form
+ optimized to reach the
+highest entry speed. Check that the
+ table entered exists. The table can be chosen from
+ a list-map of the existing tables. Check of the
+ availability of the items entered, considering the
+ components of kits and menus. Automatic computation of
+ order total, amount received, discount by value, if any
+  (e.g. vouchers), change, etc. Display of the possible variants.</li>
+	<li><b>Notes for each department</b> can be entered</li>
+	<li>The orders can also be entered in a web
+application that generates a <b>QR Code</b>, which can be entered at the cash desk to acquire
+the data quickly, followed only by the check and the payment.</li>
+	<li>Generation of the <b>order print</b> for the customer,
+specific prints for the various departments involved and one for the
+ covers only. All these prints are optional and available in various formats</li>
+	<li>Print of the <b>takings</b> by day and half day</li>
+	<li>Continuous display and print of the <b>availability</b>
+of the items or of the components of kits and menus.</li>
+	<li>Management of various <b>sales and consumption statistics</b>, also
 comparing different events and periods</li>
-<li>All <b>records</b> (events, departments, items,
-etc.) and available statistics can be viewed,
-printed in A4 format, and <b>exported</b> to CSV/Excel</li>
-<li>The application is <b>cross-platform</b>: developed and tested
- on Mac OSX and Windows, it should also function correctly on Linux.</li> 
+	<li>All the <b>archives</b> (events, departments, items,
+etc.) and the available statistics can be shown,
+printed in A4 format and <b>exported</b> to CSV/Excel</li>
+	<li>The application is <b>cross-platform</b>: developed and tested
+ on Mac OSX and Windows, it should work correctly on Linux too.</li> 
  </ul>
+<p><a class="top" href="#top" title="top">Top of page</a></p>
+<p>In the following pages the screenshots were taken on <i>MacOS 27 Golden Gate</i>
+with the <i>Dark</i> appearance, the native <i>macOS</i> theme and the <i>Flatwoken</i> icon set.</p>
 
-<p><a class="top" href="#top" title="top">Back to top</a></p>
-
-<h2 id="framework">Application Architecture</h2>
-<p>This program was developed with
-some specific goals in mind:</p>
-<ul>
-    <li>Create an application with a graphical interface based on
- an SQL database server</li>
- <li>Create a multi-user application with a client/server architecture</li>
-<li>The application must be cross-platform and available
-at low or no cost to anyone who requests it</li>
-</ul>
-<p>To build this application based on the previous premises,
-the following tools were chosen:</p>
-<ul>
-    <li>the <a href="https://www.python.org/">Python</a> programming language
-in version 3.14</li>
-<li>the <a href="https://www.qt.io/">Qt</a> libraries in version 6.x</li>
-<li>the binding to the Qt libraries <a href="https://doc.qt.io/qtforpython-6/">Qt for Python</a> in version 6.x</li>
-<li>The <a href="https://www.postgresql.org">PostgreSQL</a> database server in version
- 18.x or later</li>
-<li>The PostgreSQL connector for Python <a href="https://www.psycopg.org/">Psycopg</a> in version
-3.3.x or later</li>
-<li>the default icon set is <a href="https://github.com/KDE/oxygen-icons">oxygen</a> 
-    but other icon packs downloaded from 
-    <a href="https://www.iconarchive.com">Iconarchive</a> are also available</li>
-<li>the pySagra icon is part of the DelliOS System Icons set
-by <a href="https://dellustrations.com">dellustrations.com</a></li>
-</ul>
-<p>All the listed tools are cross-platform and
-available free of charge</p>
-
-<p><a class="top" href="#top" title="top">Back to top</a></p>
-    
-<h2 id="user_interface">User Interface</h2>
-<p>The application's user interface:</p>
-<p align="left"><img src="img/main_window.png" width="1440" height="900" /></p>
-<p><b>Keyboard on macOS</b>: to reach the buttons with the Tab key too, the ones of the confirmation
-messages included, turn on <i>Keyboard navigation</i> in <i>System Settings &rarr; Keyboard</i>;
-otherwise the buttons can be used with the mouse only. Windows and Linux need nothing.</p>
-<p align="left"><a href="login.html" title="login">Login procedure</a>
-<p align="left"><a href="item.html" title="item">Items</a></p>
-<p align="left"><a href="cash_desk.html" title="cash_desk">Cash desk</a></p>
-<p align="left"><a href="department.html" title="department">Departments</a></p>
-<p align="left"><a href="seat_map.html" title="seat_map">Seat map</a></p>
-<p align="left"><a href="price_list.html" title="price_list">Price lists</a></p>
-<p align="left"><a href="event.html" title="event">Events</a></p>
-<p align="left"><a href="escpos_printer.html" title="escpos_printer">ESC/POS printers</a></p>
-<p align="left"><a href="order_print_settings.html" title="order_print_settings">Order print settings</a></p>
-<p align="left"><a href="order_entry.html" title="order_entry">Order entry</a></p>
-<p align="left"><a href="order_archive.html" title="order_archive">Orders</a></p>
-<p align="left"><a href="order_progress.html" title="order_progress">Order progress</a></p>
-<p align="left"><a href="order_numbering.html" title="order_numbering">Order numbers</a></p>
-<p align="left"><a href="ordered_delivered.html" title="ordered_delivered">Ordered delivered</a></p>
-<p align="left"><a href="inventory.html" title="inventory">Inventory</a></p>
-<p align="left"><a href="event_tool.html" title="event_tool">Event based tool</a></p>
-<p align="left"><a href="delete_tool.html" title="delete_tool">Delete tool</a></p>
-<p align="left"><a href="copy_tool.html" title="copy_tool">Copy tool</a></p>
-<p align="left"><a href="statistics.html" title="statistics">Statistics</a></p>
-<p align="left"><a href="sales_summary.html" title="sales_summary">Sales summary</a></p>
-<p align="left"><a href="update_wos.html" title="update_wos">Update Web Order Server</a></p>
-<p align="left"><a href="print.html" title="print">Print</a></p>
-<p align="left"><a href="settings.html" title="settings">Settings</a></p>
-<p align="left"><a href="company.html" title="company">Companies</a></p>
-<p align="left"><a href="user.html" title="user">Users</a></p>
-<p align="left"><a href="change_password.html" title="change_password">Change password</a></p>
-<p align="left"><a href="change_company.html" title="change_company">Change company</a></p>
-<p align="left"><a href="profile.html" title="profile">Profiles</a></p>
-<p align="left"><a href="menu.html" title="menu">Menus</a></p>
-<p align="left"><a href="toolbar.html" title="toolbar">Toolbars</a></p>
-<p align="left"><a href="report.html" title="report">Reports</a></p>
-<p align="left"><a href="scripting.html" title="scripting">Python scripting</a></p>
-<p align="left"><a href="adaptation.html" title="adaptation">Customizations</a></p>
-<p align="left"><a href="connection.html" title="connection">Connections</a></p>
-<p><a class="top" href="#top" title="top">Back to top</a></p>
+<h3>Installation</h3>
+<p align="left"><a href="software_architecture.html" title="Architecture">Architecture</a></p>
+<p align="left"><a href="installation.html" title="Installation">Installation</a></p>
+<h3>User interface</h3>
+<p align="left"><a href="login_dialog.html" title="Login">Login procedure</a></p>
+<p align="left"><a href="main_window.html" title="Main window">Main window</a></p>
+<p align="left"><a href="sort_filter_dialog.html" title="Filter and sort">Filter and sort</a></p>
+<p align="left"><a href="item_view.html" title="Grid view">Grid view</a></p>
+<p align="left"><a href="print_dialog.html" title="Print management">Print management</a></p>
+<h3>System</h3>
+<p align="left"><a href="preferences_dialog.html" title="Preferences">Preferences</a></p>
+<p align="left"><a href="change_company_dialog.html" title="Change company">Change company</a></p>
+<p align="left"><a href="change_password_dialog.html" title="Change password">Change password</a></p>
+<p align="left"><a href="connection.html" title="Connections">Connections</a></p>
+<p align="left"><a href="connection_history.html" title="Connection history">Connection history</a></p>
+<p align="left"><a href="company.html" title="Companies">Companies</a></p>
+<p align="left"><a href="profile.html" title="Profiles">User profiles</a></p>
+<p align="left"><a href="user.html" title="Users">Users</a></p>
+<p align="left"><a href="menu.html" title="Menu">Menu</a></p>
+<p align="left"><a href="toolbar.html" title="Toolbar">Toolbar</a></p>
+<p align="left"><a href="report.html" title="Report">Report</a></p>
+<p align="left"><a href="scripting.html" title="Scripting">Python scripting</a></p>
+<p align="left"><a href="adaptation_dialog.html" title="Customizations">Customizations</a></p>
+<h3>File</h3>
+<p align="left"><a href="cash_desk.html" title="Cash desks">Cash desks</a></p>
+<p align="left"><a href="escpos_printer.html" title="ESC/POS Printers">ESC/POS Printers</a></p>
+<p align="left"><a href="department.html" title="Departments">Departments</a></p>
+<p align="left"><a href="order_print_settings.html" title="Order print settings">Order print settings</a></p>
+<p align="left"><a href="seat_map.html" title="Seat map">Seat map</a></p>
+<p align="left"><a href="item.html" title="Items">Items</a></p>
+<p align="left"><a href="price_list.html" title="Price lists">Price lists</a></p>
+<p align="left"><a href="event.html" title="Events">Events</a></p>
+<p align="left"><a href="update_wos_dialog.html" title="Update WOS">Update the Web Order Server</a></p>
+<p align="left"><a href="order_archive.html" title="Orders">Orders</a></p>
+<p align="left"><a href="order_numbering.html" title="Order numbering">Order numbering</a></p>
+<p align="left"><a href="settings_dialog.html" title="Settings">Settings</a></p>
+<h3>Activity</h3>
+<p align="left"><a href="order_entry_dialog.html" title="Order entry">Order entry</a></p>
+<p align="left"><a href="inventory.html" title="Inventory">Inventory</a></p>
+<p align="left"><a href="ordered_delivered.html" title="Ordered delivered">Ordered delivered</a></p>
+<p align="left"><a href="order_progress.html" title="Order progress">Order progress</a></p>
+<p align="left"><a href="sales_summary.html" title="Sales summary">Sales summary</a></p>
+<h3>Statistics</h3>
+<p align="left"><a href="statistics_print_dialog.html" title="Print statistics">Print statistics</a></p>
+<p align="left"><a href="statistics_export_dialog.html" title="Export statistical data">Export statistical data</a></p>
+<h3>Tools</h3>
+<p align="left"><a href="event_tool_dialog.html" title="Event based tool">Event based tool</a></p>
+<p align="left"><a href="delete_tool_dialog.html" title="Delete tool">Delete tool</a></p>
+<p align="left"><a href="copy_tool_dialog.html" title="Copy tool">Copy tool</a></p>
+<br/>
+<p><a class="top" href="#top" title="top">Top of page</a></p>
  </body>
 </html>

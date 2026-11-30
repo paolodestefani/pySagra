@@ -368,7 +368,7 @@ def createActionDictionary(mw) -> None:
         QAction.MenuRole.NoRole)
 
     actionDefinition['edit_change_view'] = (
-        _tr("Action", 'Chenge view'),
+        _tr("Action", 'Change view'),
         mw.changeView,
         False,
         'edit_change',

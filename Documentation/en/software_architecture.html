@@ -1,0 +1,51 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Architecture</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h2 id="framework">Application architecture</h2>
+<p>This program was developed with
+some specific goals in mind:</p>
+<ul>
+    <li>Make an application with a graphical interface, based on
+ an SQL database server</li>
+ <li>Make a multiuser application with a client/server
+architecture</li>
+<li>The application must be cross-platform and available
+at low/no cost to anyone who asks for it</li>
+</ul>
+<p>To make this application, based on the premises
+above and on my programming knowledge, these tools were chosen:</p>
+<ul>
+    <li>the <a href="https://www.python.org/">Python</a> programming language
+in version 3.14</li>
+<li>the <a href="https://www.qt.io/">Qt</a> libraries in version 6.x</li>
+<li>the <a href="https://doc.qt.io/qtforpython-6/">Qt for Python</a> binding to the Qt libraries in version 6.x</li>
+<li>The <a href="https://www.postgresql.org">PostgreSQL</a> database server in version
+ 18.x or later</li>
+<li>The <a href="https://www.psycopg.org/">Psycopg</a> PostgreSQL connector for Python in version
+3.3.x or later</li>
+<li>the default icon set is <a href="https://github.com/KDE/oxygen-icons">oxygen</a>
+    but other icon packs, downloaded from
+    <a href="https://www.iconarchive.com">Iconarchive</a>, are available too</li>
+<li>the pySagra icon is part of the DelliOS System Icons set
+by <a href="https://dellustrations.com">dellustrations.com</a></li>
+</ul>
+<p>All the tools listed are cross-platform and
+available for free</p>
+<p>The program is a <b>desktop application</b> written in python, with PySide6 for the graphical interface and the prints,
+while it uses the psycopg library to access the PostgreSQL database.
+The <b>database server</b> must be installed beforehand and have a <b>pySagra</b> application database
+already installed.</p>
+<p>Every client accesses the <b>database</b> with a single connection that stays open until the program is closed.
+Every client talks directly to the database, there are no intermediate software layers. As a consequence the concurrency control
+is handled directly by the PostgreSQL server.</p> 
+<p>For the <b>prints</b> a report engine was made on the Qt graphic libraries, which uses
+the printer management of the operating system, the printer drivers. Later a report engine was added
+to print directly on Esc/Pos devices, the most common thermal printers for
+receipts and labels. Both print methods can also generate
+on-screen previews and PDF exports.</p>
+<p>A list of the application <b>users</b> and their passwords to access the program is kept. The users can be given access to specific companies only, and for each company a different profile can be set. The <b>profiles</b> define the access rights to the single functions of the program.</p>
+<p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

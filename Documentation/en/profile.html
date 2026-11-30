@@ -1,19 +1,30 @@
 <html lang="en">
   <head>
-    <title>pySagra - Profiles</title>
+    <title>pySagra - User profiles</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>Profiles</h1>
-    <p>A profile is a set of rights on the functions of the program; every user gets a profile for each company.</p>
+    <h1>User profiles</h1>
+    <p>A profile is a set of rights (<i>read</i>, <i>write</i>, <i>execute</i> )
+    on every function of the program; every user, for each company, gets a specific profile.</p>
     <p><img src="img/profile.png" /></p>
+    <h2>Settings</h2>
     <ul>
-      <li><i>Code</i> and <i>Description</i>.</li>
-      <li><i>System profile</i>: a profile of the program, which can not be changed nor deleted. To change it, make a copy
-      with <i>Duplicate</i>.</li>
-      <li><i>Actions</i>: for every function of the program, the <i>Read</i>, <i>Write</i> and <i>Execute</i> rights. Read opens
-      the archives, write lets change them, execute is for the functions as the order entry or the tools.</li>
-      <li><i>Fill actions</i>: adds the functions missing in the profile, with all the rights; <i>Set all actions to</i> gives all of them the same
-      rights, to correct one by one afterwards.</li>
+      <li><i>Code</i>: alphanumeric code of the profile, given when it is created and it can not be changed.</li>
+      <li><i>Description</i>: description of the profile, always editable.</li>
+      <li><i>System profile</i>: when checked the profile can not be changed nor deleted.</li>
+      <li><i>Action</i>: identifies a function of the program to give rights to.</li>
+      <li><i>Read</i>: lets you see an archive with read only access.</li>
+      <li><i>Write</i>: lets you change an archive with read and write access.</li>
+      <li><i>Execute</i>: lets you run operations, for example enter orders, change parameters, run the tools; it does not concern the archives but the operations that can be done in the program.</li>
     </ul>
+    <p>The buttons on the left:</p>
+    <ul>  
+      <li><i>Fill actions</i>: adds the actions missing in the profile.</li>
+      <li><i>Set all actions to</i>: gives all the actions the same read, write or execute rights.</li>
+      <li><i>Duplicate</i>: creates a new profile by duplicating an existing one.</li>
+    </ul>
+  <p>To create a new profile it is better to fill all the actions, set them to a default read value and then change the ones that need a different permission. An action with no value has no rights: it is the same as not checking any of the three read/write/execute permissions.</p>
+  <p>To change a system profile, make a copy of it with <i>Duplicate</i> and then change the copy.</p>
+<p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

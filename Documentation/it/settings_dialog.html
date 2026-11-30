@@ -5,36 +5,51 @@
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Impostazioni</h1>
     <p>Le impostazioni dell'azienda corrente, valide per tutti i computer.</p>
-    <p><img src="img/settings.png" /></p>
+    <p><img src="img/settings_main.png" /></p>
     <h2>Principale</h2>
     <ul>
-      <li><i>Formati</i>: i decimali di quantit&agrave;, prezzi e importi, e il simbolo della valuta.</li>
-      <li><i>Colore della giacenza normale per nuovi articoli</i>: i colori proposti per i pulsanti degli articoli vendibili.</li>
+      <li><i>Formati</i>: i decimali di quantit&agrave;, prezzi e importi, e il simbolo della valuta da utilizzare in stampa</li>
+      <li><i>Colore della giacenza normale per nuovi articoli</i>: i colori proposti per i pulsanti degli articoli vendibili</li>
       <li><i>Livelli di soglia della giacenza</i>: sotto il livello di avviso e sotto quello critico la giacenza degli articoli in
-      inventario cambia colore; il livello di avviso resta sempre sopra quello critico.</li>
-      <li><i>Gestione dell'avanzamento degli ordini (ordinato consegnato)</i>: con l'opzione attiva le copie reparto hanno un
-      codice a barre e l'ordine diventa evaso quando i reparti lo leggono in <i>Avanzamento ordini</i>; senza, ogni ordine
-      &egrave; evaso appena salvato.</li>
+      <a href="inventory.html" title="Inventario"><i>Inventario</i></a> cambia colore; il livello di avviso resta sempre sopra quello critico</li>
+      <li><i>Gestione dell'avanzamento degli ordini (ordinato consegnato)</i>: con l'opzione attiva alle copie reparto viene attribuito un
+      codice a barre e l'ordine diventa evaso quando questo codice viene letto in 
+      <a href="order_progress.html" title="Avanzamento ordini"><i>Avanzamento ordini</i></a>; con l'opzione disattivata ogni ordine
+      &egrave; evaso appena salvato</li>
     </ul>
+    <p><img src="img/settings_order.png" /></p>
     <h2>Inserimento ordini UI</h2>
-    <p>L'aspetto della finestra degli ordini: la disposizione, la <i>Posizione delle schede dei reparti</i>, righe, colonne,
-    spaziatura e font della griglia degli articoli e di quella dei tavoli, e i colori dei pulsanti per giacenza in avviso,
-    critica ed esaurita.</p>
+    <p>L'aspetto della finestra di inserimento degli ordini</p>
+    <ul>
+    	<li><i>Interfaccia utente dell'inserimento ordini</i>: permette di scegliere tra 3 versioni della maschera di inserimento ordini</li>
+    	<li><i>Posizione della scheda dei reparti</i>: scegliere tra Nord, Sud, Est, Ovest</li>
+    	<li><i>Geometria di base della lista ordini</i>: determina quanti articoli visualizzare, con quale carattere e dimensione, se gli articoli sono numerosi vengono resi con tasti sempre pi&ugrave; piccoli</li>
+    	<li><i>Geometria di base della lista tavoli</i>: determina quanti tavoli visualizzare, con quale carattere e dimensione, se i tavoli sono numerosi 
+    	comincia lo scorrimento della lista all'interno della maschera</li>
+    	<li><i>Colori di allarme visivo per il livello della giacenza</i>: determinano le soglie e i colori da attribuire agli articoli sotto soglia</li>
+    </ul>
+    <p><img src="img/settings_control.png" /></p>
     <h2>Controllo e stampa dell'inserimento ordini</h2>
     <ul>
       <li><i>Pranzo / Cena</i>: la giornata degli ordini va dalle 8:00 alle 8:00 del giorno dopo. Lo slider, o il campo
-      accanto, sceglie l'ora di inizio della cena, fra le 9:00 e le 23:00: prima &egrave; pranzo, dopo &egrave; cena. Gli ordini
-      dopo mezzanotte appartengono alla cena del giorno prima.</li>
-      <li><i>Consegna predefinita</i> e <i>Pagamento predefinito</i>: i valori proposti a ogni nuovo ordine.</li>
-      <li><i>Parametri della form</i>: lista dei tavoli, giacenza sempre visibile, varianti automatiche, tavolo e nome
-      obbligatori, valore massimo di coperti; vedi la pagina <a href="order_entry.html">Inserimento ordini</a>.</li>
-      <li><i>Numero dell'ordine basato su</i>: <i>Evento</i>, <i>Giorno</i> o <i>Parte del giorno</i>, cio&egrave; quando la
-      numerazione riparte da 1; vedi <a href="order_numbering.html">Progressivi ordini</a>.</li>
-      <li><i>Copia di stampa dell'ordine</i>: accende o spegne la copia cliente, le copie reparto e la copia coperti per tutti
-      i computer.</li>
-      <li><i>Descrizione menu su elementi del menu</i>: sulle copie reparto, accanto agli articoli di un menu, compare il nome del menu.</li>
-      <li><i>Controlla inattivit&agrave; dopo</i>: dopo quanti secondi senza ordini la finestra propone di aggiornarsi.</li>
+      accanto, determina l'ora di inizio della cena, fra le 9:00 e le 23:00: prima &egrave; pranzo, dopo &egrave; cena. Gli ordini
+      dopo mezzanotte appartengono alla cena del giorno prima</li>
+      <li><i>Consegna predefinita</i> e <i>Pagamento predefinito</i>: sono i valori proposti a ogni nuovo ordine</li>
+      <li><i>Parametri della form</i>:
+      	<ul>
+      		<li><i>Utilizza la lista dei tavoli</i>: se disattivata si pu&ograve; inserire il riferimento al tavolo solo scrivendolo sulla casella corrispondente, la maschera di inserimento ordini non apre pi&ugrave; la lista dei tavoli</li>
+      		<li><i>Visualizza sempre l'inventario</i>: per gli articoli che hanno il controllo inventario attivo viene sempre mostrata la giacenza corrente</li>
+      		<li><i>Mostra le varianti automaticamente</i>: per gli articoli gestiti a varianti viene aperta subito la maschera di selezione delle varianti senza richiedere di premere <i>Seleziona varianti</i> che viene disattivato</li>
+      		<li><i>Numero del tavolo obbligatorio</i>: se attivo non si pu&ograve; memorizzare un ordine senza numero del tavolo</li>
+      		<li><i>Nome obbligatorio per l'asporto</i>: se attivo non si pu&ograve; memorizzare un ordine di asporto senza aver indicato il nome del cliente</li>
+      		<li><i>Valore massimo di coperti</i>: se il numero di coperti indicato supera questo valore viene dato un avviso non bloccante</li>
+      	</ul> 
+      <li><i>Numero dell'ordine basato su</i>: <i>Evento</i>, <i>Giorno</i> o <i>Parte del giorno</i>, la numerazione riparte da 1 al cambio di uno di questi elementi, vedi <a href="order_numbering.html">Progressivi ordini</a></li>
+      <li><i>Copia di stampa dell'ordine</i>: attiva o disattiva la stampa delle copie degli ordini per tutti i computer, prevale sulle <a href="order_print_settings.html" title="Impostazioni stampa ordini">Impostazioni stampa ordini</a></li>
+      <li><i>Descrizione menu su elementi del menu</i>: sulle copie reparto, accanto agli articoli di un menu, compare il nome del menu ed in questo modo gli articoli di un menu rimangono distinti dagli altri senza essere accorpati</li>
+      <li><i>Controlla inattivit&agrave; dopo</i>: dopo quanti secondi senza ordini la finestra propone di aggiornarsi</li>
     </ul>
     <p>Se il salvataggio non riesce, la finestra resta aperta con le modifiche.</p>
+	<p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
 </html>

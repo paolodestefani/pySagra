@@ -4,24 +4,30 @@
   </head>
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Events</h1>
-    <p>An event is a festival or a show with its dates. Every order belongs to the running event: the order entry
-    window works only when an event includes the date and time of now.</p>
+    <p>An event is a festival or a fair with its dates. Every order belongs to the current event:
+    the <a href="order_entry_dialog.html" title="Order entry"><i>Order entry</i></a> window
+    works only if there is an event that includes the date and time of today.</p>
     <p><img src="img/event.png" /></p>
+    <h2>Settings</h2>
     <ul>
-      <li><i>Event description</i>: the name of the event, required.</li>
+      <li><i>Event description</i>: the name of the event, required</li>
       <li><i>Start date</i> and <i>End date</i>: the dates of the event, with the time. The end can not be before the start,
       and the dates can not overlap the ones of another event. A new event proposes now as start and seven days later,
-      at 23:59, as end. When the event already has orders its dates can not be changed any more.</li>
-      <li><i>Price list</i>: the price list with the prices of the event, see the <i>Price lists</i> form.</li>
-      <li><i>Event image</i>: a PNG image, 640x480 pixels at most (a bigger one is resized). It is the background of the
-      main window during the event and it can be used in the reports. <i>Upload...</i>, <i>Download...</i> and <i>Delete</i>
-      load it from a file, save it to a file and remove it.</li>
+      at 23:59, as end. When the event already has orders the dates can not be changed any more</li>
+      <li><i>Price list</i>: the price list with the prices to use for the event, see the
+      <a href="price_list.html" title="Price lists"><i>Price lists</i></a> form</li>
+      <li><i>Event image</i>: a PNG image, at most 640x480 pixels (a larger one is reduced).
+      It is the background of the main window during the event and it can be used in the reports.
+      <i>Upload...</i>, <i>Download...</i> and <i>Delete</i> load it from a file, save it to a file and remove it from the event</li>
     </ul>
-    <p>In the order reports and statistics the orders are split by event and, within the event, by day and day part:
-    lunch goes from 8:00 to the dinner start set in the <i>Settings</i>; dinner from that hour to 8:00 of the day after.</p>
+    <p>In the order reports and in the statistics the orders are split by event and, within the event, by day and
+    shift: lunch goes from 8:00 to the start time of dinner, chosen in the
+    <a href="settings_dialog.html" title="Settings"><i>Settings</i></a>; dinner from that time
+    to 8:00 of the next day.</p>
     <h2>Deleting</h2>
-    <p>Deleting an event deletes all its data too: the orders with ordered/delivered and numbering, and the inventory.
-    When the event has orders or inventory, the program asks a second time and lists what will be lost. There is no way
-    to recover them, but from a backup of the database.</p>
+    <p>Deleting an event also deletes all its data: the orders with the delivered quantities and the numbering, and the inventory.
+    If the event has orders or inventory, the program asks a second confirmation and lists what will be lost.
+    There is no way to recover them, except from a backup copy of the database.</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

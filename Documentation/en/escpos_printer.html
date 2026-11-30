@@ -1,36 +1,39 @@
 <html lang="en">
   <head>
-    <title>pySagra - ESC/POS printers</title>
+    <title>pySagra - ESC/POS Printers</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>ESC/POS printers</h1>
-    <p>ESC/POS printers are the thermal receipt printers, that the program drives directly, without the driver of the
-    operating system. They are connected by USB or by network; this form describes each printer, which is then chosen
-    in the <i>Order print settings</i> form.</p>
+    <h1>ESC/POS Printers</h1>
+    <p>The ESC/POS printers are the thermal receipt printers that the program drives directly, without going
+    through the driver of the operating system. Only USB or network printers are supported; serial printers
+    or printers with other connections are not supported. This form lists and sets up the printers, the <i>Order print settings</i> form
+    decides whether and where they are used.</p>
     <p><img src="img/escpos_printer.png" /></p>
+    <h2>Settings</h2>
     <ul>
-      <li><i>Computer name</i>: the computer the USB printer is connected to; the current one is proposed.
-      A network printer does not depend on the computer.</li>
-      <li><i>Printer name</i>: the name used to choose the printer in the print settings. It can not be the same
-      as the one of another printer.</li>
-      <li><i>Printer type</i>: <i>USB</i> or <i>Network</i>. The type enables only its own parameters and proposes the
-      usual values; the parameters of the other type stay empty and can not be changed. Changing the type clears the
-      ones of the previous type.</li>
+      <li><i>Computer name</i>: the computer the USB printer is connected to; the name of the current computer is proposed.
+      A network printer does not depend on the computer: if the name is set it is ignored</li>
+      <li><i>Printer name</i>: the name that identifies the printer and with which it is chosen in the print settings. It can not
+      be the same as the one of another printer</li>
+      <li><i>Type</i>: <i>USB</i> or <i>Network</i>. The type enables only its own parameters and proposes the default
+      values for that type; the parameters of the other type stay empty and can not be changed. Changing the type clears the ones of the
+      previous type</li>
     </ul>
     <p>For a network printer:</p>
     <ul>
-      <li><i>Host address</i>: the IP address of the printer.</li>
-      <li><i>Port</i>: usually 9100.</li>
-      <li><i>Connection timeout</i>: how many seconds to wait for the printer before giving an error.</li>
+      <li><i>Host address</i>: the IP address of the printer</li>
+      <li><i>Port</i>: usually 9100</li>
+      <li><i>Timeout</i>: how many seconds to wait for the printer before giving a connection error</li>
     </ul>
     <p>For a USB printer:</p>
     <ul>
-      <li><i>Id Vendor</i> and <i>Id Product</i>: the two numbers that identify the printer model; they are in the manual
-      or in the system information about USB devices.</li>
+      <li><i>Id Vendor</i> and <i>Id Product</i>: the two numbers that identify the printer model; they are in the
+      manual or in the system information about the USB devices</li>
       <li><i>USB timeout</i>, <i>Input endpoint</i> and <i>Output endpoint</i>: parameters of the USB communication;
-      the proposed values suit most printers.</li>
+      the proposed values suit most printers</li>
     </ul>
-    <p>Deleting a printer does not delete the print settings that use it: they stay with no printer, and that copy
-    goes to the preview until another printer is chosen.</p>
+    <p>Deleting a printer does not delete the print settings that use it: they stay with no printer, and
+    that copy goes to the preview until another one is chosen.</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
   </body>
 </html>

@@ -4,27 +4,37 @@
   </head>
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Inventario</h1>
-    <p>Le scorte degli articoli con <i>Controllo inventario</i>, evento per evento. All'apertura si lavora sull'evento in
-    corso; con il filtro se ne sceglie un altro.</p>
+    <p>In questa scheda si inseriscono le scorte, iniziali o rilevate, degli <a href="item.html" title="Articoli">articoli</a> 
+        con <i>Controllo inventario</i> attivo, evento per evento. All'apertura si lavora sull'evento in corso, 
+        con il filtro se ne pu&ograve; selezionare un altro.</p>
+    <p>In base agli ordini inseriti, oppure agli articoli consegnati se attiva la <i>Gestione dell'avanzamento degli ordini</i> nelle 
+        <a href="settings_dialog.html" title="Impostazioni">Impostazioni</a>, 
+        il sistema aggiorna e visualizza la disponibilit&agrave; corrente di articoli, kit e menu.</p>
     <p><img src="img/inventory.png" /></p>
     <h2>Inventario degli articoli normali</h2>
     <ul>
-      <li><i>Articolo</i>: si aggiungono le righe degli articoli da controllare; un articolo pu&ograve; comparire una volta
-      sola per evento.</li>
-      <li><i>Carica</i>: la quantit&agrave; caricata, per esempio i pezzi arrivati.</li>
-      <li><i>Scarica</i>: la quantit&agrave; consegnata, cio&egrave; letta in <i>Avanzamento ordini</i>.</li>
-      <li><i>Giacenza</i>: carica meno scarica, quello che c'&egrave; ancora.</li>
-      <li><i>Ordinato</i>: la quantit&agrave; negli ordini non ancora consegnati. Senza la <i>Gestione dell'avanzamento
-      degli ordini</i> delle <i>Impostazioni</i> resta a zero, perch&eacute; tutto va subito in scarica.</li>
+      <li><i>Articolo</i>: inserire una riga per ogni articolo da controllare; sono visualizzati solo gli <a href="item.html" title="Articoli">articoli</a> con <i>Controllo inventario</i> attivo;
+         un articolo pu&ograve; comparire una volta sola per evento</li>
+      <li><i>Carico</i>: la quantit&agrave; caricata, per esempio i pezzi arrivati, va inserita manualmente</li>
+      <li><i>Scarico</i>: la quantit&agrave; consegnata, cio&egrave; letta in <a href="order_progress.html" title="Avanzamento ordini">Avanzamento ordini</a>;
+         se <i>Gestione avanzamento ordini</i> nelle <a href="settings_dialog.html" title="Impostazioni">Impostazioni</a> non &egrave; attiva la quantit&agrave; 
+         ordinata si considera automaticamente consegnata e quindi compresa in questa colonna; in ogni caso lo scarico viene calcolato automaticamente</li>
+      <li><i>Giacenza</i>: carico meno scarico, quello che c'&egrave; ancora disponibile per la vendita, valore in sola lettura</li>
+      <li><i>Ordinato</i>: la quantit&agrave; negli ordini non ancora consegnati. Se la <i>Gestione dell'avanzamento
+      degli ordini</i> nelle <a href="settings_dialog.html" title="Impostazioni">Impostazioni</a> 
+      non &egrave; attiva la quantit&agrave; ordinata si considera automaticamente consegnata e questa casella vale sempre zero;
+      in ogni caso il valore viene calcolato automaticamente ed &egrave; in sola lettura</li>
       <li><i>Disponibile</i>: giacenza meno ordinato, quello che si pu&ograve; ancora vendere. &Egrave; il valore mostrato sui
-      pulsanti della finestra degli ordini.</li>
-      <li><i>Nuova giacenza</i>: per un conteggio, si scrive la giacenza contata e il programma corregge la carica.</li>
+      pulsanti della finestra degli ordini, viene calcolato automaticamente e in sola lettura</li>
+      <li><i>Nuova giacenza</i>: per un riconteggio, si inserisce manualmente la giacenza rilevata e il programma corregge la quantit&agrave; caricata automaticamente</li>
     </ul>
-    <p>Le colonne di giacenza e disponibile prendono i colori di avviso e critico secondo i livelli delle <i>Impostazioni</i>.
+    <p>Le colonne di giacenza e disponibile prendono i colori di avviso e critico secondo i livelli delle <a href="settings_dialog.html" title="Impostazioni">Impostazioni</a>.
     Al salvataggio l'inventario viene ricalcolato dagli ordini dell'evento, cos&igrave; un articolo aggiunto dopo che &egrave;
-    gi&agrave; stato venduto parte con i valori giusti.</p>
+    gi&agrave; stato venduto parte con i valori corretti. &Egrave; disponibile un <a href="event_tool_dialog.html" title="Ricalcolo inventario">tool di ricalcolo dell'inventario per evento</a>.</p>
     <h2>Disponibilit&agrave; dei kit e dei menu</h2>
     <p>I kit e i menu non hanno scorte proprie: le tabelle <i>Disponibilit&agrave; dei kit</i> e <i>Disponibilit&agrave; dei menu</i> mostrano quanti se ne possono ancora vendere,
     calcolati dai componenti con controllo inventario.</p>
+    <p>La disponibilità di un kit &egrave; pari alla disponibilit&agrave; del suo componente con disponibilit&agrave; minore. Analogamente per i menu.</p>
+    <p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
 </html>

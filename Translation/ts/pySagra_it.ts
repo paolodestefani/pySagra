@@ -7149,7 +7149,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/SeatMapWidget.ui" line="172"/>
-        <source>Pefix</source>
+        <source>Prefix</source>
         <translation>Prefisso</translation>
     </message>
     <message>

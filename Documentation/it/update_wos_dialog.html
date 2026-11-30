@@ -7,15 +7,18 @@
     <p>Invia al server degli ordini web i dati dell'evento: date, tavoli, reparti, articoli disponibili sul web con prezzi
     e varianti. Il sito li usa per far comporre l'ordine al cliente, che poi lo presenta in cassa con un codice QR.</p>
     <p><img src="img/update_wos.png" /></p>
+    <h2>Parametri</h2>
     <ul>
-      <li><i>Evento</i>: l'evento da inviare; i prezzi sono quelli del suo listino.</li>
-      <li><i>Server, porta e codifica</i>: l'indirizzo del server FTP, la porta (di solito 21) e la codifica dei nomi (di solito utf-8).</li>
-      <li><i>Utente</i> e <i>Password</i>: l'accesso FTP.</li>
+      <li><i>Evento</i>: l'evento dal quale prelevare le informazioni da inviare</li>
+      <li><i>Server, porta e codifica</i>: l'indirizzo del server FTP, la porta (di solito 21) e la codifica dei nomi (di solito utf-8)</li>
+      <li><i>Utente</i> e <i>Password</i>: sono le credenziali utilizzate per l'accesso FTP</li>
       <li><i>Nome file</i>: il percorso e il nome del file sul server, come li vede l'utente FTP, per esempio
-      <i>event_data.xml</i>.</li>
+      <i>event_data.xml</i>; dipendono dalla configurazione del server</li>
     </ul>
-    <p>I dati vengono preparati e inviati direttamente, senza file sul computer. Se il server non risponde entro 30 secondi
-    l'invio si interrompe con un messaggio. I parametri vengono salvati dopo un invio riuscito.</p>
-    <p>Partecipano gli articoli con <i>Disponibile sul web</i>, nell'ordine dell'<i>Ordinamento web</i>.</p>
+    <p>I dati vengono preparati e inviati direttamente, senza creare file temporanei sul computer. Se il server non risponde entro 30 secondi
+    l'invio si interrompe con un messaggio. I parametri vengono salvati solo dopo un invio riuscito e riproposti per l'invio successivo.</p>
+    <p>Sono considerati solo gli <a href="item.html" title="Articoli"><i>articoli</i></a> con <i>Disponibile sul web</i> spuntato,
+     nell'ordine indicato da <i>Ordinamento web</i>.</p>
+	<p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
 </html>

@@ -5,7 +5,7 @@
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Stampa</h1>
     <p>La finestra di stampa &egrave; la stessa per tutti i report: archivi, ordini, statistiche.</p>
-     <p>Le impostazioni di stampa da utilizzare vengono selezionate nella casella presente sotto i pusanti. 
+     <p>Le impostazioni di stampa da utilizzare vengono selezionate nella casella presente sotto i pulsanti. 
      Nell'esempio <i>Dettaglio</i> &egrave; la configurazione di stampa attiva.</p>
     <p><img src="img/print.png" /></p>
     <p>Sono presenti quattro pulsanti per lanciare la stampa sui diversi dispositivi.</p>
@@ -49,9 +49,24 @@
     <p><img src="img/print_options.png"/></p>
     <p>La scheda consente di impostare i seguenti parametri:</p>
     <ul>
-    	<li>stampante per la stampa immediata, indicata in <i>Stampa immediata su</i></li>
-    	<li>impostare la configurazione corrente come predefinita per l'utente cliccando su <i>Imposta come predefinita</i>. La configurazione predefinita viene proposta automaticamente all'apertura della finestra di stampa</li>
-    	<li>impostare i parametri per la generazione del file PDF: directory, nome file, versione del formato PDF, risoluzione, apertura dopo creazione. La risoluzione predefinita di 100 dpi dovrebbe essere corretta in tutte le situazioni e sistemi operativi. Se si verifica che la pagina &egrave; troppo piccola o troppo grande rispetto al contenuto &egrave; possibile modificare questo parametro. Normalmente in Windows la risoluzione da utilizzare &egrave; 96 dpi mentre in MacOS &egrave; 72 dpi</li>
+    	<li><i>Stampa immediata su</i>: selezionare la stampante da utilizzare per la stampa immediata</li>
+    	<li><i>Imposta come predefinita</i>: impostare la configurazione corrente come predefinita per l'utente; la configurazione predefinita viene proposta automaticamente all'apertura della finestra di stampa</li>
+    	<li><i>Esporta su file PDF</i>: impostare i parametri per la generazione del file PDF</li>
+    		<ul>
+    			<li><i>Directory</i>: la posizione sul filesystem in cui salvare il file PDF</li>
+    			<li><i>Nome file</i>: il nome del file PDF da creare</li>
+    			<li><i>Apri il file PDF dopo creazione</i>: se spuntata viene aperto il file dopo la creazione 
+    			tramite il programma associato ai PDF dal sistema operativo</li>
+    			<li><i>Versione PDF</i>: le librerie <a href="https://doc.qt.io/" title="Documentazione delle Qt">Qt</a> permettono di generare file PDF in uno di questi formati:
+    				<ul>
+    					<li>PDF 1.4</li>
+    					<li>PDF/A-1b</li>
+    					<li>PDF 1.6</li>
+    					<li>PDF/X-4</li>
+    				</ul>
+    			</li>
+    			<li><i>Risoluzione</i>:  La risoluzione predefinita di 100 dpi dovrebbe essere corretta in tutte le situazioni e sistemi operativi. Se si verifica che la pagina &egrave; troppo piccola o troppo grande rispetto al contenuto &egrave; possibile modificare questo parametro. Normalmente in Windows la risoluzione da utilizzare &egrave; 96 dpi mentre in MacOS &egrave; 72 dpi</li>
+    		</ul>
     </ul>
     <h2>Personalizza</h2>
     <p><img src="img/print_customize.png"/></p>
@@ -63,16 +78,15 @@
     	<li><i>Imposta come predefinita per la classe</i>: la configurazione predefinita per la classe viene proposta automaticamente all'apertura della finestra se non esiste una configurazione predefinita per utente</li>
     	<li><i>Imposta ordinamento a</i>: determina l'ordine delle configurazioni presenti nella casella di selezione in base all'indice indicato</li>
     </ul>
-    <p>Per creare una nuova configurazione di stampa &egrave; necessario:</p>
+    <p>Per <u>creare una nuova configurazione</u> di stampa &egrave; necessario:</p>
     <ul>
     	<li>Selezionare il report da utilizzare in <i>Metodo di stampa / Classe del report / Report</i></li>
     	<li>Indicare il nome in <i>Nuova personalizzazione</i></li>
     	<li>Cliccare su <i>Crea</i>, la nuova personalizzazione viene selezionata ed attivata automaticamente</li>
     	<li>impostare i <i>Parametri</i> e <i>Filtri</i> necessari</li>
-    	<li>clliccare su <i>Personalizzazione corrente</i> &rarr; <i>Aggiorna</i></li>
+    	<li>cliccare su <i>Personalizzazione corrente</i> &rarr; <i>Aggiorna</i></li>
     </ul>
     <p>La finestra funziona allo stesso modo sia per report <i>Driver</i> che per report <i>Esc/Pos</i>.</p>
-     <br>
     <p><a class="top" href="#top" title="top">Inizio pagina</a></p>
   </body>
 </html>

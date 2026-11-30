@@ -1,0 +1,27 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Delete tool</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>Delete tool</h1>
+    <p>This form deletes the data of the current company in bulk, for example to start again from scratch or to remove the test data.
+    It can not be undone: the data can be recovered only from a backup copy of the database.</p>
+    <p><img src="img/delete_tool.png" /></p>
+    <p>In <i>What to delete</i> check the objects to delete:</p>
+    <ul>
+      <li><i>Orders</i></li>
+      <li><i>Inventory</i></li>
+      <li><i>Events</i></li>
+      <li><i>Price lists</i></li>
+      <li><i>Items</i></li>
+      <li><i>Departments</i></li>
+      <li><i>Tables</i></li>
+      <li><i>Cash desks</i></li>
+    </ul>
+    <p>They are deleted in this order, and all together: if a deletion raises an error,
+        nothing is deleted. For example the items used in the orders can be
+        deleted only by checking the orders too.</p>
+    <p>Deleting the events also deletes their orders and their inventory.</p>
+    <p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>

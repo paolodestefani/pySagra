@@ -1,0 +1,55 @@
+<html lang="en">
+  <head>
+    <title>pySagra - Settings</title>
+  </head>
+  <body style="font-family: Arial, Sans-Serif;">
+    <h1>Settings</h1>
+    <p>The settings of the current company, valid for all the computers.</p>
+    <p><img src="img/settings_main.png" /></p>
+    <h2>Main</h2>
+    <ul>
+      <li><i>Formats</i>: the decimals of quantities, prices and amounts, and the currency symbol to use in print</li>
+      <li><i>New item normal stock level colors</i>: the colors proposed for the buttons of the salable items</li>
+      <li><i>Items inventory stock threshold levels</i>: below the warning level and below the critical one the stock of the items in
+      <a href="inventory.html" title="Inventory"><i>Inventory</i></a> changes color; the warning level always stays above the critical one</li>
+      <li><i>Order progress management (ordered delivered)</i>: with the option on the department copies get a
+      barcode and the order becomes processed when this code is scanned in
+      <a href="order_progress.html" title="Order progress"><i>Order progress</i></a>; with the option off every order
+      is processed as soon as it is saved</li>
+    </ul>
+    <p><img src="img/settings_order.png" /></p>
+    <h2>Order entry UI</h2>
+    <p>The look of the order entry window</p>
+    <ul>
+    	<li><i>Order entry user interface</i>: chooses one of the 3 versions of the order entry form</li>
+    	<li><i>Department tab position</i>: choose between North, South, East, West</li>
+    	<li><i>Order list base geometry</i>: how many items to show, with which font and size; when the items are many they get smaller and smaller buttons</li>
+    	<li><i>Table list base geometry</i>: how many tables to show, with which font and size; when the tables are many
+    	the list scrolls inside the form</li>
+    	<li><i>Visual alarm colors for stock level</i>: the thresholds and the colors given to the items below the threshold</li>
+    </ul>
+    <p><img src="img/settings_control.png" /></p>
+    <h2>Order entry control and print</h2>
+    <ul>
+      <li><i>Lunch / Dinner</i>: the day of the orders goes from 8:00 to 8:00 of the next day. The slider, or the field
+      next to it, sets the start time of dinner, between 9:00 and 23:00: before it is lunch, after it is dinner. The orders
+      after midnight belong to the dinner of the day before</li>
+      <li><i>Default delivery</i> and <i>Default payment</i>: the values proposed for every new order</li>
+      <li><i>Form parameters</i>:
+      	<ul>
+      		<li><i>Use table list</i>: when off the table can be entered only by typing it in its field, the order entry form no longer opens the table list</li>
+      		<li><i>Always show inventory</i>: the items with inventory control always show their current stock</li>
+      		<li><i>Show variants automatically</i>: for the items with variants the variant selection form opens at once, without pressing <i>Choose variants</i>, which is disabled</li>
+      		<li><i>Mandatory table number</i>: when on an order can not be saved without a table number</li>
+      		<li><i>Mandatory name for takeaway</i>: when on a takeaway order can not be saved without the name of the customer</li>
+      		<li><i>Max covers value</i>: when the number of covers entered is above this value a warning is shown, which does not block the order</li>
+      	</ul> 
+      <li><i>Order number based on</i>: <i>Event</i>, <i>Day</i> or <i>Day part</i>; the numbering starts again from 1 when one of these changes, see <a href="order_numbering.html">Order numbering</a></li>
+      <li><i>Order print copy</i>: turns on or off the print of the order copies for all the computers, it prevails over the <a href="order_print_settings.html" title="Order print settings">Order print settings</a></li>
+      <li><i>Menu description on menu items</i>: on the department copies, next to the items of a menu, the name of the menu is shown, so the items of a menu stay apart from the others instead of being merged</li>
+      <li><i>Check inactivity after</i>: after how many seconds with no orders the window offers to refresh itself</li>
+    </ul>
+    <p>If the save fails, the window stays open with the changes.</p>
+	<p><a class="top" href="#top" title="top">Top of page</a></p>
+  </body>
+</html>
