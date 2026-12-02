@@ -42,7 +42,6 @@ from PySide6.QtWidgets import QComboBox
 from PySide6.QtWidgets import QStyleOptionViewItem
 from PySide6.QtWidgets import QMessageBox
 
-
 # application modules
 from App import session
 from App import currentIcon

@@ -34,8 +34,11 @@ from typing import Any
 
 from PySide6.QtCore import QObject
 from PySide6.QtCore import Qt
-from PySide6.QtCore import QModelIndex, QPersistentModelIndex
-from PySide6.QtGui import QBrush, QColorConstants, QFont, QColor, QGuiApplication
+from PySide6.QtCore import QModelIndex
+from PySide6.QtCore import QPersistentModelIndex
+from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QFont
+from PySide6.QtGui import QColorConstants
 
 # application modules
 from App.Database.AbstractModels.TableModel import QueryModel
@@ -763,13 +766,8 @@ class CashDeskModel(TableModel):
         # primary key fields, tuple or list
         self.primaryKey = ("cash_desk_id",)
         self.automaticPKey = True
-        # master/detail relation {table field: reference field}
-        #self.foreignKey = {'class_id': 'id'}
         # sql order by clause, plain sql string without ORDER BY
         self.addOrderBy("cash_desk_id")
-        #self.newRecordDefault = {'is_obsolete': False,
-        #                         'is_not_managed': False,
-        #                         'is_for_takeaway': True}
         self.repr = 'Cash desk table model'
 
 
@@ -806,8 +804,6 @@ class EscposPrinterModel(TableModel):
         # primary key fields, tuple or list
         self.primaryKey = ("escpos_printer_id",)
         self.automaticPKey = True
-        # master/detail relation {table field: reference field}
-        #self.foreignKey = {'class_id': 'id'}
         # sql order by clause, plain sql string without ORDER BY
         self.addOrderBy("escpos_printer_id")
         # parameters of each printer type with their defaults: the ones of the other
@@ -866,46 +862,13 @@ class DepartmentModel(TableModel):
         # primary key fields, tuple or list
         self.primaryKey = ("department_id",)
         self.automaticPKey = True
-        # master/detail relation {table field: reference field}
-        #self.foreignKey = {'class_id': 'id'}
         # sql order by clause, plain sql string without ORDER BY
         self.addOrderBy("department_id")
         self.newRecordDefault = {'is_obsolete': False,
                                  'is_menu_container': False,
                                  'is_for_takeaway': True}
         self.repr = 'Department table model'
-        
-
-# class OrderPrintSettingsIndexModel(QueryModel):
-
-#     def __init__(self, parent: QObject | None = None) -> None:
-#         super().__init__(parent)
-#         self.selectQuery = """
-# SELECT 
-#     order_print_settings_id,
-#     hostname,
-#     print_customer_copy,
-# 	customer_print_method,
-#     created_by,
-#     created_at,
-#     updated_by,
-#     updated_at
-# FROM order_print_settings;"""
-#         # model columns: (field, description, readonly, type), tuple of tuples
-#         self.columns = (("order_print_settings_id,", _tr('Models', 'ID'), True, 'int'),
-#                         ("hostname", _tr('Models', 'Computer name'), False, 'str'),
-#                         ("print_customer_copy", _tr('Models', 'Print customer copy'), False, 'bool'),
-#                         ("customer_print_method", _tr('Models', 'Customer print method'), False, 'str'),
-#                         ("created_by", _tr('Models', 'User Ins'), True, 'str'),
-#                         ("created_at", _tr('Models', 'Date Ins'), True, 'date'),
-#                         ("updated_by", _tr('Models', 'User Update'), True, 'str'),
-#                         ("updated_at", _tr('Models', 'Date Update'), True, 'date'))
-#         # True if is a company table
-#         self.isCompanyTable = True
-#         self.repr = 'Order print index query model'
-#         # sql order by clause, plain sql string without ORDER BY
-#         self.addOrderBy("order_print_settings_id")
-        
+                
 
 class OrderPrintSettingsModel(TableModel):
 
@@ -936,38 +899,7 @@ class OrderPrintSettingsModel(TableModel):
         # sql order by clause, plain sql string without ORDER BY
         self.addOrderBy("order_print_settings_id")
         self.repr = 'Order print settings table model'
-        
-
-# class OrderPrintDepartmentSettingstModel(TableModel):
-
-#     def __init__(self, parent: QObject | None = None) -> None:
-#         super().__init__(parent)
-#         self.table = "order_print_department_settings"
-#         self.columns = (("order_print_department_settings_id", _tr('Models', 'ID'), True, 'int'),
-#                         ("order_print_settings_id", _tr('Models', 'Order print ID'), False, 'int'),
-#                         ("department_id", _tr('Models', 'Department ID'), False, 'int'),
-#                         ("print_department_copy", _tr('Models', 'Print department copy'), False, 'bool'),
-#                         ("print_method", _tr('Models', 'Print method'), False, 'str'),
-#                         ("department_copies", _tr('Models', 'Department copies'), False, 'int'),
-#                         ("driver_report", _tr('Models', 'Driver report'), False, 'str'),
-#                         ("driver_printer", _tr('Models', 'Driver printer'), False, 'str'),
-#                         ("escpos_report", _tr('Models', 'Esc/pos report'), False, 'str'),
-#                         ("escpos_printer", _tr('Models', 'Esc/pos printer'), False, 'str'),
-#                         ("created_by", _tr('Models', 'User Ins'), True, 'str'),
-#                         ("created_at", _tr('Models', 'Date Ins'), True, 'date'),
-#                         ("updated_by", _tr('Models', 'User Update'), True, 'str'),
-#                         ("updated_at", _tr('Models', 'Date Update'), True, 'date'))
-#         # True if is a company table
-#         self.isCompanyTable = True
-#         # primary key fields, tuple or list
-#         self.primaryKey = ("order_print_department_settings_id",)
-#         self.automaticPKey = True
-#         # master/detail relation {this table field: reference field}
-#         self.foreignKey = {'order_print_settings_id': 'order_print_settings_id'}
-#         # sql order by clause, plain sql string without ORDER BY
-#         self.addOrderBy("order_print_department_settings_id")
-#         self.repr = 'Order print department settings table model'
-        
+                
 
 class SeatMapModel(TableModel):
 
@@ -1366,13 +1298,8 @@ class OrderNumberingModel(TableModel):
         # primary key fields, tuple or list
         self.primaryKey = ("numbering_id",)
         self.automaticPKey = True
-        # master/detail relation {table field: reference field}
-        #self.foreignKey = {'class_id': 'id'}
         # sql order by clause, plain sql string without ORDER BY
         self.addOrderBy("numbering_id")
-        #self.newRecordDefault = {'is_obsolete': False,
-        #                         'is_not_managed': False,
-        #                         'is_for_takeaway': True}
         self.repr = 'Order numbering table model'
 
 
@@ -1906,8 +1833,6 @@ class OrderLineDepartmentModel(TableModel):
         self.repr = 'Order line department table model'  
         # master/detail relation {table field: reference field}
         self.foreignKey = {'order_header_department_id': 'order_header_department_id'}
-        # sql order by clause, plain sql string without ORDER BY
-        #self.addOrderBy("department_id")
         
         
 class OrderDepartmentTreeModel(TreeQueryModel):

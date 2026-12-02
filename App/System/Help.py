@@ -125,8 +125,7 @@ class HelpDialog(QDialog):
         # signal/slot
         self.ui.toolButtonBack.clicked.connect(self.ui.textBrowserContent.backward)
         self.ui.toolButtonHome.clicked.connect(self.goToCustomHome)
-        self.ui.toolButtonForward.clicked.connect(self.ui.textBrowserContent.forward)
-        #self.ui.textBrowserContent.setSource(QUrl(f"qrc:/{source}"))        
+        self.ui.toolButtonForward.clicked.connect(self.ui.textBrowserContent.forward)       
         self.setWindowTitle(f"{title}")
         # action for find text
         findDesc = _tr('Help', 'Find')

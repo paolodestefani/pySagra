@@ -28,7 +28,8 @@ This module provides form and related classes for manage order archive
 """
 
 # standard library
-from enum import IntEnum, StrEnum
+from enum import IntEnum
+from enum import StrEnum
 import logging
 
 # PySide6
@@ -55,7 +56,6 @@ from App.Widget.Delegate import QuantityDelegate
 from App.Widget.Delegate import AmountDelegate
 from App.Widget.Delegate import PriceDelegate
 from App.Widget.Delegate import RelationDelegate
-from App.Widget.Delegate import TimeDelegate
 from App.Widget.Form import FormIndexManager
 from App.Ui.OrderWidget import Ui_OrderWidget
 from App.Common.L10n import _tr
@@ -195,7 +195,6 @@ def orderArchive(action: QAction, checked: bool = False) -> None:
                             _tr('OrderArchive', 'No access right to this archive'))
         return
     ow = OrderForm(mw, title, auth)
-    #ow.reload() # reload after filtering
     mw.addTab(title, ow)
     logger.info('Order archive Form added to main window')
 
@@ -213,7 +212,6 @@ class OrderForm(FormIndexManager):
         # by department, a change here would leave department lines and inventory behind
         modelHeaDep.isEditable = False
         modelDet.isEditable = False
-        #modelTreeDep.select()
         self.setModel(model, idxModel)
         self.addDetailRelation(modelHeaDep, ordi.ID, ordhd.ID_HEADER)
         self.addDetailRelation(modelDet, ordi.ID, ordd.ID_HEADER)

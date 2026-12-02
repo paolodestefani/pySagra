@@ -137,15 +137,12 @@ class TreeQueryModel(QAbstractItemModel):
         with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
             parent_value = parentItem.data(self.childFieldColumn)
             cur.execute(self.script[self.currentLevel], (parent_value,))
-            
             for record in cur:
                 item_data = {}
                 for i in range(len(self.columns)):
                     item_data[i] = record[i]
-                    
                 child_node = TreeItem(item_data, parentItem)
                 parentItem.appendChild(child_node)
-                
                 # Recurse deeper into the hierarchy level
                 self.currentLevel += 1
                 self._walk(child_node)
@@ -170,31 +167,24 @@ class TreeQueryModel(QAbstractItemModel):
             or index.row() >= self.rowCount(index.parent()) 
             or index.column() >= self.columnCount()):
             return None
-
         item = self.getItem(index)
         if not item:
             return None
-
         col = index.column()
         result = item.data(col)
-        
         # Check if column type is defined as 'bool' (index 3 in your columns configuration tuple)
         is_bool_column = (self.columns[col][3] == 'bool') if col < len(self.columns) else False
-
         match role:
             case Qt.ItemDataRole.DisplayRole:
                 # Prevent showing raw text ("True"/"False") for boolean columns
                 return None if (is_bool_column or isinstance(result, bool)) else result
-
             case Qt.ItemDataRole.CheckStateRole if is_bool_column or isinstance(result, bool):
                 return Qt.CheckState.Checked if result else Qt.CheckState.Unchecked
-
             case Qt.ItemDataRole.TextAlignmentRole:
                 # Right-align numeric/date data types, left-align everything else (excluding booleans)
                 if isinstance(result, (int, float, Decimal, QDate, QDateTime)) and not isinstance(result, bool):
                     return Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
                 return Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
-
             case _:
                 return None
 
@@ -213,11 +203,9 @@ class TreeQueryModel(QAbstractItemModel):
     def index(self, row: int, column: int, parent: QModelIndex | QPersistentModelIndex = QModelIndex()) -> QModelIndex:
         if parent.isValid() and parent.column() != 0:
             return QModelIndex()
-            
         parentItem = self.getItem(parent)
         if not parentItem:
             return QModelIndex()
-            
         childItem = parentItem.child(row)
         if childItem:
             return self.createIndex(row, column, childItem)
@@ -228,20 +216,15 @@ class TreeQueryModel(QAbstractItemModel):
         # If called without arguments, fallback to QObject.parent() to satisfy the supertype signature
         if index is None:
             return super().parent()
-
         if not index.isValid():
             return QModelIndex()
-            
         childItem = self.getItem(index)
         if not childItem:
             return QModelIndex()
-            
         parentItem = childItem.parent()
         if parentItem == self.rootItem or parentItem is None:
             return QModelIndex()
-            
         return self.createIndex(parentItem.childNumber(), 0, parentItem)
-
 
     def addOrderBy(self, expression: str) -> None:
         self.orderByExpressions.append(expression)
@@ -252,8 +235,6 @@ class TreeQueryModel(QAbstractItemModel):
         if self.rootItem:
             self.rootItem.childItems.clear()
         self.endResetModel()
-
-
 
 
 class TreeModel(QAbstractItemModel):

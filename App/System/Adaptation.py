@@ -32,9 +32,10 @@ import json
 import logging
 
 # PySide6
-from PySide6.QtCore import QDir, QFile, QFileInfo
+from PySide6.QtCore import QDir
+from PySide6.QtCore import QFile
+from PySide6.QtCore import QFileInfo
 from PySide6.QtCore import QSettings
-from PySide6.QtCore import QTimer
 from PySide6.QtGui import QAction
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QWidget
@@ -53,27 +54,12 @@ from App.Database.Adaptation import export_adaptation_setting
 from App.Database.Adaptation import import_adaptation
 from App.Database.Adaptation import import_adaptation_settings
 from App.Database.Adaptation import clear_adaptation
-from App.Widget.MessageBox import MessageBoxCritical
-
 from App.Ui.AdaptationsDialog import Ui_AdaptationsDialog
 from App.System.Help import addHelpAction
 
 
 # logger
 logger = logging.getLogger(__name__)
-
-
-# def decodebool(instr: str) -> bool|None:
-#     "Decode boolean from string"
-#     outstr: bool|None = None
-#     match instr:
-#         case 'True':
-#             outstr = True
-#         case 'False':
-#             outstr = False
-#         case _:
-#             outstr = None
-#     return outstr 
 
 
 def adaptation(action: QAction, checked: bool = False) -> None:

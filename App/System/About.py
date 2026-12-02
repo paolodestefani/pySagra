@@ -58,7 +58,6 @@ from App import AUTHOR
 from App import EMAIL
 from App import WEBSITE
 from App import session
-#from App import currentAction
 from App.Database.Connect import database_information
 from App.Common.L10n import _tr
 from App.Common.ExceptionHandler import gui_exception_context
@@ -143,7 +142,6 @@ class AboutDialog(QDialog):
             f'<p><b style="font-size: 16pt;">{versionLabel} {APPVERSIONMAJOR}.{APPVERSIONMINOR}.{APPVERSIONPATCH} {APPVERSIONTAG}</b></p>'
             f'<p>Copyright &copy; 2026 {AUTHOR}</p>'
             f'<p><a href="mailto:{EMAIL}">{EMAIL}</a> - <a href="{WEBSITE}">{WEBSITE}</a><p>'
-            #f'<p>{appDescription}</p>'
             f'<p>{devDescription}</p>'
             f'<ul>'
             f'<li><a href="https://www.python.org">Python</a> {pythonRef}</li>'

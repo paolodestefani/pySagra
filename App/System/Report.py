@@ -31,7 +31,6 @@ Management of application reports: create, delete and modify of pysagra reports
 from enum import IntEnum
 import zipfile
 import logging
-import re
 from typing import cast
 
 # PySide6
@@ -46,7 +45,6 @@ from PySide6.QtGui import QAction
 from PySide6.QtGui import QFont
 from PySide6.QtGui import QFontMetrics
 from PySide6.QtGui import QPixmap
-from PySide6.QtGui import QTextCursor
 from PySide6.QtWidgets import QApplication
 from PySide6.QtWidgets import QWidget
 from PySide6.QtWidgets import QMessageBox
@@ -408,7 +406,7 @@ class ReportForm(FormIndexManager):
             )
         if directory == "":
             return
-
+        #
         imported_count = 0
         failed_count = 0
         for f in QDir(directory).entryInfoList(QDir.Filter.NoFilter, QDir.SortFlag.Name):
@@ -435,7 +433,7 @@ class ReportForm(FormIndexManager):
                     imported_count += 1
                 else:
                     failed_count += 1
-
+        #
         self.reload()
         if failed_count:
             QMessageBox.warning(
@@ -452,8 +450,6 @@ class ReportForm(FormIndexManager):
 
     def print(self) -> None:
         "Print current report"
-        #rcl: str = self.model.data(self.model.index(self.mapper.currentIndex(), rpt.CLASS))
         rid: int = self.model.data(self.model.index(self.mapper.currentIndex(), rpt.ID))
-        #lcn: str = self.model.data(self.model.index(self.mapper.currentIndex(), rpt.L10N))
         dialog = PrintDialog(self, reportClass=None, l10n=None, reportId=rid)
         dialog.show()

@@ -164,7 +164,6 @@ class CompanyForm(FormIndexManager):
         self.ui.pushButtonUpload.clicked.connect(self.upload)
         self.ui.pushButtonDownload.clicked.connect(self.download)
         self.ui.pushButtonDelete.clicked.connect(self.removeImage)
-        
 
     def add(self) -> None:
         "Add a new user company relation"

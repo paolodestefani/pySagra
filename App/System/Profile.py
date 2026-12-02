@@ -208,13 +208,6 @@ class ProfileForm(FormIndexManager):
 
     def delete(self) -> None:
         "Delete current profile"
-        # if self.ui.checkBoxSystem.isChecked():
-        #     QMessageBox.information(
-        #         self,
-        #         _tr('MessageDialog', "Information"),
-        #         _tr('Profile', "Is not possible to delete a system profile")
-        #     )
-        #     return
         profile = self.ui.lineEditCode.text()
         description = self.ui.lineEditDescription.text()
         msg = _tr('Profile', "Are you sure you want to delete this profile ?")
@@ -245,14 +238,10 @@ class ProfileForm(FormIndexManager):
 
     def add(self) -> None:
         "Add a row to detail view"
-        # only on non system profile
-        #if not self.ui.checkBoxSystem.isChecked():
         self.ui.tableViewActions.add()
 
     def remove(self) -> None:
         "Remove current row from detail view"
-        # only on non system profile
-        #if not self.ui.checkBoxSystem.isChecked():
         self.ui.tableViewActions.remove()
 
     def print(self) -> None:

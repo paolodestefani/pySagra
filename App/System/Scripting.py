@@ -247,7 +247,6 @@ class ScriptingForm(FormIndexManager):
         "fill available methods"
         self.ui.comboBoxMethod.clear()
         self.ui.comboBoxMethod.addItems(SCRIPTABLE.get(self.ui.comboBoxClass.currentText()) or [])  # on New text is empty
-
             
     def activateScript(self, checked: bool) -> None:
         "Activate/Deactivate script"
@@ -342,7 +341,6 @@ class ScriptingForm(FormIndexManager):
             )
         if directory == "":
             return
-
         row = self.mapper.currentIndex()
         # looks like zipfile accept qt file path with / so no need to use os.path.join
         fileName = (f"{directory}/"
@@ -425,7 +423,7 @@ class ScriptingForm(FormIndexManager):
             )
         if fileName == "":
             return
-        
+        #
         with gui_exception_context(self, _tr('Scripting', "Uploading script file")) as outcome:
             with zipfile.ZipFile(fileName, 'r', zipfile.ZIP_DEFLATED) as zf:
                 cls = zf.read('class').decode('utf-8')
@@ -468,11 +466,11 @@ class ScriptingForm(FormIndexManager):
             )
         if directory == "":
             return
-        
+        #
         it = QDirIterator(QDir(directory), QDirIterator.IteratorFlag.NoIteratorFlags)
         imported_count = 0
         failed_count = 0
-
+        #
         while it.hasNext():
             it.next()
             if it.fileInfo().isFile() and it.fileInfo().completeSuffix() == 'scp.zip':
@@ -505,7 +503,7 @@ class ScriptingForm(FormIndexManager):
                     imported_count += 1
                 else:
                     failed_count += 1
-
+        #
         if failed_count:
             QMessageBox.warning(
                 self,
@@ -524,6 +522,6 @@ class ScriptingForm(FormIndexManager):
                 _tr("MessageDialog", "warning"),
                 _tr('Scripting', "No valid .scp.zip files found")
             )
-         
+        #
         self.reload()
         

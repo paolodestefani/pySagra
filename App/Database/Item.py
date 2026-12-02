@@ -140,6 +140,7 @@ WHERE
         cur.execute(script)
         return cur.fetchone() is not None
     
+    
 def is_composite(item_id: int) -> bool:
     "Return True if item is a kit or a menu"
     # actually we don't need to filter company_id as item_id is unique across companies

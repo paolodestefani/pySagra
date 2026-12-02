@@ -30,7 +30,9 @@ and manage connections. Also provide the database informations.
 
 # standard library
 import logging
-from typing import Any, Optional, ContextManager
+from typing import Any
+from typing import Optional
+from typing import ContextManager
 
 # psycopg
 import psycopg
@@ -48,7 +50,7 @@ from App.Database import MRV_PGSQL
 # exceptions
 from App.Database.Exceptions import PyAppDBConnectionError
 from App.Database.Exceptions import PyAppDBError
-#from App.Core.ExceptionHandler import db_exception_context
+
 
 # REGISTER CUSTOM PSYCOPG TYPES
 import App.Database.Psycopg

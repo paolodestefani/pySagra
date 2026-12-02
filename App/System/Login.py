@@ -95,7 +95,6 @@ class LoginDialog(QDialog):
         if not st.value("LogIn/Database"): # first time usage
             self.ui.checkBoxMore.setChecked(True)
             self.ui.frameMore.show()
-        #if st.value("LogIn_Animation", False) is True: # on demand animated gif
         self.logo = QMovie(":/login_gif")
         if self.logo.isValid():
             self.ui.labelMain.setMovie(self.logo)
@@ -190,7 +189,6 @@ class LoginDialog(QDialog):
         lang = session['l10n'][:2] if session['l10n'] else system_language()
         logger.info("Setting user translations to %s", lang)
         install_translators(lang)
-        
         # set working company
         if session['current_company'] and can_use_company(session['app_user_code'], session['current_company']):
             logger.info("Setting working company to %s", session['current_company'])
@@ -213,7 +211,6 @@ class LoginDialog(QDialog):
                                     _tr('Login', "There is no company "
                                         "you can log on"))
                 return
-            
         # get current event
         logger.info("Setting current event if any")
         with gui_exception_context(None, _tr("Login", "Getting current event")):

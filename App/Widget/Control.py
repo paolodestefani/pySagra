@@ -482,10 +482,8 @@ class ColorComboBox(QComboBox):
             rect = QRectF(0.5, 0.5, 23.0, 23.0)
             painter.drawRoundedRect(rect, corner_radius, corner_radius)
             painter.end()
-            
             # save the color in userData for later retrieval and matching with database values
             self.addItem(QIcon(pix), name, color)
-
             
     def currentColor(self) -> QColor | None:
         """Returns the currently selected QColor object"""
@@ -540,25 +538,20 @@ class CheckableComboBox(QComboBox):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-
         # Make the combo editable to set a custom text, but readonly
         self.setEditable(True)
         lineEdit = self.lineEdit()
         if lineEdit is not None:
             lineEdit.setReadOnly(True)
-
         # Use custom delegate
         self.setItemDelegate(CheckableComboBox.Delegate())
-
         # Update the text when an item is toggled
         self.model().dataChanged.connect(self.updateText)
-
         # Hide and show popup when clicking the line edit
         lineEdit = self.lineEdit()
         if lineEdit is not None:
             lineEdit.installEventFilter(self)
         self.closeOnLineEditClick = False
-
         # Prevent popup from closing when clicking on an item
         self.view().viewport().installEventFilter(self)
 

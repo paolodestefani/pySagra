@@ -36,7 +36,8 @@ from PySide6.QtCore import Qt
 from PySide6.QtCore import QItemSelectionModel
 from PySide6.QtCore import QModelIndex
 from PySide6.QtGui import QAction
-from PySide6.QtWidgets import QDialog, QWidget
+from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QDialog
 from PySide6.QtWidgets import QMessageBox
 
 # application modules
@@ -99,7 +100,6 @@ def menu(action: QAction, checked: bool = False) -> None:
     mf.applySortFilter()   # applies the default sort/filter, then reloads
     mw.addTab(title, mf)
     logger.info('Menus Form added to main window')
-
 
 
 class DuplicateMenuDialog(QDialog):

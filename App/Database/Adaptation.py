@@ -30,7 +30,9 @@ creating, deleting, listing, exporting, importing adaptations and their settings
 
 # standard library
 import logging
-from typing import List, Tuple, Any
+from typing import List
+from typing import Tuple
+from typing import Any
 
 from psycopg.rows import dict_row
 
@@ -220,6 +222,7 @@ ORDER BY adaptation_settings_id;"""
         cur.execute(script)
         return cur.fetchall()
 
+
 def import_adaptation(apt: dict) -> int|None:
     """Import a record into adaptation table and return assigned id"""
     script = t"""
@@ -248,6 +251,7 @@ RETURNING adaptation_id;"""
         if result is not None:
             return result[0]
         return None
+    
     
 def import_adaptation_settings(stg: dict) -> None:
     """Import a record into adaptation_setting table"""
@@ -301,7 +305,6 @@ def set_adapt_limit(adapt_id: int, limit: int | None) -> None:
 UPDATE system.adaptation
 SET row_count_limit = {limit}
 WHERE adaptation_id = {adapt_id};"""
-    
     # Unified context managers ensuring proper execution order and atomicity
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
@@ -369,7 +372,6 @@ def get_adapt_sorting(adapt_id: int) -> int:
 SELECT class_sorting
 FROM system.adaptation
 WHERE adaptation_id = {adapt_id};"""
-    
     # Unified context managers in the recommended evaluation order
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         result = cur.execute(script).fetchone()

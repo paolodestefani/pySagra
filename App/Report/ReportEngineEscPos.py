@@ -59,11 +59,7 @@ import decimal
 import itertools
 import xml.etree.ElementTree as ET
 import operator
-import logging
 import textwrap
-import zlib
-from collections import deque
-
 from itertools import zip_longest
 from typing import Any
 from contextlib import contextmanager
@@ -73,42 +69,28 @@ from escpos.constants import QR_MODEL_1, QR_MODEL_2, QR_MICRO
 import PIL
 from io import BytesIO
 import base64
-import socket
-
-import re
-import barcode as pybarcode
-import qrcode
-from qrcode import constants as qrc
-
 
 # PySide6
-from PySide6.QtCore import QObject
 from PySide6.QtCore import Qt
-from PySide6.QtCore import QRectF
-from PySide6.QtCore import QMarginsF
-from PySide6.QtCore import QSizeF
-from PySide6.QtCore import QLocale, QPointF
+from PySide6.QtCore import QLocale
 from PySide6.QtCore import QByteArray
 from PySide6.QtCore import QDate
 from PySide6.QtCore import QDateTime
 from PySide6.QtCore import QTime
 from PySide6.QtCore import QFile
 from PySide6.QtCore import QIODeviceBase
-from PySide6.QtCore import QThread
-from PySide6.QtCore import Signal
-
 from PySide6.QtGui import QGuiApplication 
 from PySide6.QtGui import QPageLayout 
 from PySide6.QtGui import QPaintDevice 
 from PySide6.QtGui import QPdfWriter 
-from PySide6.QtGui import QPolygonF
 from PySide6.QtGui import QCursor
 from PySide6.QtGui import QImage
-
 from PySide6.QtWidgets import QApplication
 from PySide6.QtPrintSupport import QPrintPreviewDialog
 from PySide6.QtPrintSupport import QPrinter
 
+# other
+from escpos.printer import Dummy
     
     
 # application definitions for special fields
@@ -183,7 +165,6 @@ else:
 VERSION = '1.0'
 
 
-
 # Default global options
 
 default_options = {
@@ -215,6 +196,7 @@ def format_number(value: int | float | decimal.Decimal | None, decimals: int,
     number = decimal.Decimal(str(value or 0)).quantize(decimal.Decimal(1).scaleb(-decimals),
                                                        rounding=decimal.ROUND_HALF_UP)
     return f"{number:,f}".translate({ord(','): thousand_sep, ord('.'): decimal_sep})
+
 
 
 ### BASE RENDERER INLINE OBJECTS ###
@@ -305,6 +287,7 @@ class BaseInlineRenderer():
         else:
             return text[:self.width]
 
+
 class Label(BaseInlineRenderer):
     "Label class"
 
@@ -358,7 +341,6 @@ class Summary(BaseInlineRenderer):
         # NULL values are not part of a sum, minimum, maximum or average, as in SQL
         if self.function != 'count' and record[self.field_name] is None:
             return
-
         match self.function:
             case 'sum':
                 self.summary += record[self.field_name]
@@ -429,19 +411,12 @@ class Special(BaseInlineRenderer):
                 self.value = WEBSITE
             case 'company_description':
                 self.value = session['company_description']
-            # case 'company_image':
-            #     self.value = QImage()
-            #     self.value.loadFromData(session['company_image'])
             case 'event_description':
                 self.value = session['event_description']
-            # case 'event_image':
-            #     self.value = QImage()
-            #     self.value.loadFromData(session['event_image'])
             case _:
                 self.value = ''
         return super().render()
 
- 
 
 # BLOCK OBJECTS
 
@@ -605,7 +580,6 @@ class QRCode(BaseBlockRenderer):
         self.native = paramdict.get("native", "true") == 'true'
         self.center = paramdict.get("center", "false") == 'true' # for hw qrc center is unavailable
         self.impl = paramdict.get("impl", "bitImageRaster") # bitImageRaster | graphics | bitImageColumn
-        
         self.content = None
         self.field_name = None
         match self.type:
@@ -653,7 +627,6 @@ class Barcode(BaseBlockRenderer):
         self.text_position = paramdict.get("text_position", 'BELOW') # ABOVE, BELOW, BOTH, OFF)
         self.font = paramdict.get("font", 'A') # A | B
         self.center = paramdict.get("center", "true") == 'true'
-        
         self.code = None
         self.field_name = None
         match self.type:
@@ -706,6 +679,7 @@ class Cut(BaseBlockRenderer):
     def render(self, record) -> None:
         self.report.buffer.cut(self.mode, self.feed)
 
+
 # Render object dictionaries
 
 inlineobj = {"label": Label,
@@ -734,15 +708,6 @@ class Row(list):
     def __init__(self, options:dict, paramdict: dict) -> None:
         self.is_visible = paramdict.get("is_visible", "true") == 'true'
         self.report = options['report_instance']
-        #raw_param = paramdict.get("is_visible_parameter", "").strip()
-        #if raw_param:
-        #    # it recognizes "not" only if it is a standalone word at the beginning
-        #    self.parameter_negated = raw_param.startswith("not ") or raw_param.startswith("not\t")
-        #    # if "not" is present, it takes everything after the space; otherwise, it takes the entire string.
-        #    self.is_visible_parameter = raw_param[4:].lstrip() if self.parameter_negated else raw_param
-        #else:
-        #    self.is_visible_parameter = None
-        #    self.parameter_negated = None
         
     def __repr__(self) -> str:
         return f"Row object with {len(self)} elements"
@@ -770,7 +735,6 @@ class Row(list):
             text_columns.append(lines)
         # 2. Synchronize the columns vertically using zip_longest
         physical_lines = list(zip_longest(*text_columns, fillvalue=""))
-        
         # 3. Build each physical line and send it to the printer
         for line in physical_lines:
             for i, piece in enumerate(line):
@@ -785,7 +749,6 @@ class Row(list):
                 # bold and the other text properties of each inline element
                 elem.apply_style()
                 self.report.buffer.text(padded)
-            
             # End of the physical line
             self.report.buffer.text("\n")
 
@@ -817,13 +780,6 @@ class Band(list):
 
     def render(self, record: dict) -> None:
         "Render the contained objects after setting record value"
-        # # python scripting
-        # global_parameters = {'report': self.report,
-        #                      'band': self,
-        #                      'record': record}
-        # # execute python code before rendering
-        # if self.execute_before:
-        #     exec(self.execute_before, global_parameters)
         # script contexts, shared by the scripts before and after rendering
         exec_globals = {
             '__builtins__': __builtins__ # keeps the standard Python functions (len, str, ...)
@@ -836,25 +792,18 @@ class Band(list):
         }
         if self.execute_before:
             exec(self.execute_before, exec_globals, exec_locals)
-        # do nothing (but execute before) if not visible
-        # if self.is_visible_parameter:
-        #     self.is_visible = (not self.report.parameter.get(self.is_visible_parameter) if self.parameter_negated 
-        #                         else self.report.parameter.get(self.is_visible_parameter))
-        # 2. If there is an operator parameter, evaluate its current state at runtime
+        # If there is an operator parameter, evaluate its current state at runtime
         if not self.is_visible:
                     return
-                
         if self.is_visible_parameter:
             param_value = bool(self.report.parameter.get(self.is_visible_parameter))
             # If the condition (including 'not') is false, skip the current record
             if not (param_value ^ self.parameter_negated):
                 return
-            
         # call band's row elements
         for element in self:
             if element.is_visible:
                 element.render(record)
-                
         # execute python code after rendering
         if self.execute_after:
             exec(self.execute_after, exec_globals, exec_locals)
@@ -889,11 +838,11 @@ class SqlField():
 
          
 # Dummy subclass for store preview operations
-from escpos.printer import Dummy
 
 def _default_style() -> dict:
     return dict(font='a', bold=False, underline=0, invert=False,
                 align='left', wm=1, hm=1)   # wm/hm = width/height multipliers
+
 
 class DummyDevice(Dummy):
     "Dummy that records styled operations for a graphical/textual preview"
@@ -936,10 +885,6 @@ class DummyDevice(Dummy):
         if txt:
             self.ops.append(('text', txt, dict(self.style)))
         super().block(txt, *args, **kwargs)
-
-    # def image(self, *args, **kwargs) -> None:
-    #     self.ops.append(('box', 'IMAGE'))
-    #     super().image(*args, **kwargs)
    
     def image(self, img_source, *args, **kwargs) -> None:
         "Record the image for the preview, then send it to the Dummy as usual"
@@ -1086,14 +1031,12 @@ class ReportEscpos():
             raise ReportXMLParseError(er)
         self.options = default_options.copy() # Inherit default options
         self.options['report_instance'] = self  # give a reference to report object
-
         # sanity check
         if root.tag != 'report':
             raise ReportXMLParseError("The mandatory element 'report' was not found.")
         if root.attrib.get('version') != VERSION:
             raise ReportXMLParseError(f"Wrong report engine version: "
                                       f"{root.attrib.get('version')}")
-
         # Get options from report definition when different from default
         opt = root.find('options')
         if opt is None:
@@ -1113,7 +1056,6 @@ class ReportEscpos():
                     self.options[child.tag] = float(val)
                 case _:
                     raise ReportXMLParseError(f"Option with wrong/without type attribute: <{child.tag}> = {val}")
-
         # report parameters
         params = root.find('parameters')
         if params is not None:
@@ -1144,21 +1086,17 @@ class ReportEscpos():
                             value = df
                         case _:
                             raise ReportXMLParseError(f"Parameter with wrong/without type "
-                                                    f"attribute: <parameter id='{param}'> with type '{ptype}'")
-                            
+                                                    f"attribute: <parameter id='{param}'> with type '{ptype}'") 
                     if child.attrib.get('items'):
                         items = {}
                         for i in child.attrib.get('items').split('|'): # type: ignore
                             k, v = i.split(":")
                             items[k] = v
-                            
                     self.parameter[param] = Parameter(child.text, ptype, value, items, referenceList) # type: ignore
-
         # report scripting
         execute = root.find('execute')
         if execute is not None:
             self.execute = execute.text
-
         # query definition
         query = root.find('query')
         if query is not None:
@@ -1180,7 +1118,6 @@ class ReportEscpos():
                                                                   cond.attrib.get('reference'))
                     case _:
                         raise ReportXMLParseError(f"Query child tag unknown {child.tag}")
-
         # columns' names
         columns = root.find('columns')
         if columns is None:
@@ -1188,7 +1125,6 @@ class ReportEscpos():
         else:
             for i, c in enumerate(columns.findall("field_name")):
                 self.column[c.text] = i
-
         # sortings
         sorting = root.find('sorting')
         if sorting is not None:
@@ -1196,7 +1132,6 @@ class ReportEscpos():
                 field = sort.attrib.get('field')
                 reverse = 'true' == sort.attrib.get('reverse', 'false')  # bool('false') would be True
                 self.sortings.append(Sort(field, reverse))
-
         # groups headers/footers
         groups = root.find('groups')
         if groups is not None:
@@ -1209,7 +1144,6 @@ class ReportEscpos():
                         self.group_headers[field] = self.append_bands(child)
                     if child.tag == "group_footer":
                         self.group_footers[field] = self.append_bands(child)
-
         # other render elements
         for child in root:
             match child.tag:
@@ -1225,7 +1159,6 @@ class ReportEscpos():
                         self.footer.append(i)
                 case _:
                     raise ReportXMLParseError(f"Root child tag unknown {child.tag}")
-
         # details are optional: a cover copy prints its header and footer only
 
     def set_data(self, data_set: list[Any]|tuple[Any]|None = None) -> None:
@@ -1288,7 +1221,6 @@ class ReportEscpos():
                     case _:
                         pass
                 self._current_text_property[p] = v
-                #print('Text property dict ', self._current_text_property)
 
     def _footer_summaries(self) -> list:
         "Summaries of the group footers and of the report footer, updated by every detail record"
@@ -1303,22 +1235,18 @@ class ReportEscpos():
             sub_data = list(group)
             header_record = {k: sub_data[0][v] for k, v in self.column.items()} # first record of the group
             footer_record = {k: sub_data[-1][v] for k, v in self.column.items()} # last record of the group
-            
             # set current group index for render group headers on new page
-            self.current_group_index = group_index
-                    
+            self.current_group_index = group_index    
             # group headers
             if self.groups:
                 if grp in self.group_headers:
                     for b in self.group_headers[grp]:
                         b.render(header_record)
-
             # call recursively this method for nested groups
             if self.groups:
                 if group_index < len(self.groups) - 1: # group index must be a local variable, is different from any method call
                     self.group_generate(sub_data, group_index + 1)
                     sub_data.clear() # render details only in subgroup
-
             # details
             for rec in sub_data:
                 record = {k: rec[v] for k, v in self.column.items()}
@@ -1330,7 +1258,6 @@ class ReportEscpos():
                     summary.update(record)
                 self.rn += 1  # increase record number only after rendering the previous one
                 self.prev_record = record.copy()
-
             # group footer
             if self.groups:
                 if grp in self.group_footers:
@@ -1348,17 +1275,14 @@ class ReportEscpos():
         "Generate report"
         if not self.data:  # no data to render
             raise ReportNoDataError
-        
         self.buffer.clear_preview()
         self._resetTextProperties()
         self.buffer.set_with_default()   # the printer will resume from the same state
-        
         # clear everything first
         self.current_group_index = 0
         for s in self.summaries:
             s.reset()
         self.last_printed_values.clear()
-        
         # report scripting, only one time before starting
         if self.execute:
             global_parameters = {'Qt': Qt,
@@ -1367,7 +1291,6 @@ class ReportEscpos():
                                  'SqlField': SqlField,
                                  'report': self}
             exec(self.execute, global_parameters)
-
         # sort for required sorting
         for col, rev in [(self.column[i], i.reverse) for i in reversed(self.sortings)]:
             try:
@@ -1379,7 +1302,6 @@ class ReportEscpos():
                 except TypeError:
                     # sort with None values and numbers
                     self.data.sort(key= lambda i: 0 if not i[col] else i[col], reverse=rev) #type: ignore
-      
         # sort for grouping
         for col, rev in [(self.column[i], i.reverse) for i in reversed(self.groups)]:
             try:
@@ -1390,32 +1312,24 @@ class ReportEscpos():
                     self.data.sort(key= lambda i: '' if not i[col] else i[col], reverse=rev) #type: ignore
                 except TypeError:
                     # sort with None values and numbers
-                    self.data.sort(key= lambda i: 0 if not i[col] else i[col], reverse=rev) #type: ignore
-                    
+                    self.data.sort(key= lambda i: 0 if not i[col] else i[col], reverse=rev) #type: ignore  
         self.rn = 1 # record number, start from 1 for compatibility with report definition functions
         self.last_record_num = len(self.data) # reference for bands
-
         first_record = {k: self.data[0][v] for k, v in self.column.items()}
         last_record = {k: self.data[-1][v] for k, v in self.column.items()}
-
         # header
         if self.header:
             for b in self.header:
                 b.render(first_record)
-
         # start iterating the dataset
         self.prev_record = {}
         self.group_generate(self.data)
-
         # footer
         if self.footer:
             for b in self.footer:
                 b.render(last_record)
-
         # final cut managed by report
         #self.buffer.cut() 
-        
-        #print(self.buffer.output)
     
     def print(self, pd: Network | Usb | QPaintDevice, copies: int = 1) -> None:
         "Print the generated receipt on a raw device, a text preview or a paint device (preview dialog, printer, PDF)"

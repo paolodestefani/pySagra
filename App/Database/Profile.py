@@ -49,7 +49,6 @@ INSERT INTO system.profile (
 VALUES (
     {new_code},
     {new_description});"""
-
     # copy authorizations
     script2 = t"""
 INSERT INTO system.profile_action (

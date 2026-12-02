@@ -393,10 +393,8 @@ class ImageDelegate(QStyledItemDelegate):
             if px:
                 px.save(buf, "PNG")
             index.model().setData(index, new_ba, Qt.ItemDataRole.EditRole)
-            
         # no editor: the dialog already wrote the image, an editor would be committed as NULL
         return None
-
 
     # setEditorData and setModelData are NO longer needed and are removed altogether
 
@@ -427,7 +425,6 @@ class HideTextDelegate(QStyledItemDelegate):
         return None
 
      # setEditorData and setModelData are NO longer needed and are removed altogether
-
 
 
 class BooleanDelegate(QStyledItemDelegate):
@@ -605,12 +602,10 @@ class RelationDelegate(ChangeOnlyDelegate):
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         # let Qt load the basic data from the model
         super().initStyleOption(option, index)
-        
         # retrieve the key (EditRole) and map it to the text description
         val = index.data(Qt.ItemDataRole.EditRole)
         if val is None:
             val = index.data(Qt.ItemDataRole.DisplayRole)
-            
         # sets the decoded text or a fallback if the key does not exist in the dictionary
         option.text = str(self.data.get(val, '---'))
         option.displayAlignment = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
@@ -619,9 +614,7 @@ class RelationDelegate(ChangeOnlyDelegate):
         val = index.data(Qt.ItemDataRole.EditRole)
         if val is None:
             val = index.data(Qt.ItemDataRole.DisplayRole)
-            
         text = str(self.data.get(val, '---'))
-        
         # use the current fontMetrics option for pinpoint accuracy on the active font
         size = option.fontMetrics.size(0, text)
         size.setWidth(size.width() + 10)
@@ -822,37 +815,33 @@ class NewStockDelegate(QuantityDelegate):
         # the cell has no value of its own: start from the current stock
         model = index.model()
         stock_index = model.index(index.row(), self.STOCK)
-
         # retrieve the value using EditRole and maintain consistency with Decimal/float
         stock_data = model.data(stock_index, Qt.ItemDataRole.EditRole)
         new_loads = float(stock_data) if stock_data is not None else 0.0
-
+        #
         dsb = cast(QDoubleSpinBox, editor)
         dsb.setValue(new_loads)
 
     def saveEditor(self, editor: QWidget, model: QAbstractItemModel, index: QModelIndex | QPersistentModelIndex) -> None:
         dsb = cast(QDoubleSpinBox, editor)
         editor_value = dsb.value()
-
+        #
         stock_diff = Decimal(str(editor_value))
-        
+        #
         # 1. Update loads
         unloads_index = model.index(index.row(), self.UNLOAD)
         unloads_data = model.data(unloads_index, Qt.ItemDataRole.EditRole)
         unloads = Decimal(str(unloads_data)) if unloads_data is not None else Decimal('0')
-        
         loads_index = model.index(index.row(), self.LOAD)
         model.setData(loads_index, stock_diff + unloads, Qt.ItemDataRole.EditRole)
-        
         # 2. Update stock
         stock_index = model.index(index.row(), self.STOCK)
         model.setData(stock_index, stock_diff, Qt.ItemDataRole.EditRole)
-        
         # 3. Update availability
         ordered_index = model.index(index.row(), self.ORDERED)
         ordered_data = model.data(ordered_index, Qt.ItemDataRole.EditRole)
         ordered = Decimal(str(ordered_data)) if ordered_data is not None else Decimal('0')
-        
+        #
         available_index = model.index(index.row(), self.AVAILABLE)
         model.setData(available_index, stock_diff - ordered, Qt.ItemDataRole.EditRole)
 
@@ -872,31 +861,26 @@ class StockLevelDelegate(QuantityDelegate):
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         # let Qt fill the option with the basic model data
         super().initStyleOption(option, index)
-        
         # retrieve and validate the numeric value
         val = index.data(Qt.ItemDataRole.EditRole)
         if val is None:
             val = index.data(Qt.ItemDataRole.DisplayRole)
-        
         try:
             num_val = float(val) if val is not None else 0.0
         except (ValueError, TypeError):
             num_val = 0.0
-
         # format text
         option.text = session['qlocale'].toString(num_val, 'f', self.prec)
-        
         # alignment and font
         option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
-        
+        # check if the model has a bold font and apply it if necessary
         model_font = index.data(Qt.ItemDataRole.FontRole)
         if self.bold or (model_font and model_font.bold()):
             option.font.setBold(True)
-
         # assign colors to the palette based on quantity
         # always set selected text to white (HighlightedText)
         option.palette.setColor(QPalette.ColorRole.HighlightedText, Qt.GlobalColor.white)
-        
+        # assign text color based on quantity thresholds
         if num_val > self.warning_level:
             option.palette.setColor(QPalette.ColorRole.Text, self.normalColor)
         elif self.critical_level < num_val <= self.warning_level:
@@ -917,19 +901,16 @@ class ActionDelegate(ChangeOnlyDelegate):
 
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         super().initStyleOption(option, index)
-        
         val = index.data(Qt.ItemDataRole.EditRole)
         if val is None:
             val = index.data(Qt.ItemDataRole.DisplayRole)
-        
         if val in self.action:
             option.text = f"[{val}] {self.action[val]}"
         else:
-            option.text = str(val) if val is not None else ""
-            
-
+            option.text = str(val) if val is not None else "" 
+        #
         option.displayAlignment = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
-        
+        # check if the model has a bold font and apply it if necessary
         model_font = index.data(Qt.ItemDataRole.FontRole)
         if model_font and model_font.bold():
             option.font.setBold(True)
@@ -959,10 +940,8 @@ class GenericReadOnlyDelegate(QStyledItemDelegate):
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         # let Qt initialize basic data (including selection state, focus, and FontRole)
         super().initStyleOption(option, index)
-        
         # retrieves the value to format
         value = index.data(Qt.ItemDataRole.DisplayRole)
-        
         # format text and align based on data type.
         match value:
             case bool():  # boolean check must precede int (bool is a subclass of int)
@@ -1003,16 +982,13 @@ class TimeDelegate(QStyledItemDelegate):
     def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
         # let Qt load the basic model data
         super().initStyleOption(option, index)
-        
         # retrieve the value using DisplayRole
         val = index.data(Qt.ItemDataRole.DisplayRole)
-        
         # check the type and format of the time string
         if isinstance(val, QTime):
             option.text = val.toString('HH:mm:ss')
         else:
             option.text = ''
-            
         # sets alignment
         option.displayAlignment = Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter
 

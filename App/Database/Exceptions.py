@@ -29,7 +29,6 @@ Definition of database exceptions
 
 # standard library
 from contextlib import contextmanager
-from logging import Logger
 import logging
 from typing import Generator
 from typing import Optional

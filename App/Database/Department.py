@@ -30,13 +30,8 @@ Function for databse management of departments
 # standard library
 import logging
 
-# psycopg
-#import psycopg
-
 # application modules
-#from App.Database.Exceptions import PyAppDBError
 from App.Database.Exceptions import db_exception_context
-
 from App.Database.Connect import appconn
 
 
@@ -97,22 +92,6 @@ ORDER BY d.sorting;""")
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
         return cur.fetchall()
-
-
-# def get_department(desc: str) -> int | None:
-#     "Returns department id of given department description"
-#     script = t"""
-# SELECT department_id 
-# FROM department 
-# WHERE 
-#         company_id = system.pa_current_company()
-#     AND description = {desc};"""
-#     # Unified context managers in the recommended evaluation order
-#     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-#         result = cur.execute(script).fetchone()
-#         if result:
-#             return result[0]
-#         return None
 
 
 def get_department_desc(dep: int) -> str | None:

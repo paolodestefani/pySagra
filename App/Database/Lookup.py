@@ -29,7 +29,6 @@ used by delegates and combo boxes
 """
 
 # standard library
-#from typing import Any
 import logging
 
 # application modules
@@ -157,12 +156,14 @@ def customer_order_driver_report_lookup(null: bool = False) -> list[tuple]:
     else:
         return [(c, d) for m, i, c, d in get_report_list(f'D', 'ORDER_CUSTOMER', session['l10n'])]
 
+
 def customer_order_escpos_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all report (code, description) of customer order class"
     if null:
         return [(None, None)] + [(c, d) for m, i, c, d in get_report_list('E', 'ORDER_CUSTOMER', session['l10n'])]
     else:
         return [(c, d) for m, i, c, d in get_report_list('E', 'ORDER_CUSTOMER', session['l10n'])]
+
 
 def department_order_driver_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all reports of department order class"
@@ -171,12 +172,14 @@ def department_order_driver_report_lookup(null: bool = False) -> list[tuple]:
     else:
         return [(c, d) for m, i, c, d in get_report_list('D', 'ORDER_DEPARTMENT', session['l10n'])]
 
+
 def department_order_escpos_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all reports of department order class"
     if null:
         return [(None, None)] + [(c, d) for m, i, c, d in get_report_list('E', 'ORDER_DEPARTMENT', session['l10n'])]
     else:
         return [(c, d) for m, i, c, d in get_report_list('E', 'ORDER_DEPARTMENT', session['l10n'])]
+
 
 def cover_order_driver_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all reports of cover order class"
@@ -185,12 +188,14 @@ def cover_order_driver_report_lookup(null: bool = False) -> list[tuple]:
     else:
         return [(c, d) for m, i, c, d in get_report_list('D', 'ORDER_COVER', session['l10n'])]
 
+
 def cover_order_escpos_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all reports of cover order class"
     if null:
         return [(None, None)] + [(c, d) for m, i, c, d in get_report_list('E', 'ORDER_COVER', session['l10n'])]
     else:
         return [(c, d) for m, i, c, d in get_report_list('E', 'ORDER_COVER', session['l10n'])]
+
 
 def ordered_delivered_driver_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all reports of ordered delivered report class"
@@ -199,6 +204,7 @@ def ordered_delivered_driver_report_lookup(null: bool = False) -> list[tuple]:
     else:
         return [(c, d) for m, i, c, d in get_report_list('D', 'ORDERED_DELIVERED', session['l10n'])]
     
+    
 def ordered_delivered_escpos_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all reports of ordered delivered report class"
     if null:
@@ -206,12 +212,14 @@ def ordered_delivered_escpos_report_lookup(null: bool = False) -> list[tuple]:
     else:
         return [(c, d) for m, i, c, d in get_report_list('E', 'ORDERED_DELIVERED', session['l10n'])]
 
+
 def order_driver_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all report (code, description) of customer/cover/department reports"
     return (customer_order_driver_report_lookup(null) + 
             department_order_driver_report_lookup(null) +
             cover_order_driver_report_lookup(null) +
             ordered_delivered_driver_report_lookup(null))
+    
     
 def order_escpos_report_lookup(null: bool = False) -> list[tuple]:
     "Get a list of all report (code, description) of customer/cover/department reports"
@@ -249,13 +257,6 @@ def department_lookup(null=False) -> list[tuple]:
                            ['company_id = system.pa_current_company()'],
                            null=null)
     
-# def department_lookup_n() -> list[tuple]:
-#     "Get departments list"
-#     return abstract_lookup('department_id',
-#                            'description',
-#                            'department',
-#                            ['company_id = system.pa_current_company()'],
-#                            null=True)
 
 def current_item_lookup(null: bool = False) -> list[tuple]:
     "Items"
@@ -347,8 +348,4 @@ def price_list_lookup(null: bool = False) -> list[tuple]:
                            'price_list',
                            ['company_id = system.pa_current_company()'],
                            null=null)
-
-# def statisticsList():
-#     "Get statistics list"
-#     return abstract_lookup('id', 'description', 'statistics_configuration')
 

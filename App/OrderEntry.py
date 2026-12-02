@@ -102,12 +102,6 @@ class two(IntEnum):
     QUANTITY = 3
     PRICE = 4
     AMOUNT = 5
-    
-# print copy
-# class pc(StrEnum):
-#     CUSTOMER        = 'C'
-#     COVER           = 'V'
-#     DEPARTMENT      = 'D'
 
 
 # launch main order entry dialog
@@ -155,7 +149,7 @@ class VariantCheckBox(QCheckBox):
         # Store the clean raw properties directly in memory as integer cents
         self.variant_desc = desc
         self.price_delta = price_delta
-
+        # Display the price delta in the checkbox text, formatted with the correct number of decimals
         if price_delta > 0:
             displayed_price = session['qlocale'].toString(float(price_delta / 10 ** decimals), 'f', decimals)
             self.setText(f"{desc} (+{displayed_price})")
@@ -176,11 +170,9 @@ class ChooseVariantDialog(QDialog):
         self.setWindowTitle(item)
         self.ui.spinBoxQuantity.setValue(quantity)   # the quantity chosen with the 1/5/10 buttons
         self.ui.doubleSpinBoxPriceDelta.setDecimals(decimals)
-        
         # Initialize button group to track variant checkboxes
         self.bg = QButtonGroup(self)
         self.bg.setExclusive(False)
-        
         # price_delta is already an integer
         for variant_name, price_delta in variants:
             v = VariantCheckBox(None, variant_name, price_delta, decimals)   
@@ -191,20 +183,18 @@ class ChooseVariantDialog(QDialog):
         """Return a string of selected variant names and the accumulated price delta in Decimal"""
         selected_descriptions: list[str] = []
         total_price_delta = 0
-        
         # gather selected variants and aggregate integer price adjustments
         for btn in self.bg.buttons():
             checkbox = cast(VariantCheckBox, btn)
             if checkbox.isChecked():
                 selected_descriptions.append(checkbox.variant_desc)
                 total_price_delta += checkbox.price_delta
-                
         # append free-text custom variants and price delta if provided by the user
         free_text = self.ui.lineEditFreeVariant.text().strip()
         total_price_delta += int(round(self.ui.doubleSpinBoxPriceDelta.value() * 10 ** self._decimals))
         if free_text:
             selected_descriptions.append(free_text)
-        
+        # return a tuple of the concatenated variant descriptions and the total price delta in integer form
         return " ".join(selected_descriptions), self.ui.spinBoxQuantity.value(), total_price_delta
 
 
@@ -223,48 +213,39 @@ class BaseOrderDialog(QDialog):
         self.ui = uidialog()
         self.ui.setupUi(self)
         self.setting = Settings()
-        
         # restore window geometry
         st = QSettings()
         if st.value("OrderEntry/Geometry"):
             self.restoreGeometry(st.value("OrderEntry/Geometry"))
-            
         # window flags configuration
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.setWindowFlags(Qt.WindowType.Dialog |
                             Qt.WindowType.WindowMinMaxButtonsHint |
-                            Qt.WindowType.WindowCloseButtonHint)
-                            
+                            Qt.WindowType.WindowCloseButtonHint)           
         # dialog static icons and translations
         self.ui.pushButtonTablesSwitch.setIcon(currentIcon['order_switch'])
         self.ui.pushButtonConfirm.setIcon(currentIcon['order_ok'])
         self.ui.pushButtonCancel.setIcon(currentIcon['order_cancel'])
-        
         # idle time control system
         if self.setting['check_inactivity']:
             self.idleTimer = QTimer(self)
             self.idleTimer.timeout.connect(self.resetAdvice)
             self.idleTimer.start(self.setting['inactivity_time'] * 1000)
-            
         # delivery mode radio button group
         self.ui.buttonGroupDelivery = QButtonGroup(self)
         self.ui.buttonGroupDelivery.addButton(self.ui.radioButtonTable)
         self.ui.buttonGroupDelivery.addButton(self.ui.radioButtonTakeAway)
-        
         # quantity selector button group
         self.ui.buttonGroupQuantity = QButtonGroup(self)
         for i in (self.ui.radioButton1, self.ui.radioButton5, self.ui.radioButton10):
             self.ui.buttonGroupQuantity.addButton(i)
-            
         # define department layout tabs orientation
         self.ui.tabWidgetList.setTabPosition(get_tab_positions()[self.setting['order_list_tab_position'] or 'N'][1])
-        
         # grid parameters and properties initialization
         self.ui.list_rows = self.setting['order_list_rows']
         self.ui.list_columns = self.setting['order_list_columns']
         self.ui.tables_list_rows = self.setting['table_list_rows']
         self.ui.tables_list_columns = self.setting['table_list_columns']
-        
         # order list table widget structural parameters
         self.ui.twheader = [_tr('OrderEntry', "ID"),
                             _tr('OrderEntry', "Variants"),
@@ -285,7 +266,6 @@ class BaseOrderDialog(QDialog):
         self.ui.doubleSpinBoxTotal.setValue(0.0)
         # usefull in mac, prevent the flicker effect on selecting a row
         self.ui.tabWidgetOrder.horizontalHeader().setHighlightSections(False)
-        
         # department note buttons structural binding
         self.ui.depnote = dict()
         self.ui.bgnotes = QButtonGroup(self)
@@ -299,10 +279,8 @@ class BaseOrderDialog(QDialog):
             b.setText(t)
             self.ui.bgnotes.addButton(b, i)
         self.ui.bgnotes.buttonClicked.connect(self.bgNotesClicked)
-        
         # TABLES LOGICAL CONTAINER (Will be populated exclusively inside resetDialog)
         self.ui.bgt = QButtonGroup(self)
-        
         # core signal/slot connections
         self.ui.radioButtonTakeAway.toggled[bool].connect(self.tableTakeAway)
         self.ui.spinBoxCovers.valueChanged.connect(self.checkCovers)
@@ -315,31 +293,25 @@ class BaseOrderDialog(QDialog):
         self.ui.doubleSpinBoxDiscount.valueChanged.connect(self.recalcTotals)
         self.ui.doubleSpinBoxCash.valueChanged.connect(self.recalcTotals)
         self.ui.lineEditBarCode.editingFinished.connect(self.processWebOrder)
-
         # system actions and keyboard shortcuts
         ced = QAction(_tr('OrderEntry', 'Change Event and date'), self)
         ced.setShortcut('Ctrl+F12')
         ced.triggered.connect(self.changeEventDate)
         self.addAction(ced)
         self.dateTimeDiff: Optional[int] = None # date time difference for event date change in seconds (int)
-        
         sfb = QAction(_tr('OrderEntry', 'Set focus on web order input'), self)
         sfb.setShortcut('Ctrl+F11')
         sfb.triggered.connect(lambda: self.ui.lineEditBarCode.setFocus())
         self.addAction(sfb)
-
         # help page of the dialog, with the standard help key (F1, Cmd+? on macOS)
         addHelpAction(self, "help/order_entry_dialog.html")
-        
         # system status clock
         timer = QTimer(self)
         timer.timeout.connect(self.showTime)
         timer.start(1000)
         self.showTime()
-        
         # refresh window contextual assets
         self.updateWindowTitle()
-        
         # detail order items mapping container -> key structure: (item_id, variant_string)
         self.order_lines: dict[tuple[int, str | None], dict[str, Any]] = {}
         # totals and subtotals
@@ -355,7 +327,6 @@ class BaseOrderDialog(QDialog):
         # local inventory
         self._original_inventory: dict[int, Any] = {} 
         self._inventory: dict[int, Any] = {} # current inventory
-        
         # trigger the initial full population via resetDialog
         self.resetDialog()
 
@@ -502,7 +473,6 @@ class BaseOrderDialog(QDialog):
             st.setValue("OrderEntry/Geometry", self.saveGeometry())
             QDialog.reject(self)
             return  # stop execution if validation fails
-            
         # warn the user if there are items already entered in the order
         if self.ui.tabWidgetOrder.rowCount() != 0:
             if QMessageBox.question(self,
@@ -531,7 +501,6 @@ class BaseOrderDialog(QDialog):
         self.ui.doubleSpinBoxChange.setDecimals(self.setting['amount_decimal_places'])
         # detail order items mapping container -> key structure: (item_id, variant_string or None)
         self.order_lines.clear()
-
         # table grid buttons regeneration with new data from database
         # clear the previous table button group signals if they exist
         # suppress the PySide6 RuntimeWarning during initial empty disconnects
@@ -542,19 +511,16 @@ class BaseOrderDialog(QDialog):
                     self.ui.bgt.buttonClicked.disconnect(self.tableButtonClicked)
                 except (RuntimeError, TypeError):
                     pass
-                    
         # explicitly remove and destroy old table buttons/widgets from the grid layout
         if self.ui.gridLayoutTables is not None:
             while self.ui.gridLayoutTables.count() > 0:
                 layout_item = self.ui.gridLayoutTables.takeAt(0)
                 widget_to_remove = layout_item.widget()
                 if widget_to_remove is not None:
-                    widget_to_remove.deleteLater()
-                    
+                    widget_to_remove.deleteLater()   
         # re-initialize the table button group
         self.ui.bgt = QButtonGroup(self)
         self.ui.bgt.setExclusive(True)  # tables operate in exclusive selection mode
-        
         # populate the grid with active tables from database/list
         with gui_exception_context(self, _tr('OrderEntry', "Loading tables from database")) as outcome:
             for table_title, row_pos, col_pos, text_color, bg_color, unavailable in table_list():
@@ -567,7 +533,6 @@ class BaseOrderDialog(QDialog):
                 btn_seat.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
                 self.ui.bgt.addButton(btn_seat)  
                 self.ui.gridLayoutTables.addWidget(btn_seat, row_pos, col_pos)
-                
             # fill the remaining empty cells of the grid layout with spacer widgets
             for r in range(1, self.ui.tables_list_rows + 1):
                 for c in range(1, self.ui.tables_list_columns + 1):
@@ -577,13 +542,11 @@ class BaseOrderDialog(QDialog):
                         empty_placeholder.setMinimumHeight(50)
                         empty_placeholder.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
                         self.ui.gridLayoutTables.addWidget(empty_placeholder, r, c)
-            
+        # stop execution if loading tables fails
         if not outcome.ok:
-            return  # stop execution if loading tables fails
-            
+            return 
         # connect the new button group to our click handler
         self.ui.bgt.buttonClicked.connect(self.tableButtonClicked)
-        
         # setup input widgets based on the default delivery type
         # tables
         if self.setting['default_delivery_type'] == 'T':  
@@ -601,34 +564,27 @@ class BaseOrderDialog(QDialog):
             self.ui.spinBoxCovers.setValue(0)
             self.ui.pushButtonTablesSwitch.setDisabled(True)
             self._showPage(vw.ORDER)
-        
         # common default
         self.ui.lineEditTable.clear()
         self.ui.lineEditCustomerName.setEnabled(True)
         self.ui.lineEditCustomerName.clear()
         self.ui.lineEditCustomerContact.clear()
-            
         # handle default payment type checkbox
         is_electronic = (self.setting['default_payment_type'] == 'E')
         self.ui.checkBoxElectronicPayment.setChecked(is_electronic)
-        
         # default web order flag
         self.ui.checkBoxWebOrder.setChecked(False)
-        
         # CLEANUP TABS CORRECTLY (prevents memory leaks in PySide6)
         while self.ui.tabWidgetList.count() != 0:
             tab_widget = self.ui.tabWidgetList.widget(0)
             self.ui.tabWidgetList.removeTab(0)
             if tab_widget:
-                tab_widget.deleteLater()
-                
+                tab_widget.deleteLater()    
         # FAST SQUASH OF ORDER TABLE ROWS
         self.ui.tabWidgetOrder.setRowCount(0)
-        
         # handle specific stock and variants setting combinations
         self.ui.pushButtonVariants.setDisabled(self.setting['automatic_show_variants'])
         self.ui.pushButtonShowLevel.setDisabled(self.setting['always_show_stock_inventory'])
-            
         # reset totals and financial spinboxes
         self.ui.radioButton1.setChecked(True)
         self.ui.doubleSpinBoxSubTotal.setValue(0.0)
@@ -636,7 +592,6 @@ class BaseOrderDialog(QDialog):
         self.ui.doubleSpinBoxTotal.setValue(0.0)
         self.ui.doubleSpinBoxCash.setValue(0.0)
         self.ui.doubleSpinBoxChange.setValue(0.0)
-        
         # DISCONNECT AND RE-INITIALIZE ITEM BUTTON GROUP
         if hasattr(self.ui, 'bgi') and self.ui.bgi is not None:
             with warnings.catch_warnings():
@@ -647,7 +602,6 @@ class BaseOrderDialog(QDialog):
                     pass
         self.ui.bgi = QButtonGroup(self)
         self.ui.bgi.setExclusive(False)
-        
         # dynamic generation of departments and item buttons including inventory
         self._original_inventory.clear()
         with gui_exception_context(self, _tr('OrderEntry', "Loading items from database")) as outcome:
@@ -655,14 +609,12 @@ class BaseOrderDialog(QDialog):
                 tab_pane = QWidget()
                 grid_layout = QGridLayout()
                 grid_layout.setSpacing(self.setting['order_list_spacing'])
-                
                 # rebuild the grid layout populating item buttons per department
                 for (is_salable, item_type, item_id, item_desc, item_price, row_pos, col_pos,
                      has_inventory, has_delivered, txt_color, bg_color, has_vars, available_qty
                      ) in item_list(session['event_id'], dept_id):
                     
                     qty = int(round(available_qty * self._qty_factor)) if available_qty is not None else 0
-                        
                     # instantiate custom ButtonItem with native parameters for salable items
                     if is_salable:
                         if not row_pos or not col_pos:
@@ -670,28 +622,23 @@ class BaseOrderDialog(QDialog):
                             with no_wait_cursor_context():   # in the middle of the loading
                                 QMessageBox.information(self, _tr('OrderEntry', "Warning"), message)
                             continue
-                        
                         btn_item = ButtonItem(self, item_desc, txt_color, bg_color, self.setting)
                         btn_item.id = item_id
                         btn_item.price = int(round(item_price * self._price_factor)) if item_price is not None else 0
                         btn_item.hasVariants = has_vars
-                        
                         # SET THE CONTROL FLAG FIRST
                         btn_item.hasInventory = has_inventory  
-                        
                         # CONVERT THE TRUE AVAILABLE QUANTITY TO INTEGER
                         # we read available_qty
                         self._registerInventory(item_id, item_type, has_inventory, qty)
                         if has_inventory:
                             btn_item.stockLevel = qty
-                        
                         btn_item.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
                         self.ui.bgi.addButton(btn_item, item_id) # Register using item_id as the button group index
                         grid_layout.addWidget(btn_item, row_pos, col_pos)
                     else:
                         # not salable items are used for inventory
                         self._registerInventory(item_id, item_type, has_inventory, qty)
-                        
                 # fill the remaining empty layout grid cells with generic spacer widgets
                 for r in range(1, self.ui.list_rows + 1):
                     for c in range(1, self.ui.list_columns + 1):
@@ -701,15 +648,11 @@ class BaseOrderDialog(QDialog):
                             grid_layout.addWidget(empty_widget, r, c)
                 tab_pane.setLayout(grid_layout)
                 self.ui.tabWidgetList.addTab(tab_pane, dept_name)
-                    
-            
         if not outcome.ok:
             logger.error("Failed to re-populate order entry department grids layout view.")
             return
-
         # copy original_inventory to inventory recreating it
         self._inventory = copy.deepcopy(self._original_inventory)
-        
         # connect click event handler to the newly generated item button group
         self.ui.bgi.buttonClicked.connect(self.buttonClicked)
         # enable or disable tabs selectively for takeaway mode constraints
@@ -746,22 +689,17 @@ class BaseOrderDialog(QDialog):
         """
         if flat_recipe is None:
             flat_recipe = {}
-            
         if item_id not in self._inventory:
             return flat_recipe
-            
         item = self._inventory[item_id]
-        
         if item['type'] == 'I':
             flat_recipe[item_id] = flat_recipe.get(item_id, 0) + multiplier
         else:
             if 'part' in item and item['part']:
                 for comp_id, req_qty in item['part'].items():
                     scaled_consumption = (int(req_qty) * int(multiplier)) // int(self._qty_factor)
-                    self._explode_to_parts(comp_id, scaled_consumption, flat_recipe)
-                    
+                    self._explode_to_parts(comp_id, scaled_consumption, flat_recipe)   
         return flat_recipe
-
 
     def calculate_and_update_qty(self, item_id: int) -> int:
         """
@@ -771,44 +709,34 @@ class BaseOrderDialog(QDialog):
         # if the main item isn't in the inventory, it's unmanaged (infinite)
         if item_id not in self._inventory:
             return 99999
-            
         item = self._inventory[item_id]
-        
         # case 1: raw ingredient ('I')
         if item['type'] == 'I':
             return int(item['qty'])
-            
         # case 2: kit ('K') or menu ('M')
         if 'part' not in item or not item['part']:
             return 0
-            
         component_limits = []
-        
         for comp_id, required_qty in item['part'].items():
             # if the component is NOT in self._inventory, it's untracked
             # we skip it so it won't act as a bottleneck.
             if comp_id not in self._inventory:
                 continue
-                
             available_comp_qty = self.calculate_and_update_qty(comp_id)
             req_qty = int(required_qty)
-            
             if req_qty > 0:
                 possible_portions = available_comp_qty // req_qty
                 component_limits.append(possible_portions)
             else:
                 component_limits.append(0)
-            
         # if all components were skipped, it's infinite.
         if not component_limits:
             plain_portions = 99999 if item['part'] else 0
         else:
             plain_portions = max(0, min(component_limits))
-            
         # Scale back to fixed-point space only for actual limited quantities
         real_qty = plain_portions if plain_portions == 99999 else plain_portions * int(self._qty_factor)
         item['qty'] = real_qty
-        
         return real_qty
 
     def refresh_inventory_and_ui(self) -> None:
@@ -818,27 +746,22 @@ class BaseOrderDialog(QDialog):
         """
         # reset working inventory to the pristine original database snapshot
         self._inventory = copy.deepcopy(self._original_inventory)
-        
         # explode and subtract EVERY line currently present in self.order_lines
         total_order_consumption: dict = {}
         for dict_key, line_data in self.order_lines.items():
             item_id = line_data["item_id"]
             qty_int = line_data["qty_int"]
-            
             # explode this specific order line into raw 'I' ingredients
             line_consumption = self._explode_to_parts(item_id, qty_int)
             for ing_id, needed_qty in line_consumption.items():
                 total_order_consumption[ing_id] = total_order_consumption.get(ing_id, 0) + needed_qty
-                
         # deduct line consumption from our working inventory
         for ing_id, total_to_deduct in total_order_consumption.items():
             if ing_id in self._inventory:
                 self._inventory[ing_id]['qty'] -= total_to_deduct
-
         # recalculate kit ('K') and menu ('M') availability in the working inventory
         for item_id in list(self._inventory.keys()):
             self.calculate_and_update_qty(item_id)
-            
         # push updated stock levels directly to item buttons
         for button in self.ui.bgi.buttons():
             btn = cast(ButtonItem, button)
@@ -846,14 +769,9 @@ class BaseOrderDialog(QDialog):
                 # if an item was completely unmanaged or stripped, guarantee safe readout
                 if btn.id in self._inventory:
                     btn.stockLevel = self._inventory[btn.id]['qty']
-                # else:
-                #     # Fallback for unmanaged items if they somehow have the flag active
-                #     btn.stockLevel = 99999 
-                
         # initialize or extend the application idle timer system
         if self.setting['check_inactivity']:
             self.idleTimer.start()
-
     
     def buttonClicked(self, button: Any, ivars: str | None = "", variant_price: int = 0, web: bool = False) -> None:
         """React to an item button click, manage variants, and update the order lines structure using integers,
@@ -861,7 +779,6 @@ class BaseOrderDialog(QDialog):
         btn = cast(ButtonItem, button) # cast directly to our optimized custom class
         if not btn.id:
             raise TypeError(_tr('OrderEntry', "Any button must have an ID"))
-        
         # HANDLE ITEM VARIANTS
         iqty = 0
         if btn.hasVariants and not web: # orders from web already have variants and prices and sum of this values is already in the order_lines
@@ -880,35 +797,27 @@ class BaseOrderDialog(QDialog):
                     if not rv:
                         return
                 if self.ui.pushButtonVariants.isEnabled():
-                    self.ui.pushButtonVariants.setChecked(False)
-                    
+                    self.ui.pushButtonVariants.setChecked(False)     
         if not btn.isEnabled():
-            return
-                
+            return 
         # DETERMINE QUANTITY TO ADD
         qty_float = float(self.ui.buttonGroupQuantity.checkedButton().text())
         qty_int = int(round(qty_float * self._qty_factor))
-        
         self.ui.radioButton1.setChecked(True)
-        
         # for variants, the quantity is determined by the variant dialog, not the radio buttons
         if iqty > 0:
             qty_int = iqty * self._qty_factor
-        
         # VERIFY STOCK LEVEL ON THE BUTTON IN INTEGER SPACE
         if btn.hasInventory and (self._inventory[btn.id]['qty'] - qty_int < 0):
             QMessageBox.warning(self, _tr('OrderEntry', 'Warning'), _tr('OrderEntry', 'Not enough stock available.'))
             return 
-            
         # CALCULATE TOTAL SINGLE UNIT PRICE IN INTEGER
         # btn.price is already an integer
         base_price = btn.price
         unit_price = base_price + variant_price
-        
         # UPDATE PYTHON DATA STRUCTURE MEMORY (self.order_lines)
         dict_key: tuple[int, str | None]
         dict_key = (btn.id, ivars)
-        
         if dict_key in self.order_lines:
             # increment the existing quantity
             self.order_lines[dict_key]["qty_int"] += qty_int
@@ -921,11 +830,9 @@ class BaseOrderDialog(QDialog):
                 "qty_int": qty_int,
                 "price_int": unit_price
             }
-            
         # REFRESH GRAPHICAL INTERFACE AND RECALCULATE TOTALS
         self.refresh_inventory_and_ui()
         self.renderOrderTable()
-        
         
     def renderOrderTable(self) -> None:
         """
@@ -935,64 +842,54 @@ class BaseOrderDialog(QDialog):
         # freeze graphic pipeline rendering to bypass performance bottlenecks on macOS/Windows
         self.ui.tabWidgetOrder.setUpdatesEnabled(False)
         self.ui.tabWidgetOrder.blockSignals(True)
-            
         try:
             # wipe table rows clean
             self.ui.tabWidgetOrder.setRowCount(0)
-            
             # re-populate data grid rows matching internal Python dictionary lines
             for dict_key, item in self.order_lines.items():
                 row = self.ui.tabWidgetOrder.rowCount()
                 self.ui.tabWidgetOrder.insertRow(row)
-                
                 # revert quantity back to standard float using the dynamic factor strictly for visual presentation
                 actual_qty = item["qty_int"] / self._qty_factor
-                
                 # atomic multiplication using dynamic quantity factor to secure perfect math precision
                 line_amount = self._lineAmount(item, self._amount_factor) / self._amount_factor
-                
                 # format quantity string: handles dynamic decimals configurations nicely (e.g., 1.5 shows "1,5")
                 qty_str = session['qlocale'].toString(float(actual_qty), 'f', self.setting['quantity_decimal_places'])
                 actual_price = item["price_int"] / self._price_factor
                 price_str = session['qlocale'].toString(float(actual_price), 'f', self.setting['price_decimal_places'])
                 amount_str = session['qlocale'].toString(float(line_amount), 'f', self.setting['amount_decimal_places'])
-                
                 # prepare description formatting string (name + variant if present)
                 full_description = item["description"]
                 if item["variant"]:
                     full_description += f" {item['variant']}"
-                    
                 # populate row widgets items cell data blocks
                 self.ui.tabWidgetOrder.setItem(row, two.ID, QTableWidgetItem(str(item["item_id"])))
                 self.ui.tabWidgetOrder.setItem(row, two.VARIANTS, QTableWidgetItem(item["variant"]))
                 self.ui.tabWidgetOrder.setItem(row, two.DESCRIPTION, QTableWidgetItem(full_description))
-                
+                # populate quantity
                 cell_qty = QTableWidgetItem(qty_str)
                 cell_qty.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
                 cell_qty.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 self.ui.tabWidgetOrder.setItem(row, two.QUANTITY, cell_qty)
-                
+                # populate price
                 cell_price = QTableWidgetItem(price_str)
                 cell_price.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
                 cell_price.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 self.ui.tabWidgetOrder.setItem(row, two.PRICE, cell_price)
-                
+                # populate amount
                 cell_amount = QTableWidgetItem(amount_str)
                 cell_amount.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
                 cell_amount.setTextAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
                 self.ui.tabWidgetOrder.setItem(row, two.AMOUNT, cell_amount)
-                
             # COMPREHENSIVE INTEGRITY FIX: Centralize mathematical evaluation inside recalcTotals.
             # this automatically populates self.current_subtotal_int and aligns all display fields!
             self.recalcTotals()
-                
         finally:
             # then, restore the main table widget behavior safely
             self.ui.tabWidgetOrder.blockSignals(False)
             self.ui.tabWidgetOrder.setUpdatesEnabled(True)
             self.ui.tabWidgetOrder.viewport().update()
             self.ui.tabWidgetOrder.scrollToBottom()
-
             
     def tableButtonClicked(self, button) -> None:
         """When a table button is clicked, set the table number in the input field
@@ -1002,46 +899,37 @@ class BaseOrderDialog(QDialog):
         self.ui.lineEditTable.setText(button.text())
         self.tablesOrder()
 
-
     def orderCellClicked(self, row: int, column: int) -> None:
         """Decrease item quantity or remove line from order using dynamic integer configurations when a row cell is clicked."""        
         # DETERMINE DECREMENT QUANTITY FROM SELECTOR
         qty_to_remove_float = float(self.ui.buttonGroupQuantity.checkedButton().text())
         qty_to_remove_int = int(round(qty_to_remove_float * self._qty_factor))
-        
         self.ui.radioButton1.setChecked(True)
-        
         # SAFE EXTRACTION OF CORE REFERENCE IDENTIFIERS FROM HIDDEN COLUMNS
         id_item = self.ui.tabWidgetOrder.item(row, two.ID)
         vars_item = self.ui.tabWidgetOrder.item(row, two.VARIANTS)
-        
         if not (id_item and vars_item):
             return  # safety fallback if operational cell markers are missing or uninitialized
-            
+        # create a unique dictionary key for the order line using item ID and variant string
         item_id = int(id_item.text())
         variant_str = vars_item.text()
         dict_key = (item_id, variant_str)
-        
+        # check if the order line exists in the internal memory structure
         if not dict_key in self.order_lines:
             return
-        
+        # retrieve the current ordered quantity in integer space
         current_ordered_qty = self.order_lines[dict_key]["qty_int"]
-        
         # avoid restoring phantom stock, we can only return what was actually in the order line.
         actual_returned_qty_int = min(qty_to_remove_int, current_ordered_qty)
-        
         # DECREMENT QUANTITY INSIDE MEMORY DICTIONARY MAP
         self.order_lines[dict_key]["qty_int"] -= actual_returned_qty_int
-        
         # IF QUANTITY DROPS TO ZERO OR LESS, WIPE ITEM FROM CORE DICTIONARY STRUCTURE
         if self.order_lines[dict_key]["qty_int"] <= 0:
             del self.order_lines[dict_key]
-            
         # UPDATE STOCK LEVEL ON THE BUTTON GROUP: rebuilt from the remaining lines
         self.refresh_inventory_and_ui()
         # REFRESH CENTRALIZED GRAPHICAL VIEW DATA PIPELINE FROM MEMORY
         self.renderOrderTable()
-
     
     def bgNotesClicked(self, button: Any) -> None:
         """Open a multi-line input dialog to edit department-specific notes."""
@@ -1075,15 +963,12 @@ class BaseOrderDialog(QDialog):
             self.ui.lineEditBarCode.editingFinished.disconnect(self.processWebOrder)
         except (RuntimeError, TypeError):
             pass  # fail-safe if it wasn't connected
-            
         try:
             value = self.ui.lineEditBarCode.text().strip()
             if not value:  # can happen when losing focus without inserting anything
                 return
-                
             # reset the dialog container state
             self.resetDialog()
-            
             # parse QRC CSV structural segments
             try:
                 segments = value.split(';')
@@ -1098,7 +983,6 @@ class BaseOrderDialog(QDialog):
                 msg = _tr('OrderEntry', "Unrecognized QRC structure:") + f"\n{str(er)}"
                 QMessageBox.critical(self, _tr("MessageDialog", "Critical"), msg)
                 return
-                
             # sanity checks for fundamental parameters
             err: list[str] = []
             if qtype != 'PSQRC':
@@ -1111,23 +995,18 @@ class BaseOrderDialog(QDialog):
                 msg = _tr('OrderEntry', "Unrecognized parameters:") + f"\n{'\n'.join(err)}"
                 QMessageBox.critical(self, _tr("MessageDialog", "Critical"), msg)
                 return           
-                
             # move UI layout to order view widget
             self._showPage(vw.ORDER)
-            
             if qdelivery == 'T':
                 self.ui.radioButtonTable.setChecked(True)
             else:
                 self.ui.radioButtonTakeAway.setChecked(True)
-                
             self.ui.lineEditTable.setText(qtable or '')
             self.ui.lineEditCustomerName.setText(qname or '')
             self.ui.spinBoxCovers.setValue(int(qcovers or 0))
             self.ui.lineEditCustomerContact.setText(qemail or '')
-            
             unavailable: dict[str, int] = dict()
             self.ui.radioButton1.setChecked(True)
-            
             # iterate through extracted order lines
             for i, v, p, q in zip(itm, var, prd, qty):
                 # an error halfway leaves no half order: the dialog is reset
@@ -1148,10 +1027,8 @@ class BaseOrderDialog(QDialog):
                     QMessageBox.critical(self, _tr("MessageDialog", "Critical"), msg)
                     self.resetDialog()
                     return
-                    
                 # convert the incoming QR code price into the integer price space of the settings
                 variant_price_cents = int(round(variant_float * self._price_factor))
-                
                 # repeat item insertion loop based on QR code quantity requirements
                 for j in range(int(q)):
                     raw_button = self.ui.bgi.button(int(i))
@@ -1161,7 +1038,6 @@ class BaseOrderDialog(QDialog):
                                             _tr('OrderEntry', "Item NOT available in buttons' grid, web order skipped."))
                         self.resetDialog()
                         return 
-                        
                     # cast to Any to prevent mypy exceptions on custom attributes
                     btn = cast(Any, raw_button)
                     if btn.isEnabled():
@@ -1169,23 +1045,19 @@ class BaseOrderDialog(QDialog):
                         self.buttonClicked(btn, v, variant_price_cents, web=True) # web=True bypasses manual dialogs
                     else:
                         btn_text = str(btn.text())
-                        unavailable[btn_text] = unavailable.get(btn_text, 0) + 1
-                        
+                        unavailable[btn_text] = unavailable.get(btn_text, 0) + 1  
             # warn the operator of unavailable items that were skipped
             if unavailable:
                 msg = _tr("OrderEntry", "These items are not available and not included in the order:\n")
                 msg += "\n".join(["{:>2}  {:<20}".format(count, name).replace('\n', ' ')
                                 for name, count in unavailable.items()])
                 QMessageBox.warning(self, _tr("MessageDialog", "Warning"), msg)
-                
             # set the digital weborder indicator flag to active
             self.ui.checkBoxWebOrder.setChecked(True)
-            
         finally:
             # always clean up inputs and re-establish the core signal hook
             self.ui.lineEditBarCode.clear()
             self.ui.lineEditBarCode.editingFinished.connect(self.processWebOrder)
-
    
     def electronicPaymentToggled(self, checked) -> None:
         "Enable/disable cash/change for electronic payment"
@@ -1200,7 +1072,6 @@ class BaseOrderDialog(QDialog):
             self.ui.doubleSpinBoxChange.setValue(0.0)
             self.ui.doubleSpinBoxChange.setEnabled(True)
             
-            
     def _lineAmount(self, item: dict[str, Any], factor: int) -> int:
         """Line amount as an integer with `factor` as unit, rounded half up.
         Integers only: with floats 0.29 * 100 is 28.999999999999996"""
@@ -1210,42 +1081,34 @@ class BaseOrderDialog(QDialog):
 
     def recalcTotals(self) -> None:
         """Recalculate order subtotal, total, and change indicators using dynamic integer memory mappings."""
-        
         subtotal_int = 0
-        
         # calculate the gross sum of all rows
         for item in self.order_lines.values():
             subtotal_int += self._lineAmount(item, self._amount_factor)
-        
         # freeze chart signals to avoid refresh loops
         self.ui.doubleSpinBoxSubTotal.blockSignals(True)
         self.ui.doubleSpinBoxTotal.blockSignals(True)
         self.ui.doubleSpinBoxChange.blockSignals(True)
-        
         try:
             # extracts the discount and cash entered by the operator
             discount_int = int(round(self.ui.doubleSpinBoxDiscount.value() * self._amount_factor))
             cash_int = int(round(self.ui.doubleSpinBoxCash.value() * self._amount_factor))
             net_total_int = max(0, subtotal_int - discount_int)
             change_int = max(0, cash_int - net_total_int)
-            
             # synchronize the values in the instance for next validation
             self.current_subtotal_int   = subtotal_int
             self.current_discount_int   = discount_int
             self.current_total_int      = net_total_int
             self.current_change_int     = change_int
-            
             # update graphic widgets
             self.ui.doubleSpinBoxSubTotal.setValue(subtotal_int / self._amount_factor) 
             self.ui.doubleSpinBoxTotal.setValue(net_total_int / self._amount_factor) 
             self.ui.doubleSpinBoxChange.setValue(change_int / self._amount_factor) 
-            
         finally:
             self.ui.doubleSpinBoxSubTotal.blockSignals(False)
             self.ui.doubleSpinBoxTotal.blockSignals(False)
             self.ui.doubleSpinBoxChange.blockSignals(False)
 
-    
     def accept(self) -> None:
         """Validate, generate, save, and print the completed order using memory data mapping."""
         # --------------------------------------------------------- #
@@ -1256,7 +1119,6 @@ class BaseOrderDialog(QDialog):
             msg = _tr('OrderEntry', "No item inserted!")
             QMessageBox.warning(self, _tr('MessageDialog', "Warning"), msg)
             return
-            
         # check for mandatory table number when table delivery is selected
         if (self.setting['mandatory_table_number']
                 and self.ui.radioButtonTable.isChecked()
@@ -1265,7 +1127,6 @@ class BaseOrderDialog(QDialog):
             QMessageBox.warning(self, _tr("MessageDialog", "Warning"), msg)
             self.ui.lineEditTable.setFocus()
             return
-            
         # validate that the table number actually exists in the predefined list
         if (self.setting['mandatory_table_number'] and 
             self.setting['use_table_list'] and 
@@ -1278,8 +1139,7 @@ class BaseOrderDialog(QDialog):
                                         QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
                                         ) == QMessageBox.StandardButton.No:
                     self.ui.lineEditTable.setFocus()
-                    return
-                    
+                    return    
         # check for customer name (if mandatory) when table delivery is selected
         if (self.setting['mandatory_name_for_takeaway'] and
             self.ui.radioButtonTakeAway.isChecked() and 
@@ -1292,7 +1152,6 @@ class BaseOrderDialog(QDialog):
                                     ) == QMessageBox.StandardButton.No:
                 self.ui.lineEditCustomerName.setFocus()
                 return
-            
         # double check if covers/seats are missing despite being a table order
         if self.ui.radioButtonTable.isChecked() and not self.ui.spinBoxCovers.value():
             msg = _tr("OrderEntry", "Warning: there are no covers even "
@@ -1306,7 +1165,6 @@ class BaseOrderDialog(QDialog):
                 self.ui.spinBoxCovers.setFocus()
                 self.ui.spinBoxCovers.selectAll()
                 return
-            
         # filter out items that are restricted from takeaway delivery
         if self.ui.radioButtonTakeAway.isChecked():
             nogood: list[str] = []
@@ -1323,8 +1181,7 @@ class BaseOrderDialog(QDialog):
                                         msg,
                                         QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
                                         ) == QMessageBox.StandardButton.No:
-                    return
-                     
+                    return       
         # DISCOUNT CHECK: The discount cannot be greater than the order amount
         if self.current_discount_int > self.current_subtotal_int:
             msg = _tr("OrderEntry", "Discount amount greater than the total amount!")
@@ -1332,7 +1189,6 @@ class BaseOrderDialog(QDialog):
             self.ui.doubleSpinBoxDiscount.setFocus()
             self.ui.doubleSpinBoxDiscount.selectAll()
             return
-        
         # --------------------------------------------------------- #
         # VALIDATIONS PASSED: EXECUTE ORDER SUBMISSION              #
         # --------------------------------------------------------- #
@@ -1347,30 +1203,23 @@ class BaseOrderDialog(QDialog):
         order.header['customer_name'] = self.ui.lineEditCustomerName.text().strip() or None
         order.header['customer_contact'] = self.ui.lineEditCustomerContact.text().strip() or None
         order.header['covers'] = int(self.ui.spinBoxCovers.value()) or None
-        
         order.header['total_amount'] = Decimal(self.current_subtotal_int) / Decimal(self._amount_factor)
         order.header['discount'] = Decimal(self.current_discount_int) / Decimal(self._amount_factor)
         order.header['cash'] = Decimal(self.current_cash_int) / Decimal(self._amount_factor)
         order.header['change'] = Decimal(self.current_change_int) / Decimal(self._amount_factor)
-
         # safely map integers back to decimals dynamically based on settings factors
         for item in self.order_lines.values():
             line: dict[str, Any] = dict()
             line['item_id'] = item['item_id']
             line['variants'] = item['variant'] or None
-            
             # quantity representation conversion using dynamic factor
             line['quantity'] = Decimal(item['qty_int']) / Decimal(self._qty_factor)
-            
             # direct atomic price calculations converted safely using dynamic factors
             price_decimal = Decimal(item['price_int']) / Decimal(self._price_factor)
             amount_decimal = Decimal(self._lineAmount(item, self._amount_factor)) / Decimal(self._amount_factor)
-            
             line['price'] = price_decimal
             line['amount'] = amount_decimal
-            
             order.lines.append(line)
-            
         # handle real-time stock allocation checks
         with gui_exception_context(self, _tr('OrderEntry', "Checking stock availability")) as outcome:
             ofsi = order.out_of_stock()
@@ -1386,10 +1235,8 @@ class BaseOrderDialog(QDialog):
                                     msg,
                                     QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No) == QMessageBox.StandardButton.No:
                 return
-                
         # Mmp department situational notes context directly from UI widgets
         order.depnote.update(self.ui.depnote)
-        
         # --------------------------------------------------------- #
         # DATABASE COMMIT OPERATION                                 #
         # --------------------------------------------------------- #

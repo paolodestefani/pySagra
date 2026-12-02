@@ -28,8 +28,13 @@ sending to the same printer are not coordinated by this module."""
 import socket
 from collections import deque
 
-from escpos.printer import Network, Usb
-from PySide6.QtCore import QCoreApplication, QObject, QThread, Signal
+from escpos.printer import Network
+from escpos.printer import Usb
+from PySide6.QtCore import QCoreApplication
+from PySide6.QtCore import QObject
+from PySide6.QtCore import QThread
+from PySide6.QtCore import Signal
+
 
 # waits (seconds) between connection attempts when the printer refuses the connection (busy)
 RETRY_DELAYS = (0.3, 0.6, 1.0, 2.0, 3.0)

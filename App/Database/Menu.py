@@ -77,12 +77,6 @@ WHERE parent = {from_code};"""
         cur.execute(script2)
 
 
-
-
-
-
-
-
 def system_codes() -> set[str]:
     "Codes of the system menus and toolbars and of every item under them, at any level"
     # UNION, not UNION ALL: it drops repeated codes and stops on loops in the data

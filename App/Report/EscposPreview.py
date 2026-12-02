@@ -1,3 +1,32 @@
+#!/usr/bin/env python
+# -*- encoding: utf-8 -*-
+
+# Author: Paolo De Stefani
+# Contact: paolo <at> paolodestefani <dot> it
+# Copyright (C) 2026 Paolo De Stefani
+# License: GPL v3
+
+# This file is part of pySagra.
+#
+# pySagra is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# pySagra is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with pySagra.  If not, see <http://www.gnu.org/licenses/>.
+
+"""ESC/POS Preview
+
+Shows a preview of the receipt that will be printed on an ESC/POS printer.
+
+"""
+
 from __future__ import annotations
 import re
 from dataclasses import dataclass, field
@@ -182,7 +211,6 @@ class ImageLine(Line):
         p.setBrush(Qt.BrushStyle.NoBrush)
     
     
-
 def _runs_path(rows, x0, y0, mw, mh) -> QPainterPath:
     "A single path for the black modules (connecting the horizontal segments): no white lines"
     path = QPainterPath()

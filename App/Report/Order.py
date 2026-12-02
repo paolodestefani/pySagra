@@ -37,10 +37,6 @@ from PySide6.QtPrintSupport import QPrinter
 from PySide6.QtPrintSupport import QPrintPreviewDialog
 from PySide6.QtPrintSupport import QPrinterInfo
 
-# other imported
-from escpos.printer import Dummy
-from escpos.printer import Network
-
 # application modules
 from App import session
 from App.Common.Gui import no_wait_cursor_context
@@ -50,10 +46,10 @@ from App.Database.Settings import Settings
 from App.Database.OrderPrintSettings import order_print_settings
 from App.Database.Report import get_report_xml
 from App.Database.Report import report_query
-from App.Report import OrderReportException, NoOrderReportParameters, NotEnoughtReportParameters
+from App.Report import NoOrderReportParameters
+from App.Report import NotEnoughtReportParameters
 from App.Report.ReportEngine import Report
 from App.Report.ReportEngineEscPos import ReportEscpos
-
 
 
 
@@ -84,6 +80,7 @@ def _orderConditions(report: Report | ReportEscpos,
         logger.error("The order report has no condition with code order_id")
         raise NotEnoughtReportParameters()
     return where
+
 
 def printOrderReport(print_type: pc, department_id: int | None, order_id: int | None) -> None:
     "Generate a print report (driver or escpos) for the provided order_id"

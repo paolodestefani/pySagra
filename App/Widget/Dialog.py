@@ -31,7 +31,8 @@ This module contains general custom dialogs
 # standard library
 from enum import IntEnum
 from functools import partial
-from typing import cast, Any
+from typing import cast
+from typing import Any
 
 # PySide6
 from PySide6.QtCore import QSettings
@@ -112,10 +113,8 @@ from App.Report.ReportEngine import ReportException, ReportPrintError
 from App.Widget.Control import RelationalComboBox
 from App.Widget.FilterGrid import FilterGrid
 from App.Widget.FilterGrid import RowComboBox
-
 from App.Ui.PlainTextPreviewDialog import Ui_PlainTextPreviewDialog
 from App.System.Help import addHelpAction
-
 
 
 # sort tab index
@@ -283,7 +282,6 @@ class SortFilterDialog(QDialog):
         # get available customizations
         self.availableCustomizations()
         # set authorization
-        #self.ui.tabWidget.widget(sti.CUSTOMIZE).setVisible(session['can_edit_sortfilters'])
         if not session['can_edit_sortfilters']:
             self.ui.tabWidget.removeTab(sti.CUSTOMIZE)
 
@@ -1114,34 +1112,27 @@ class PrintDialog(QDialog):
             return
         if not self.generateReport():
             return
-
-        # 1. Recupero e pulizia dei dati di input
+        # get and validate directory and filename
         directory_str = self.ui.lineEditDirectory.text().strip()
         filename_str = self.ui.lineEditFileName.text().strip()
-
         if not directory_str:
             QMessageBox.warning(self, _tr('MessageDialog', 'Warning'), _tr('Dialog', "Export directory not set"))
             return
-
         if not filename_str:
             QMessageBox.warning(self, _tr('MessageDialog', 'Warning'), _tr('Dialog', "File name not set"))
             return
-
-        # Verifico che la directory esista con QDir
+        # check if directory exists
         export_dir = QDir(directory_str)
         if not export_dir.exists():
             QMessageBox.warning(self, _tr('MessageDialog', 'Warning'), _tr('Dialog', "Export directory does not exist"))
             return
-
-        # Assicuro che l'estensione sia .pdf (case-insensitive)
+        # Append .pdf extension if not present
         if not filename_str.lower().endswith('.pdf'):
             filename_str += '.pdf'
-
-        # Costruisco il percorso pulito usando QDir.filePath
+        # clean path and filename constructed with QDir and QFileInfo to avoid issues with slashes and OS differences
         file_path_str = export_dir.filePath(filename_str)
         file_info = QFileInfo(file_path_str)
-
-        # 2. Controllo esistenza e sovrascrittura con QFileInfo
+        # check existence and overwrite with QFileInfo
         if file_info.exists():
             reply = QMessageBox.question(
                 self,
@@ -1151,26 +1142,20 @@ class PrintDialog(QDialog):
             )
             if reply == QMessageBox.StandardButton.No:
                 return
-
-        # 3. Configurazione di QPdfWriter (solo DOPO la conferma)
+        # create a QPdfWriter with the specified file path
         paintDevice = QPdfWriter(file_path_str)
-        
-        # Imposta la versione del PDF
+        # set the PDF version based on the selected option in the combo box
         pdf_version = self.ui.comboBoxPDFVersion.currentData()
         if pdf_version is not None:
             paintDevice.setPdfVersion(pdf_version)
-            
-        # Risoluzione impostata una sola volta
+        # set the resolution based on the value in the spin box
         paintDevice.setResolution(self.ui.spinBoxResolution.value())
-
-        # 4. Generazione del report con context manager
+        # render the report to the PDF writer
         with gui_exception_context(self, _tr('ReportDialog', 'Print PDF')) as outcome:
             self.report.print(paintDevice)
-
         if not outcome.ok:
             return
-
-        # 5. Apertura del file o notifica
+        # open the PDF file with the default viewer if the checkbox is checked
         if self.ui.checkBoxOpenPDF.isChecked():
             url = QUrl.fromLocalFile(file_path_str)
             if not QDesktopServices.openUrl(url):
@@ -1209,7 +1194,6 @@ class PrintDialog(QDialog):
         super().done(r)
 
 
-
 class _DateTimeInputDialog(QDialog):
     "Input dialog for one date value"
 
@@ -1220,7 +1204,8 @@ class _DateTimeInputDialog(QDialog):
         self.ui.setupUi(self)
         self.ui.labelText.setText(_tr('Dialog', "Select a date:"))
         self.ui.dateTimeEdit.setDateTime(QDateTime.currentDateTime())
-       
+    
+    
 def DateTimeInputDialog(text: str) -> tuple[QDateTime | None, bool] :
     "Get a date value from user"
     dialog = _DateTimeInputDialog()

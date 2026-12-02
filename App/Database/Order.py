@@ -38,7 +38,8 @@ from PySide6.QtCore import QDate
 # application modules
 from App.Database.Exceptions import PyAppDBError
 from App.Database.Exceptions import db_exception_context
-from App.Database.Utility import Record, RecordSet
+from App.Database.Utility import Record
+from App.Database.Utility import RecordSet
 from App.Database.Connect import appconn
 from App.Database.Settings import Settings
 from App.Database.Item import is_menu
@@ -49,7 +50,6 @@ from App.Database.Item import has_stock_management
 from App.Database.Item import get_item_stock_level
 from App.Database.Item import get_item_desc
 from App.Database.Department import get_department_desc
-from App.Database.Department import get_department_barcode
 from App.Database.Event import get_event_from_date
 
 
@@ -117,23 +117,6 @@ WHERE company_id = system.pa_current_company()
     return number
 
 
-# def get_orders_issued(event_id: int, date: QDate, day_part: str) -> int:
-#     "Returns the issued number of orders for event, day and day part"
-#      # actually we don't need to filter company_id as event_id is unique across companies
-#     script = t"""
-# SELECT count(*)
-# FROM order_header
-# WHERE 
-#     company_id = system.pa_current_company()
-#     AND event_id = {event_id} 
-#     AND stat_order_date = {date}
-#     AND stat_order_day_part = {day_part};"""
-#     # Unified context managers in the recommended evaluation order
-#     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-#         cur.execute(script)
-#         return next(cur, (0,))[0]
-
-
 def get_order_header_department_details(barcode: str) -> tuple | None:
     "Returns params of the given order header department barcode"
     # actually we don't need to filter company_id as event_id is unique across companies
@@ -183,6 +166,7 @@ WHERE
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
 
+
 def set_order_as_processed(order_id: int) -> None:
     "Set to processed the given order id modifing header department and order status"
     # a trigger manage order status ad fulfillment date in order_header
@@ -195,6 +179,7 @@ WHERE
     # Unified context managers in the recommended evaluation order
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
+
 
 def set_order_as_unprocessed(order_id: int) -> None:
     "Set to unprocessed the given order id modifing header department and order status"
@@ -210,7 +195,6 @@ WHERE
         cur.execute(script)
 
 
-
 class Order():
     "A order header and lines"
 
@@ -218,6 +202,7 @@ class Order():
         self.header = Record('order_header', ('order_header_id',))
         self.lines = RecordSet('order_line', ('order_line_id',))
         self.depnote: dict = {} # dict(dep: note)
+        
         
     def out_of_stock(self) -> list[str]:
         """
@@ -252,6 +237,7 @@ class Order():
                     out_of_stock_descriptions.add(get_item_desc(ing_id))
                     
         return list(out_of_stock_descriptions)
+
 
     def _server_explode_to_parts(self, item_id: int, multiplier: int = 1, flat_recipe: dict | None = None) -> dict:
         """Server-side structural replica to explode any item id down to its base requirements."""
@@ -358,9 +344,6 @@ class Order():
                 i['fulfillment_date'] = self.header['fulfillment_date']
         # insert
         try:
-            #print('Header', self.header)
-            #print('Lines', self.lines)
-            #print('Headerdeps', headersdep)
             self.header.insert_record()
             t = self.header['order_header_id']
             ev = self.header['event_id']

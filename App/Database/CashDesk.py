@@ -30,7 +30,6 @@ This module provides database functione required for manage cash desks
 # standard library
 import logging
 
-
 # pySide6
 
 # application modules

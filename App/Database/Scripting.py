@@ -29,7 +29,8 @@ This module provides classes and functions for database scripting management
 
 # standard library
 import logging
-from typing import Any, List
+from typing import Any
+from typing import List
 
 # application modules
 from App.Database.Exceptions import db_exception_context

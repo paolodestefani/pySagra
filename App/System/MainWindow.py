@@ -119,11 +119,11 @@ def createActions(mainWindow: MainWindow) -> None:
             else:
                 # regular action for anything else
                 action = QAction(actionDefinition[act][adf.DESC], mainWindow)  # description
-            
+            # set menu role and authorization
             action.setMenuRole(actionDefinition[act][adf.MERO])
-            
+            # set authorization for the action, used in the slot to check if user can execute it
             action.setData((read, write, execute)) # authorization
-
+            # connect action to slot, if any
             if actionDefinition[act][adf.SLOT]:  # slot, passing qaction
                 action.triggered.connect(partial(actionDefinition[act][adf.SLOT], action))
             if actionDefinition[act][adf.CHCK]:  # chackable
@@ -138,7 +138,7 @@ def createActions(mainWindow: MainWindow) -> None:
                 action.setStatusTip(actionDefinition[act][adf.STAT])
             if actionDefinition[act][adf.WHAT]:  # whatsthis
                 action.setWhatsThis(actionDefinition[act][adf.WHAT])
-            
+            # add action to main window
             mainWindow.addAction(action)
             currentAction[act] = action
             
@@ -632,7 +632,6 @@ class MainWindow(QMainWindow):
         else:
             event.ignore()
            
-
     def helpLink(self) -> str:
         "Return context help link if available"
         # a non modal dialog with its own page (addHelpAction): on macOS the menu bar of

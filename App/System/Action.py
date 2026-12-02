@@ -76,7 +76,6 @@ from App.Inventory import inventory
 from App.OrderProgress import orderProgress
 
 from App.OrderEntry import orderEntry
-#from App.Statistics import statisticsAnalysis
 from App.Statistics import statisticsPrint
 from App.Statistics import statisticsExport
 from App.OrderedDelivered import orderedDelivered

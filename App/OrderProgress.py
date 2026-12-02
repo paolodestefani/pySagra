@@ -287,11 +287,11 @@ class OrderProgressForm(FormViewManager[Ui_OrderProgressWidget]):
             self.ui.lineEditBarcode.clear()
             self.ui.lineEditBarcode.setFocus()
             return
-        
+        # unpack result
         (ohdid, ohid, onum, odate, otime, odelivery, otable, ocustomer,
          odep, odepdesc, ofulfillmentdate) = result
-
-        if ofulfillmentdate:  # order already processed
+        # if order already processed
+        if ofulfillmentdate:  
             if QMessageBox.question(self,
                                     _tr('MessageDialog', 'Question'),
                                     _tr('OrderProgress', 'Order already processed, process again ?'),
@@ -301,7 +301,6 @@ class OrderProgressForm(FormViewManager[Ui_OrderProgressWidget]):
                 self.ui.lineEditBarcode.clear()
                 self.ui.lineEditBarcode.setFocus()
                 return
-
         self.ui.lineEditBarcode.clear()
         self.ui.lineEditBarcode.setFocus()
         # update order header department status, mark as processed order header department

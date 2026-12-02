@@ -31,11 +31,9 @@ secondary forms are linked to the main form by a relation.
 
 # standard library
 from enum import IntEnum
-from typing import Any
 
 # PySide6
 from PySide6.QtCore import Qt
-from PySide6.QtCore import QAbstractItemModel
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import QWidget
 from PySide6.QtWidgets import QMessageBox
@@ -325,7 +323,6 @@ class BaseFormManager[T](QWidget):
         event.accept()
         
         
-        
 class FormManager[T](BaseFormManager[T]):
     """Generic form manager container
     
@@ -401,7 +398,7 @@ class FormManager[T](BaseFormManager[T]):
                                  _tr("Form", "Error on mapper submit"))
             self.mapper.setCurrentIndex(row)
             return
-            
+        # save the linked mappers and the detail relations
         with gui_exception_context(self, _tr("Form", "Error on model submit all"), self.errorMessages):
             if hasattr(self.model, 'submitAll'):
                 self.model.submitAll()
@@ -420,7 +417,7 @@ class FormManager[T](BaseFormManager[T]):
         "Delete current record and commit"
         if not self.canDelete():
             return
-        
+        # delete the linked mappers and the detail relations, then the main model
         row = self.mapper.currentIndex()
         with gui_exception_context(self, _tr("Form", "model delete"), self.errorMessages) as outcome:
             # one transaction: a master that can not be deleted keeps its details
@@ -437,16 +434,14 @@ class FormManager[T](BaseFormManager[T]):
             self.reload()  # the models must show again what the database has
             return
         row -= 1
-
         # call revert only if there are still records in the model
         if self.model.rowCount() > 0:
             self.mapper.revert()
         else:
             # visual cleaming on empty model
             self.mapper.clearMapping() 
-            
+        # riposition the mapper, index could be invalid if < 0 or > model.rowCount()
         self.state = ev.VIEW
-        
         if row < 0: 
             self.updateEditStatus()
             return
@@ -644,7 +639,6 @@ class FormIndexManager[T](BaseFormManager[T]):
         # sanity checks
         if index < 0 or not self.indexModel or self.indexModel.rowCount() == 0:
             return
-        
         # enable blocking to avoid false positives of changes to widgets
         self._is_navigating = True
         try:

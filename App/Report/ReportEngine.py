@@ -53,7 +53,6 @@ All sections are optional but a report need at least one detail band.
 
 # standard library
 import sys
-import os
 import collections
 import decimal
 import itertools
@@ -75,7 +74,6 @@ from PySide6.QtCore import QDate
 from PySide6.QtCore import QDateTime
 from PySide6.QtCore import QTime
 from PySide6.QtCore import QSizeF
-from PySide6.QtCore import QRect
 from PySide6.QtCore import QRectF
 from PySide6.QtCore import QLineF
 from PySide6.QtCore import QMarginsF
@@ -1539,53 +1537,6 @@ class Report():
 
     def reportName(self) -> str:
         return self.options['documentName']  #type: ignore
-
-    # def print(self, paintDevice: QPaintDevice) -> None:
-    #     "Print document from generated report in the actual paint device"
-    #     if isinstance(paintDevice, QPrinter):
-    #         paintDevice.setDocName(self.options['documentName']) #type: ignore
-    #     elif isinstance(paintDevice, QPdfWriter ): # for PDFWriter
-    #         paintDevice.setTitle(self.options['documentName']) #type: ignore
-            
-    #     dpr = QGuiApplication.primaryScreen().devicePixelRatio()
-        
-    #     # on macOS the devicePixelRatio is already handled by Qt and is not required to scale the painter
-    #     # in fact it cause scaling problems on high DPI screens
-    #     if QOperatingSystemVersion.currentType() == QOperatingSystemVersion.OSType.MacOS:
-    #         dpr = 1.0 
-            
-    #     paintDevice.setPageLayout(self.pageLayout) # type: ignore
-        
-    #     #rect = self.pageLayout.fullRect(self.pageLayout.units())
-    #     rect = self.pageLayout.paintRect(self.pageLayout.units()) # FullPageMode or StandardMode
-        
-    #     painter = QPainter(paintDevice)
-        
-    #     scale_x = paintDevice.width() / rect.width() / dpr
-    #     scale_y = paintDevice.height() / rect.height() / dpr
-       
-    #     painter.scale(scale_x, scale_y)
-        
-    #     # ... render hints ...
-    #     painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-    #     painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-    #     painter.setRenderHint(QPainter.RenderHint.TextAntialiasing)
-
-    #     if isinstance(paintDevice, QPrinter):
-    #         fromPage = paintDevice.fromPage() or 1
-    #         toPage = paintDevice.toPage() or len(self.pages)
-    #     elif isinstance(paintDevice, QPdfWriter): # for PDFWriter
-    #         fromPage = 1
-    #         toPage = len(self.pages)
-            
-    #     for pn, page in enumerate(self.pages, 1):
-    #         if fromPage <= pn <= toPage:
-    #             painter.save()
-    #             page.play(painter) 
-    #             painter.restore()
-    #             if pn != toPage:
-    #                 paintDevice.newPage() # type: ignore
-    #     painter.end()
 
     def print(self, paintDevice: QPaintDevice) -> None:
         "Print document from generated report in the actual paint device"

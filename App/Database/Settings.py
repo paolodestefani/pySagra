@@ -77,8 +77,6 @@ WHERE company_id = system.pa_current_company();"""
     def __repr__(self) -> str:
         return "Company setting get/set utility class"
 
-#Setting = SettingClass()
-
 
 class Settings(Record):
     "A Record (dict) subclass for load/seve settings from database"

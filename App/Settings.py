@@ -178,12 +178,11 @@ class SettingsDialog(QDialog):
         self.ui.spinBoxPriceDecimals.setValue(self.setting['price_decimal_places'])
         self.ui.spinBoxAmountDecimals.setValue(self.setting['amount_decimal_places'])
         self.ui.lineEditCurrencySymbol.setText(self.setting['currency_symbol'])
-        
+        # colors
         self.ui.colorComboBoxBackground.setColorList(get_colors())
         self.ui.colorComboBoxBackground.setCurrentColor(self.setting['normal_background_color'])
         self.ui.colorComboBoxText.setColorList(get_colors())
         self.ui.colorComboBoxText.setCurrentColor(self.setting['normal_text_color'])
-        
         # restore settings
         st = QSettings()
         if st.value("Settings/Geometry"):
@@ -297,7 +296,7 @@ class SettingsDialog(QDialog):
         self.setting['print_customer_copy'] = self.ui.checkBoxCustomerCopy.isChecked()                     
         self.setting['print_department_copy'] = self.ui.checkBoxDepartmentCopy.isChecked()
         self.setting['print_cover_copy'] = self.ui.checkBoxCoverCopy.isChecked()
-        
+        # other settings
         self.setting['max_covers'] = self.ui.spinBoxMaxCovers.value()
         self.setting['automatic_show_variants'] = self.ui.checkBoxAutoVariants.isChecked()
         self.setting['manage_order_progress'] = self.ui.checkBoxOrderProgress.isChecked()
@@ -313,7 +312,7 @@ class SettingsDialog(QDialog):
         self.setting['price_decimal_places'] = self.ui.spinBoxPriceDecimals.value()
         self.setting['amount_decimal_places'] = self.ui.spinBoxAmountDecimals.value()
         self.setting['currency_symbol'] = self.ui.lineEditCurrencySymbol.text()
-        
+        # save settings with exception context
         with gui_exception_context(self, _tr("Settings", "Save settings")) as outcome:
             self.setting.save()
         if outcome.ok:

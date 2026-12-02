@@ -43,16 +43,11 @@ from PySide6.QtCore import QByteArray
 from PySide6.QtCore import QDate
 from PySide6.QtCore import QDateTime
 from PySide6.QtCore import QTime
-from PySide6.QtCore import Qt
 from PySide6.QtCore import QLocale
 from PySide6.QtGui import QAction
-from PySide6.QtGui import QGuiApplication
-from PySide6.QtGui import QCursor
-from PySide6.QtWidgets import QWidget
 from PySide6.QtWidgets import QDialog
 from PySide6.QtWidgets import QMessageBox
 from PySide6.QtWidgets import QFileDialog
-from PySide6.QtWidgets import QStyledItemDelegate
 from PySide6.QtWidgets import QDialogButtonBox
 
 # application modules

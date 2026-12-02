@@ -53,7 +53,6 @@ from PySide6.QtWidgets import QMessageBox
 from App import session
 from App import currentIcon
 from App.Database.AbstractModels.TableModel import TableModel
-from App.Database.Exceptions import PyAppDBError
 from App.Database.User import change_password
 from App.Database.Lookup import company_lookup
 from App.Database.Lookup import profile_lookup
@@ -238,7 +237,6 @@ class UsersForm(FormIndexManager[Ui_UserWidget]):
         self.ui.checkBoxSystem.setChecked(False)
         self.ui.lineEditUser.setEnabled(True)
         self.ui.lineEditUserDescription.setEnabled(True)
-        # self.ui.lineEditUserDescription.setReadOnly(False) 
         self.ui.lineEditUser.setFocus()        
 
     def save(self) -> None:
@@ -484,6 +482,3 @@ class SetPasswordDialog(ChangePasswordDialog):
             return
         self.model.setData(self.passwordIndex, ep)
         QDialog.accept(self)
-
-
-

@@ -310,7 +310,7 @@ class ItemForm(FormIndexManager):
         self.ui.pushButtonRemoveMen.clicked.connect(self.ui.tableViewMenuItems.remove)
         self.ui.pushButtonAddPri.clicked.connect(self.ui.tableViewPrices.add)
         self.ui.pushButtonRemovePri.clicked.connect(self.ui.tableViewPrices.remove)
-        # errore messages
+        # error messages
         self.errorMessages = {
             'order_line_item_fk': _tr('Item', 'The item is used in orders, it can not be deleted'),
             'order_line_department_item_fk': _tr('Item', 'The item is used in orders, it can not be deleted'),

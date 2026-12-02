@@ -28,12 +28,12 @@ This module provides classes and functions for database management of events
 """
 
 # standard library
-from typing import Any, Tuple
+from typing import Any
+from typing import Tuple
 import logging
 
 # application modules
 from App.Database.Exceptions import db_exception_context
-
 from App.Database.Connect import appconn
 
 

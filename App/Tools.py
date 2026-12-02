@@ -133,7 +133,6 @@ def copyTool(action: QAction, checked: bool = False) -> None:
     logger.info('Copy tool dialog shown')
     
 
-
 class EventToolDialog(QDialog):
 
     def __init__(self, parent, title, icon):

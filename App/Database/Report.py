@@ -287,8 +287,6 @@ def report_query(report: Report | ReportEscpos,
     # terminate script
     script += ";"
     # execute query and returns result set
-    #print(script)
-    #print(args)
     # Unified context managers in the recommended evaluation order
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script, args)

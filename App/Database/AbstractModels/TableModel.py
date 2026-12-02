@@ -278,7 +278,6 @@ class QueryModel(BaseQueryModel):
             where += self.filterCondition
         if self.whereCondition:
             where += self.whereCondition
-            #self.whereCondition.clear() # clear where condition after use, they are intended for one select only
         if where:
             script += "\nWHERE " + f"{' AND '.join([i[0] for i in where])}"
             args += [i[1] for i in where if '%s' in i[0]] # argument if required
@@ -396,18 +395,14 @@ class TableModel(QueryModel):
         """Sets data in dataSet, handles type conversions internally, and marks row as modified."""
         if not index.isValid() or index.row() >= len(self.dataSet):
             return False
-            
         row, col = index.row(), index.column()
         record = self.dataSet[row]
-        
         # Declare new_value as Any to satisfy mypy type checking across different roles
         new_value: Any
-
         # 1. Standardize the input value based on the role
         if role == Qt.ItemDataRole.CheckStateRole:
             # Normalize both enum and raw int values from Qt
             new_value = (value in (Qt.CheckState.Checked, Qt.CheckState.Checked.value))
-            
         elif role == Qt.ItemDataRole.EditRole:
             # Safe fallback if a CheckState is accidentally passed to EditRole
             if isinstance(value, Qt.CheckState):
@@ -417,22 +412,17 @@ class TableModel(QueryModel):
                 new_value = value if value.strip() else None
             else:
                 new_value = value
-                
         else:
             return False
-
         # 2. Prevent unnecessary updates if the value remains unchanged
         if record.get(col) == new_value:
             return False
-
         # 3. Apply changes and emit all tracking signals in a single place
         record[col] = new_value
         self.isDirty = True
-        
         # Refresh both roles to ensure View, Delegates, and Checkboxes stay in sync
         self.dataChanged.emit(index, index, [Qt.ItemDataRole.DisplayRole, Qt.ItemDataRole.EditRole, Qt.ItemDataRole.CheckStateRole])
         self.userDataChanged.emit()
-        
         return True
 
     def submit(self) -> bool:
@@ -560,14 +550,12 @@ class TableModel(QueryModel):
     def insertRows(self, position: int, count: int, parent: QModelIndex | QPersistentModelIndex = QModelIndex()) -> bool:
         "Insert rows in model"
         self.beginInsertRows(parent, position, position + count - 1)
-        
         for i in range(position, position + count):
             data_dict = {idx: self.newRecordDefault.get(col[cla.FIELD]) 
                         for idx, col in enumerate(self.columns)}
             new_record = Record(data_dict, pkey=None, object_version=0)
             new_record.is_new = True
             self.dataSet.insert(position, new_record)
-            
         self.endInsertRows()
         self.isDirty = True
         self.userDataChanged.emit()
@@ -579,14 +567,11 @@ class TableModel(QueryModel):
         if self.rowCount() < position + count:
             return False
         self.beginRemoveRows(parent, position, position + count - 1)
-        
         rows_to_remove = self.dataSet[position : position + count]
-        
         for record in rows_to_remove:
             if not record.is_new:
                 self.toDelete.append(record)
         del self.dataSet[position : position + count]
-        
         self.endRemoveRows()
         self.isDirty = True
         self.userDataChanged.emit()
@@ -616,7 +601,6 @@ class TableModel(QueryModel):
         fields = ", ".join([f"{i[cla.FIELD] or 'Null'}" for i in self.columns]
                            + [f"{i}" for i in self.primaryKey]
                            + [OVFIELD])
-
         script = f"SELECT {fields}\nFROM {self.table}\n"
         args = []
         where = []
@@ -642,9 +626,7 @@ class TableModel(QueryModel):
         ovcol = cols + len(self.primaryKey)
         # Unified context managers in the recommended evaluation order
         with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-    
             cur.execute(script, args)
-            
             self.beginResetModel()
             try:
                 self.dataSet.clear()
