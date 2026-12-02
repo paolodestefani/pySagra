@@ -28,13 +28,7 @@ This module provides classes and functions for databse settings management
 """
 
 # standard library
-from typing import Any
 import logging
-
-# application modules
-from App.Database.Exceptions import PyAppDBError
-from App.Database.Connect import appconn
-from App.Database.Exceptions import db_exception_context
 
 # application modules
 from App import session
@@ -43,39 +37,6 @@ from App.Database.Utility import Record
 
 # logger
 logger = logging.getLogger(__name__)
-
-
-class SettingClass():
-    "A dict like class for get/set a single setting parmeter"
-
-    def __getitem__(self, key: str) -> Any | None:
-        "Get value for key from setting table"
-        # use fstring because field names are not used for cursor parameters
-        # t-strings don't work as of psycopg 3.3.4
-        script = t"""
-SELECT {key:i}
-FROM company.settings 
-WHERE company_id = system.pa_current_company();"""
-        # Unified context managers in the recommended evaluation order
-        with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-            cur.execute(script)
-            result = next(cur, (None,))[0]
-            if result is None:
-                raise PyAppDBError("No data found", "No setting value found for key: " + key)
-            return result
-        
-    def __setitem__(self, key: str, value: str) -> None:
-        "Set value for key in setting table"
-        script = t"""
-UPDATE company.settings
-SET {key:i} = {value}
-WHERE company_id = system.pa_current_company();"""
-        # Unified context managers in the recommended evaluation order
-        with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-            cur.execute(script)
-        
-    def __repr__(self) -> str:
-        return "Company setting get/set utility class"
 
 
 class Settings(Record):
