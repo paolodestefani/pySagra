@@ -700,7 +700,7 @@ class PrintDialog(QDialog):
         # disable parameters tab
         self.ui.tabWidget.setTabEnabled(pti.PARAMS, False)
         # default button
-        self.ui.buttonBox.button(QDialogButtonBox.StandardButton.Cancel).setDefault(True)
+        self.ui.buttonBox.button(QDialogButtonBox.StandardButton.Close).setDefault(True)
         ## initial settings ##
         self.setReport(0)
         self.reportAdaptationList()

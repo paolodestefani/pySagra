@@ -39,6 +39,7 @@ from PySide6.QtCore import QSettings
 from PySide6.QtGui import QAction
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QDialogButtonBox
 from PySide6.QtWidgets import QDialog
 from PySide6.QtWidgets import QFileDialog
 from PySide6.QtWidgets import QMessageBox
@@ -97,6 +98,9 @@ class AdaptationsDialog(QDialog):
         self.ui.pushButtonExport.clicked.connect(self.exportAdaptations)
         self.ui.pushButtonImport.clicked.connect(self.importAdaptations)
         self.ui.pushButtonClear.clicked.connect(self.clearAdaptations)
+        # default button
+        self.ui.buttonBox.button(QDialogButtonBox.StandardButton.Close).setDefault(True)
+                
 
     def exportAdaptations(self) -> None:
         "Export adaptations to a psa files"

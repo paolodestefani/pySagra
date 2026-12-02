@@ -92,7 +92,6 @@ class PreferencesDialog(QDialog):
         self.ui = Ui_PreferencesDialog()
         self.ui.setupUi(self)
         self.setWindowTitle(title)
-        self.ui.buttonBox.button(QDialogButtonBox.StandardButton.Cancel).setDefault(True)
         self.ui.labelIcon.setPixmap(icon.pixmap(100))
         # setup widgets
         # themes - from platform available qt styles
@@ -125,6 +124,8 @@ class PreferencesDialog(QDialog):
         self.ui.comboBoxTabPosition.modelDataStr = tabposition or 'N'
         # signal/slot
         self.ui.buttonBox.clicked.connect(self.clicked)
+        # default button
+        self.ui.buttonBox.button(QDialogButtonBox.StandardButton.Cancel).setDefault(True) 
         # help button and help key
         addHelpAction(self, "help/preferences_dialog.html")
 

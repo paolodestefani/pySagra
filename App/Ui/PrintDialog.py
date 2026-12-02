@@ -441,7 +441,7 @@ class Ui_PrintDialog(object):
         self.buttonBox = QDialogButtonBox(PrintDialog)
         self.buttonBox.setObjectName(u"buttonBox")
         self.buttonBox.setOrientation(Qt.Orientation.Horizontal)
-        self.buttonBox.setStandardButtons(QDialogButtonBox.StandardButton.Cancel|QDialogButtonBox.StandardButton.Help|QDialogButtonBox.StandardButton.Reset)
+        self.buttonBox.setStandardButtons(QDialogButtonBox.StandardButton.Close|QDialogButtonBox.StandardButton.Help|QDialogButtonBox.StandardButton.Reset)
         self.buttonBox.setCenterButtons(True)
 
         self.verticalLayout_8.addWidget(self.buttonBox)
