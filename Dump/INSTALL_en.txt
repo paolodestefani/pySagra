@@ -1,0 +1,108 @@
+pySagra - Database installation
+===============================
+
+This folder contains the pySagra application databases and the scripts to
+install them on a PostgreSQL server.
+
+  pysagra       empty database: structure, base users, one company,
+                reports and other settings
+  pysagra_demo  as above plus two sample companies with items, orders, etc.
+
+Each database is supplied in two formats:
+
+  .backup  pg_dump custom format, for pg_restore or pgAdmin 4 (Restore).
+           Made with PostgreSQL 18.7: it may fail on servers with an older
+           version, even an older 18.x minor release.
+  .sql     plain SQL format, for psql. Tested on PostgreSQL 16, 17 and 18.
+           This is the format used by the installation scripts.
+
+The database needs two PostgreSQL roles:
+
+  pa_owner_role  owns all the database objects, cannot log in
+  pa_login_role  used by pySagra to log in, inherits pa_owner_role privileges
+
+The installation scripts create them when they do not exist.
+
+
+Requirements
+------------
+
+- A running PostgreSQL server (version 18 recommended) and the password of a
+  superuser (usually "postgres").
+- The PostgreSQL command line client psql on the computer running the
+  script. It is installed together with PostgreSQL; on a computer without the
+  server install the PostgreSQL "Command Line Tools" (Windows installer) or
+  the client package of your system (e.g. postgresql-client on Linux).
+
+The scripts look for psql in the PATH and in the usual install folders:
+
+  Windows  C:\Program Files\PostgreSQL\<version>\bin
+  macOS    /Applications/Postgres.app/..., /Library/PostgreSQL/<version>/bin,
+           Homebrew
+  Linux    /usr/lib/postgresql/<version>/bin
+
+If psql is elsewhere set the PSQL variable before starting the script:
+
+  Windows  set PSQL=D:\PostgreSQL\bin\psql.exe
+  macOS    PSQL=/path/to/psql ./install.sh
+
+
+Installation with the script
+----------------------------
+
+1. Open this folder.
+2. Start the script:
+     Windows        double click install.bat
+     macOS / Linux  open a terminal in this folder and run  ./install.sh
+3. Answer the questions (press Enter to accept the value in brackets):
+     - database to install: 1 = pysagra, 2 = pysagra_demo
+     - name of the new database
+     - server, port and superuser
+4. Type the superuser password when psql asks for it.
+5. If pa_login_role does not exist yet, choose its password (asked twice).
+   Write it down: it is the "DB password" of the pySagra login.
+
+The script stops without changing anything if the database already exists.
+If it stops while loading data, the new database is left empty: drop it
+(for example with pgAdmin) before trying again.
+
+The output of the SQL commands is written to install.log in this folder.
+
+
+Manual installation with psql
+-----------------------------
+
+From a terminal in this folder:
+
+  psql -h localhost -p 5432 -U postgres -d postgres -v dbname=pysagra -v dumpfile=pysagra.sql -f install.sql
+
+Use dbname=pysagra_demo dumpfile=pysagra_demo.sql for the demo database.
+
+
+Manual installation with pgAdmin 4
+----------------------------------
+
+1. Create the roles: open the Query Tool on the "postgres" database and run
+   the script  ScriptSql/10 Create Database/10 Database Roles.sql  replacing
+   the {...} parameters (see the pySagra installation help page), or create
+   them with the same characteristics described above.
+2. Create the database (Databases > Create > Database) with owner
+   pa_owner_role, template template0, encoding UTF8, collation and character
+   type C.
+3. Select the new database, choose Restore and pick the .backup file.
+
+The .sql files cannot be loaded with the pgAdmin Query Tool (they contain
+COPY ... FROM stdin data): use psql or the installation scripts.
+
+
+First login
+-----------
+
+In the pySagra login window use:
+
+  Server       name or IP address of the PostgreSQL server
+  Port         5432 (or the port of your server)
+  Database     the name chosen during the installation
+  DB user      pa_login_role
+  DB password  the password chosen for pa_login_role
+  User         sistema (password sistema) or system (password system)

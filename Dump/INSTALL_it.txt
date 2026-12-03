@@ -1,0 +1,115 @@
+pySagra - Installazione del database
+====================================
+
+Questa cartella contiene i database applicativi di pySagra e gli script per
+installarli su un server PostgreSQL.
+
+  pysagra       database vuoto: struttura, utenti di base, un'azienda,
+                report e altre impostazioni
+  pysagra_demo  come il precedente piu' due aziende di esempio con articoli,
+                ordini, ecc.
+
+Ogni database e' fornito in due formati:
+
+  .backup  formato custom di pg_dump, per pg_restore o pgAdmin 4 (Ripristino).
+           Creato con PostgreSQL 18.7: puo' non funzionare su server con
+           versione precedente, anche solo una 18.x meno recente.
+  .sql     formato SQL testuale, per psql. Provato su PostgreSQL 16, 17 e 18.
+           E' il formato usato dagli script di installazione.
+
+Il database richiede due ruoli di PostgreSQL:
+
+  pa_owner_role  proprietario di tutti gli oggetti del database, senza login
+  pa_login_role  usato da pySagra per collegarsi, eredita i permessi di
+                 pa_owner_role
+
+Gli script di installazione li creano se non esistono.
+
+
+Requisiti
+---------
+
+- Un server PostgreSQL funzionante (consigliata la versione 18) e la password
+  di un superutente (di solito "postgres").
+- Il client a riga di comando psql sul computer dove si lancia lo script.
+  Viene installato insieme a PostgreSQL; su un computer senza il server
+  installare i "Command Line Tools" di PostgreSQL (installer per Windows) o
+  il pacchetto client del sistema (es. postgresql-client su Linux).
+
+Gli script cercano psql nel PATH e nelle cartelle di installazione abituali:
+
+  Windows  C:\Program Files\PostgreSQL\<versione>\bin
+  macOS    /Applications/Postgres.app/..., /Library/PostgreSQL/<versione>/bin,
+           Homebrew
+  Linux    /usr/lib/postgresql/<versione>/bin
+
+Se psql si trova altrove impostare la variabile PSQL prima di lanciare lo
+script:
+
+  Windows  set PSQL=D:\PostgreSQL\bin\psql.exe
+  macOS    PSQL=/percorso/di/psql ./install.sh
+
+
+Installazione con lo script
+---------------------------
+
+1. Aprire questa cartella.
+2. Lanciare lo script:
+     Windows        doppio click su install.bat
+     macOS / Linux  aprire un terminale in questa cartella ed eseguire
+                    ./install.sh
+3. Rispondere alle domande (Invio accetta il valore tra parentesi quadre):
+     - database da installare: 1 = pysagra, 2 = pysagra_demo
+     - nome del nuovo database
+     - server, porta e superutente
+4. Inserire la password del superutente quando psql la chiede.
+5. Se pa_login_role non esiste ancora, sceglierne la password (chiesta due
+   volte). Annotarla: e' la "Password DB" della login di pySagra.
+
+Lo script si ferma senza modificare nulla se il database esiste gia'.
+Se si ferma durante il caricamento dei dati, il nuovo database resta vuoto:
+cancellarlo (ad esempio con pgAdmin) prima di riprovare.
+
+L'output dei comandi SQL viene scritto nel file install.log in questa
+cartella.
+
+
+Installazione manuale con psql
+------------------------------
+
+Da un terminale in questa cartella:
+
+  psql -h localhost -p 5432 -U postgres -d postgres -v dbname=pysagra -v dumpfile=pysagra.sql -f install.sql
+
+Per il database di esempio usare dbname=pysagra_demo dumpfile=pysagra_demo.sql
+
+
+Installazione manuale con pgAdmin 4
+-----------------------------------
+
+1. Creare i ruoli: aprire il Query Tool sul database "postgres" ed eseguire
+   lo script  ScriptSql/10 Create Database/10 Database Roles.sql
+   sostituendo i parametri {...} (vedi la pagina di help sull'installazione
+   di pySagra), oppure crearli con le caratteristiche descritte sopra.
+2. Creare il database (Databases > Create > Database) con proprietario
+   pa_owner_role, template template0, codifica UTF8, collation e character
+   type C.
+3. Selezionare il nuovo database, scegliere Restore e indicare il file
+   .backup.
+
+I file .sql non si possono caricare con il Query Tool di pgAdmin (contengono
+dati in formato COPY ... FROM stdin): usare psql o gli script di
+installazione.
+
+
+Primo accesso
+-------------
+
+Nella finestra di login di pySagra indicare:
+
+  Server       nome o indirizzo IP del server PostgreSQL
+  Porta        5432 (o la porta del proprio server)
+  Database     il nome scelto durante l'installazione
+  Utente DB    pa_login_role
+  Password DB  la password scelta per pa_login_role
+  Utente       sistema (password sistema) oppure system (password system)

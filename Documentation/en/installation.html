@@ -30,12 +30,26 @@
     	<li><i>pysagra</i> is an almost empty database: it holds only the structure of the database, the basic users, a company to log in, reports and other customizations</li>
     	<li><i>pysagra_demo</i> instead holds, besides what the previous basic db has, two companies with example configurations, item archives, entered orders, etc.</li>
     </ul>
-    <p>The databases listed are in <i>backup</i> format (PostgreSQL version 18.7), to be restored with pg_restore or <a href="https://www.pgadmin.org/">pgadmin4</a>, and in sql format, to be restored with psql. The latter should allow the installation on versions of PostgreSQL earlier than 18.x too. These databases expect two specific roles to exist already:</p>
+    <p>The databases are in the <i>Dump</i> folder in two formats:</p>
+    <ul>
+    	<li><i>.backup</i>: pg_dump custom format (PostgreSQL version 18.7), to be restored with pg_restore or <a href="https://www.pgadmin.org/">pgadmin4</a>. It may fail on servers with an earlier version, even an older 18.x release</li>
+    	<li><i>.sql</i>: plain text format, to be restored with psql, tested on PostgreSQL 16, 17 and 18. It cannot be loaded with the pgadmin4 Query Tool</li>
+    </ul>
+    <p>These databases expect two specific roles:</p>
     <ul>
     	<li><i>pa_owner_role</i> is the role used as owner of all the objects of the database</li>
     	<li><i>pa_login_role</i> is the role used to access the database, it inherits the permissions of <i>pa_owner_role</i></li>
     </ul>
-    <p>In the folder of the sql scripts there is the script to use to create these roles:</p>
+    <h2>Installing the database with the script</h2>
+    <p>The easiest way to install a database is the script provided in the <i>Dump</i> folder: it creates the two roles (if they do not exist yet), creates the database and loads into it the data of the chosen <i>.sql</i> file. It needs the <i>psql</i> command line client, which is installed together with PostgreSQL; on a computer without the server you can install just the PostgreSQL command line tools. You also need the password of a superuser of the server (usually <i>postgres</i>).</p>
+    <ul>
+    	<li>On Windows: double click on the <i>install.bat</i> file</li>
+    	<li>On MacOS or Linux: from a terminal in the <i>Dump</i> folder run <i>./install.sh</i></li>
+    </ul>
+    <p>The script asks which database to install (<i>pysagra</i> or <i>pysagra_demo</i>), the name of the new database, the server, the port and the superuser. If the <i>pa_login_role</i> role does not exist it also asks for its password: write it down, it is the <i>DB password</i> to enter in the login procedure. The script changes nothing if the database already exists. All the details are in the <i>INSTALL_en.txt</i> and <i>INSTALL_it.txt</i> files of the <i>Dump</i> folder.</p>
+    <p>At the first login you can use the application user <i>system</i> with password <i>system</i>.</p>
+    <h2>Installing the database manually</h2>
+    <p>As an alternative to the script you can create the roles and the database by hand, for example with pgadmin4, and then restore the <i>.backup</i> file. In the folder of the sql scripts there is the script to use to create the roles:</p>
     <pre>ScriptSql/10 Create Database/10 Database Roles.sql</pre>
     <p>To use the scripts provided you need to replace the following parameters with a correct value:</p>
     <table valign="middle">

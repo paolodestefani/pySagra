@@ -207,6 +207,14 @@ cython_debug/
 .VSCodeCounter/
 
 
-# database dumps: real data stays out of the repository, only demo files are shared
+# database dumps: real data stays out of the repository, only the empty and
+# demo databases and the installation scripts are shared
 Dump/*
-!Dump/pysagra_demo*
+!Dump/pysagra.backup
+!Dump/pysagra.sql
+!Dump/pysagra_demo.backup
+!Dump/pysagra_demo.sql
+!Dump/install.sh
+!Dump/install.bat
+!Dump/install.sql
+!Dump/INSTALL_*.txt
