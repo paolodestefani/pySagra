@@ -7,8 +7,7 @@
     <p>This form shows the archive of the orders made. It is used above all to print again the copies of an order when a printer
     got stuck or the network had problems. Changes to the order can be made and saved too.</p>
     <p>When it opens a filter is shown automatically to choose the orders to consider; the list shows number, date, time, delivery,
-      amounts, status and the other data of the header. The header data, such as table, covers, customer and status, can be corrected and saved.
-      The split of the items by department can not be changed for now.</p> 
+      amounts, status and the other data of the header.</p> 
     <p><img src="img/order_archive.png" /></p>
     <h2>Settings</h2>
     <ul>
@@ -30,6 +29,23 @@
       <i>Order progress management</i> is on in the <a href="settings_dialog.html" title="Settings"><i>Settings</i></a>)
       and delivery date if delivered</li>
     </ul>
+    <h2>Changing an order</h2>
+    <p>Every part of the order can be changed and saved, for instance to reprint it, to replace an item that ran out
+    or to correct a wrong quantity or item noticed late. <i>Number</i>, <i>Date</i> and <i>Time</i> stay as they are,
+    because they decide event, statistics and numbering.</p>
+    <ul>
+      <li><i>Order details</i>: lines are added and removed with the buttons below the list. A new item takes the price
+      of the event price list, which can be changed; quantity and price give the amount, the lines give the
+      <i>Total amount</i> and the <i>Change</i></li>
+      <li><i>Department notes and status</i>: the notes and the processed state of each department can be changed</li>
+      <li><i>Order status</i>: choosing <i>Processed</i> or <i>Acquired</i> sets all the departments that way,
+      <i>In progress</i> leaves them as they are</li>
+    </ul>
+    <p>On save, if the lines change the split by department, the departments are created again: notes, barcodes and
+    the processed state of each department stay as they were, a department new to the order starts as not processed
+    (processed at once without the <i>Order progress management</i>). Inventory and ordered/delivered quantities follow.
+    If after the change some items of the order have a negative stock a warning lists them; the order is saved anyway.
+    An order with no lines can not be saved: delete it instead.</p>
     <h2>Reprint</h2>
     <p>In <i>Current order reprint</i> check the copies to print again, <i>Customer</i>, <i>Covers</i> and the departments,
     and press <i>Print</i>. The active copies depend on the

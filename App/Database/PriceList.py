@@ -28,6 +28,7 @@ This module provides classes and functions for price list database management
 """
 
 # standard library
+from decimal import Decimal
 import logging
 
 # application modules
@@ -84,3 +85,17 @@ ORDER BY start_date;"""
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
         return [row[0] for row in cur.fetchall()]
+
+
+def get_event_item_price(event_id: int, item_id: int) -> Decimal | None:
+    "Price of the item in the price list of the event, None if it has none"
+    script = t"""
+SELECT pli.price
+FROM event e
+JOIN price_list_item pli ON pli.price_list_id = e.price_list_id
+WHERE e.event_id = {event_id}
+    AND pli.item_id = {item_id};"""
+    # Unified context managers in the recommended evaluation order
+    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+        cur.execute(script)
+        return next(cur, (None,))[0]

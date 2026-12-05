@@ -375,6 +375,37 @@
            <item>
             <widget class="EnhancedTableView" name="tableViewDetails"/>
            </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayoutDetails">
+             <item>
+              <widget class="QPushButton" name="pushButtonAdd">
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="pushButtonRemove">
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacerDetails">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
           </layout>
          </widget>
          <widget class="QWidget" name="tab_2">

@@ -28,20 +28,33 @@ This module provides form and related classes for manage order archive
 """
 
 # standard library
+from decimal import Decimal
+from decimal import ROUND_HALF_UP
 from enum import IntEnum
 from enum import StrEnum
 import logging
+from typing import cast
 
 # PySide6
 from PySide6.QtCore import Qt
+from PySide6.QtCore import QTimer
+from PySide6.QtCore import QDateTime
+from PySide6.QtCore import QModelIndex
+from PySide6.QtCore import QPersistentModelIndex
+from PySide6.QtCore import QAbstractItemModel
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QWidget
 from PySide6.QtWidgets import QMessageBox
 from PySide6.QtWidgets import QCheckBox
+from PySide6.QtWidgets import QComboBox
+from PySide6.QtWidgets import QStyleOptionViewItem
 
 # application modules
 from App import session
+from App import currentIcon
 from App.Database.Settings import Settings
+from App.Database.Order import rebuild_order_departments
+from App.Database.PriceList import get_event_item_price
 from App.Database.Department import department_list
 from App.Database.Models import OrderHeaderIndexModel
 from App.Database.Models import OrderHeaderModel
@@ -57,11 +70,13 @@ from App.Widget.Delegate import AmountDelegate
 from App.Widget.Delegate import PriceDelegate
 from App.Widget.Delegate import RelationDelegate
 from App.Widget.Form import FormIndexManager
+from App.Widget.Form import ev
 from App.Ui.OrderWidget import Ui_OrderWidget
 from App.Common.L10n import _tr
 from App.Common.Scripting import scriptInit
 from App.Common.Scripting import scriptMethod
 from App.Common.ExceptionHandler import report_exception_context
+from App.Common.ExceptionHandler import gui_exception_context
 from App.Report.Order import printOrderReport
 
 
@@ -182,6 +197,38 @@ def orderStatus():
 
 
 
+class FulfillmentDelegate(GenericDelegate):
+    """Processed state of a department: the fulfillment date or not processed.
+    The editor is a choice between the two, processed keeps the date it already has"""
+
+    def initStyleOption(self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex) -> None:
+        super().initStyleOption(option, index)
+        if index.data(Qt.ItemDataRole.EditRole) is None:
+            option.text = _tr('OrderArchive', 'Not processed')
+
+    def createEditor(self,  # type: ignore[override]
+                     parent: QWidget,
+                     option: QStyleOptionViewItem,
+                     index: QModelIndex | QPersistentModelIndex) -> QComboBox:
+        cb = QComboBox(parent)
+        cb.addItems([_tr('OrderArchive', 'Not processed'), _tr('OrderArchive', 'Processed')])
+        # same behaviour of the relation delegate: the list opens at once, a choice is written at once
+        def choose() -> None:
+            self.commitData.emit(cb)
+            self.closeEditor.emit(cb)
+        cb.activated.connect(choose)
+        QTimer.singleShot(0, cb, cb.showPopup)
+        return cb
+
+    def loadEditor(self, editor: QWidget, index: QModelIndex | QPersistentModelIndex) -> None:
+        cast(QComboBox, editor).setCurrentIndex(0 if index.data(Qt.ItemDataRole.EditRole) is None else 1)
+
+    def saveEditor(self, editor: QWidget, model: QAbstractItemModel, index: QModelIndex | QPersistentModelIndex) -> None:
+        if cast(QComboBox, editor).currentIndex() == 0:
+            model.setData(index, None, Qt.ItemDataRole.EditRole)
+        elif index.data(Qt.ItemDataRole.EditRole) is None:
+            model.setData(index, QDateTime.currentDateTime(), Qt.ItemDataRole.EditRole)
+
 
 def orderArchive(action: QAction, checked: bool = False) -> None:
     "Manage order archive"
@@ -208,10 +255,8 @@ class OrderForm(FormIndexManager):
         modelHeaDep = OrderHeaderDepartmentModel(self)
         modelDet = OrderLineModel(self)
         modelTreeDep = OrderDepartmentTreeModel(self)
-        # lines and department headers are read only: the order entry splits the lines
-        # by department, a change here would leave department lines and inventory behind
-        modelHeaDep.isEditable = False
-        modelDet.isEditable = False
+        # on save the lines are split again by department (rebuild_order_departments)
+        modelDet.newRecordDefault = {'quantity': 1}
         self.setModel(model, idxModel)
         self.addDetailRelation(modelHeaDep, ordi.ID, ordhd.ID_HEADER)
         self.addDetailRelation(modelDet, ordi.ID, ordd.ID_HEADER)
@@ -252,6 +297,14 @@ class OrderForm(FormIndexManager):
         self.ui.comboBoxStatus.setItemList(orderStatus())
         self.mapper.addMapping(self.ui.comboBoxStatus, ordh.STATUS)
         self.mapper.addMapping(self.ui.dateTimeEditFullfillment, ordh.FULFILLMENT)
+        # number, date and time decide event, statistical date and numbering: they stay as they are;
+        # the fulfillment date follows the departments
+        self.ui.spinBoxNumber.setReadOnly(True)
+        self.ui.dateEditDate.setReadOnly(True)
+        self.ui.timeEditTime.setReadOnly(True)
+        self.ui.dateTimeEditFullfillment.setReadOnly(True)
+        # a status chosen by the user goes to all the departments
+        self.ui.comboBoxStatus.activated.connect(self.statusChosen)
         # details tableView
         self.ui.tableViewDetails.setModel(modelDet)
         self.ui.tableViewDetails.setLayoutName('OrderArchiveDetail')
@@ -259,6 +312,12 @@ class OrderForm(FormIndexManager):
         self.ui.tableViewDetails.setItemDelegateForColumn(ordd.QUANTITY, QuantityDelegate(self))
         self.ui.tableViewDetails.setItemDelegateForColumn(ordd.PRICE, PriceDelegate(self))
         self.ui.tableViewDetails.setItemDelegateForColumn(ordd.AMOUNT, AmountDelegate(self))
+        self.ui.pushButtonAdd.setIcon(currentIcon['edit_add'])
+        self.ui.pushButtonRemove.setIcon(currentIcon['edit_remove'])
+        self.ui.pushButtonAdd.clicked.connect(self.ui.tableViewDetails.add)
+        self.ui.pushButtonRemove.clicked.connect(self.ui.tableViewDetails.remove)
+        modelDet.dataChanged.connect(self.lineChanged)
+        modelDet.rowsRemoved.connect(self.updateTotals)
         # department details treeView
         self.ui.treeViewDepartmentDetails.setModel(modelTreeDep)
         self.ui.treeViewDepartmentDetails.setLayoutName('OrderArchiveDepartmentDetails')
@@ -268,6 +327,7 @@ class OrderForm(FormIndexManager):
         self.ui.tableViewDepartmentHeader.setModel(modelHeaDep)
         self.ui.tableViewDepartmentHeader.setLayoutName('OrderArchiveDepartment')
         self.ui.tableViewDepartmentHeader.setItemDelegateForColumn(ordhd.DEPARTMENT, RelationDelegate(self, department_lookup))
+        self.ui.tableViewDepartmentHeader.setItemDelegateForColumn(ordhd.FULFILLMENT, FulfillmentDelegate(self))
         # store setting on form creation
         self.setting = Settings()
         # decimals on amount
@@ -306,6 +366,49 @@ class OrderForm(FormIndexManager):
             self.ui.checkBoxPrintCoverCopy.setDisabled(True)
             self.ui.lineEditTableNumber.setDisabled(True)
 
+    def statusChosen(self, index: int) -> None:
+        "Processed or acquired chosen for the order: all the departments get it, in progress changes none"
+        status = self.ui.comboBoxStatus.itemData(index)
+        model = self.ui.tableViewDepartmentHeader.model()
+        for row in range(model.rowCount()):
+            idx = model.index(row, ordhd.FULFILLMENT)
+            processed = idx.data(Qt.ItemDataRole.EditRole) is not None
+            if status == 'P' and not processed:
+                model.setData(idx, QDateTime.currentDateTime(), Qt.ItemDataRole.EditRole)
+            elif status == 'A' and processed:
+                model.setData(idx, None, Qt.ItemDataRole.EditRole)
+
+    def lineChanged(self, topLeft: QModelIndex, bottomRight: QModelIndex, roles: list | None = None) -> None:
+        "A new item takes the price of the event price list, item, quantity and price give the amount"
+        # one cell changed by the user, the rows read back after a save change all the columns
+        if topLeft != bottomRight or topLeft.column() not in (ordd.ITEM, ordd.QUANTITY, ordd.PRICE):
+            return
+        model = self.ui.tableViewDetails.model()
+        row = topLeft.row()
+        if topLeft.column() == ordd.ITEM and topLeft.data(Qt.ItemDataRole.EditRole) is not None:
+            event_id = self.model.data(self.model.index(0, ordh.EVENT), Qt.ItemDataRole.EditRole)
+            with gui_exception_context(self, _tr('OrderArchive', 'Item price')):
+                price = get_event_item_price(event_id, topLeft.data(Qt.ItemDataRole.EditRole))
+                if price is not None and model.setData(model.index(row, ordd.PRICE), price, Qt.ItemDataRole.EditRole):
+                    return  # the price change computes the amount
+        quantity = model.index(row, ordd.QUANTITY).data(Qt.ItemDataRole.EditRole) or 0
+        price = model.index(row, ordd.PRICE).data(Qt.ItemDataRole.EditRole) or 0
+        amount = (Decimal(str(quantity)) * Decimal(str(price))).quantize(
+            Decimal(1).scaleb(-self.setting['amount_decimal_places']), ROUND_HALF_UP)
+        model.setData(model.index(row, ordd.AMOUNT), amount, Qt.ItemDataRole.EditRole)
+        self.updateTotals()
+
+    def updateTotals(self) -> None:
+        "Total amount from the lines, change from cash, discount and total"
+        model = self.ui.tableViewDetails.model()
+        total = sum(Decimal(str(model.index(r, ordd.AMOUNT).data(Qt.ItemDataRole.EditRole) or 0))
+                    for r in range(model.rowCount()))
+        self.ui.doubleSpinBoxTotalAmount.setValue(float(total))
+        if not self.ui.checkBoxElectronicPayment.isChecked():
+            net = total - Decimal(str(self.ui.doubleSpinBoxDiscount.value()))
+            change = max(Decimal(0), Decimal(str(self.ui.doubleSpinBoxCash.value())) - net)
+            self.ui.doubleSpinBoxChange.setValue(float(change))
+
     @scriptMethod
     def new(self):
         "Orders are created by the order entry only"
@@ -313,7 +416,34 @@ class OrderForm(FormIndexManager):
 
     @scriptMethod
     def save(self):
+        "Save, then split the lines again by department; warn about items gone below zero stock"
+        if not self.canSave():
+            return
+        self.commitPendingEdit()
+        model = self.ui.tableViewDetails.model()
+        if model.rowCount() == 0:
+            QMessageBox.warning(self,
+                                _tr('MessageDialog', "Warning"),
+                                _tr('OrderArchive', "An order needs at least one line: delete the order instead"))
+            return
+        if any(model.index(r, ordd.ITEM).data(Qt.ItemDataRole.EditRole) is None for r in range(model.rowCount())):
+            QMessageBox.warning(self,
+                                _tr('MessageDialog', "Warning"),
+                                _tr('OrderArchive', "Every line needs an item"))
+            return
+        order_id = self.model.data(self.model.index(0, ordh.ID), Qt.ItemDataRole.EditRole)
         super().save()
+        if self.state == ev.EDIT:  # not saved, the error has been shown
+            return
+        with gui_exception_context(self, _tr('OrderArchive', 'Department split')):
+            negative = rebuild_order_departments(order_id)
+            if negative is not None:
+                self.reload()  # new department rows, status and fulfillment date
+            if negative:
+                QMessageBox.warning(self,
+                                    _tr('MessageDialog', "Warning"),
+                                    _tr('OrderArchive', "Order saved, these items now have a negative stock:\n\n- {0}")
+                                    .format("\n- ".join(negative)))
 
     @scriptMethod
     def delete(self):

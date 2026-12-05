@@ -34,6 +34,7 @@ import logging
 # PySide6
 from PySide6.QtCore import QTime
 from PySide6.QtCore import QDate
+from PySide6.QtCore import QDateTime
 
 # application modules
 from App.Database.Exceptions import PyAppDBError
@@ -195,6 +196,156 @@ WHERE
         cur.execute(script)
 
 
+def order_detail(lines: list, menu_description: bool) -> list[dict]:
+    """Order lines as they go to the departments: menus resolved into their parts,
+    same item and variants summed"""
+    # resolve menu
+    intermediate = []
+    for i in lines:
+        if is_menu(i['item_id']):
+            for p, q in get_item_parts(i['item_id']):
+                r = dict()
+                r['item_id'] = p
+                if menu_description:
+                    r['variants'] = f"({get_item_desc(i['item_id'])})"
+                else:
+                    r['variants'] = None # menu part can not have variants
+                r['quantity'] = i['quantity'] * q
+                intermediate.append(r)
+        else:
+            r = dict()
+            r['item_id'] = i['item_id']
+            r['variants'] = i['variants']
+            r['quantity'] = i['quantity']
+            intermediate.append(r)
+    # sum qty of same item that can come out from previous elaboration
+    detail: list = []
+    for i in intermediate:
+        for r in detail:
+            if (r['item_id'], r['variants']) == (i['item_id'], i['variants']):
+                r['quantity'] += i['quantity']
+                break
+        else:
+            detail.append(i.copy())
+    return detail
+
+
+def insert_departments(header: dict, detail: list[dict], notes: dict, fulfillment: dict,
+                       manage_progress: bool) -> set[int | None]:
+    """Insert one department header for each department used by detail and its lines.
+    header gives order_header_id, event_id, stat_order_date, stat_order_day_part;
+    notes and fulfillment are {department_id: value}. Returns the used departments"""
+    headersdep = RecordSet('order_header_department', ('order_header_department_id',))
+    linesdep = RecordSet('order_line_department', ('order_line_department_id',))
+    t = header['order_header_id']
+    used_dep = {get_item_dep(i['item_id']) for i in detail}
+    used_dep_desc = [get_department_desc(i) for i in used_dep if i is not None]
+    for i in used_dep:
+        r = dict()
+        r['order_header_id'] = t
+        r['department_id'] = i
+        r['note'] = notes.get(i)
+        others = list(used_dep_desc)
+        if i:
+            others.remove(get_department_desc(i))
+        r['other_departments'] = ", ".join([d for d in others if d]) or None
+        r['fulfillment_date'] = fulfillment.get(i)
+        if manage_progress:
+            # the department header id is not known yet: a unique barcode
+            # from department id + order_header_id padded to 9 digits
+            r['barcode'] = f"PS{i:03}{t:09}"
+        headersdep.append(r)
+    headersdep.insert_records()
+    for h in headersdep:
+        for i in detail:
+            if get_item_dep(i['item_id']) == h['department_id']:
+                r = dict()
+                r['order_header_department_id'] = h['order_header_department_id']
+                r['event_id'] = header['event_id']
+                r['event_date'] = header['stat_order_date']
+                r['day_part'] = header['stat_order_day_part']
+                r['item_id'] = i['item_id']
+                r['variants'] = i['variants']
+                r['quantity'] = i['quantity']
+                # a processed department moves delivered quantities, the others ordered ones;
+                # both keys always: the rows are inserted with the fields of the first one
+                processed = h['fulfillment_date'] is not None
+                r['ordered_quantity'] = 0 if processed else i['quantity']
+                r['delivered_quantity'] = i['quantity'] if processed else 0
+                linesdep.append(r)
+    linesdep.insert_records()
+    return used_dep
+
+
+def rebuild_order_departments(order_header_id: int) -> list[str] | None:
+    """Split again the saved order lines by department. If the split changed, the
+    department headers are deleted and inserted again keeping notes and processed
+    state of each department, the triggers update inventory and ordered/delivered.
+    Returns None if the split did not change, otherwise the descriptions of the
+    order items with a negative available stock"""
+    setting = Settings()
+    manage_progress = setting['manage_order_progress']
+    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+        cur.execute(t"""
+SELECT order_header_id, event_id, stat_order_date, stat_order_day_part
+FROM order_header
+WHERE order_header_id = {order_header_id};""")
+        header = dict(zip(('order_header_id', 'event_id', 'stat_order_date', 'stat_order_day_part'),
+                          cur.fetchone()))
+        cur.execute(t"""
+SELECT item_id, variants, quantity
+FROM order_line
+WHERE order_header_id = {order_header_id}
+ORDER BY order_line_id;""")
+        lines = [dict(zip(('item_id', 'variants', 'quantity'), r)) for r in cur.fetchall()]
+        cur.execute(t"""
+SELECT department_id, note, fulfillment_date
+FROM order_header_department
+WHERE order_header_id = {order_header_id};""")
+        old_dep = {r[0]: (r[1], r[2]) for r in cur.fetchall()}
+        cur.execute(t"""
+SELECT ohd.department_id, old.item_id, old.variants, old.quantity
+FROM order_line_department old
+JOIN order_header_department ohd ON ohd.order_header_department_id = old.order_header_department_id
+WHERE ohd.order_header_id = {order_header_id};""")
+        # {(item, variants): (department, quantity)}, item and variants are unique in an order
+        old_split = {(r[1], r[2] or ''): (r[0], r[3]) for r in cur.fetchall()}
+    detail = order_detail(lines, setting['menu_description_on_menu_items'])
+    new_split = {(i['item_id'], i['variants'] or ''): (get_item_dep(i['item_id']), i['quantity'])
+                 for i in detail}
+    new_dep = {d for d, _ in new_split.values()}
+    if new_split == old_split and set(old_dep) == new_dep:
+        return None
+    # departments that were not in the order are processed at once without the order progress
+    now = None if manage_progress else QDateTime.currentDateTime()
+    notes = {d: v[0] for d, v in old_dep.items()}
+    fulfillment = {d: old_dep[d][1] if d in old_dep else now for d in new_dep}
+    with db_exception_context(logger), appconn.transaction():
+        with appconn.cursor() as cur:
+            # the department lines go with their header, the triggers reverse their quantities
+            cur.execute(t"DELETE FROM order_header_department WHERE order_header_id = {order_header_id};")
+        insert_departments(header, detail, notes, fulfillment, manage_progress)
+        # the status trigger runs on update only: the order status follows its departments here
+        done = list(fulfillment.values())
+        if done and all(f is not None for f in done):
+            status, fulfilled = 'P', max(done)
+        elif any(f is not None for f in done):
+            status, fulfilled = 'I', None
+        else:
+            status, fulfilled = 'A', None
+        with appconn.cursor() as cur:
+            cur.execute(t"""
+UPDATE order_header
+SET status = {status}, fulfillment_date = {fulfilled}
+WHERE order_header_id = {order_header_id};""")
+    # items of the order with a stock below zero, kits and menus resolved into their parts
+    parts: set = set()
+    for i in detail:
+        parts |= Order()._server_explode_to_parts(i['item_id']).keys()
+    return sorted({get_item_desc(i) for i in parts
+                   if has_stock_management(i) and get_item_stock_level(header['event_id'], i) < 0})
+
+
 class Order():
     "A order header and lines"
 
@@ -260,8 +411,6 @@ class Order():
 
     def insert(self) -> tuple[Any, set[int | None]]:
         "Insert everything after completed the order"
-        headersdep = RecordSet('order_header_department', ('order_header_department_id',))
-        linesdep = RecordSet('order_line_department', ('order_line_department_id',))
         # set event
         event_id, _ = get_event_from_date(self.header['order_date_time'])
         if not event_id:
@@ -289,92 +438,23 @@ class Order():
         self.header['order_number'] = get_order_number(self.header['event_id'], 
                                                        self.header['stat_order_date'],
                                                        self.header['stat_order_day_part'])
-        # from lines create an intermediate detail list resolving menu items
-        # resolve menu
-        intermediate = []
-        for i in self.lines: # also have to remove price and amount
-            if is_menu(i['item_id']):
-                for p, q in get_item_parts(i['item_id']):
-                    r = dict()
-                    r['item_id'] = p
-                    if setting['menu_description_on_menu_items']:
-                        r['variants'] = f"({get_item_desc(i['item_id'])})" 
-                    else:
-                        r['variants'] = None # menu part can not have variants
-                    r['quantity'] = i['quantity'] * q
-                    intermediate.append(r)
-            else:
-                r = dict()
-                r['item_id'] = i['item_id']
-                r['variants'] = i['variants']
-                r['quantity'] = i['quantity']
-                intermediate.append(r)
-        # sum qty of same item that can come out from previous elaboration
-        detail: list = []
-        for i in intermediate:
-            if (i['item_id'], i['variants']) in [(r['item_id'], r['variants']) for r in detail]:
-                for n, j in enumerate([(r['item_id'], r['variants']) for r in detail]):
-                    if (i['item_id'], i['variants']) == j:
-                        detail[n]['quantity'] += i['quantity']
-            else:
-                detail.append(i.copy())
-        # generate headersdep and linesdep
-        # compute used departments set and create headersdep
-        used_dep = {get_item_dep(i['item_id']) for i in detail}
-        used_dep_desc = [get_department_desc(i) for i in used_dep if i is not None]
-        for i in used_dep:
-            # dep header
-            r = dict()
-            r['department_id'] = i
-            r['note'] = self.depnote.get(i)
-            others = list(used_dep_desc)
-            if i:
-                others.remove(get_department_desc(i))
-            if others:
-                r['other_departments'] = ", ".join([d for d in others if d])
-            else:
-                r['other_departments'] = None
-            headersdep.append(r)
-        
+        # lines as they go to the departments, menus resolved
+        detail = order_detail(self.lines, setting['menu_description_on_menu_items'])
         # set status and fulfillment date if required
+        fulfillment = {}
         if not setting['manage_order_progress']:
             self.header['status'] = 'P'  # set as already processed
             self.header['fulfillment_date'] = self.header['order_date_time']
-            for i in headersdep:
-                i['fulfillment_date'] = self.header['fulfillment_date']
+            fulfillment = {get_item_dep(i['item_id']): self.header['fulfillment_date'] for i in detail}
         # insert
         try:
             self.header.insert_record()
             t = self.header['order_header_id']
-            ev = self.header['event_id']
-            for r in headersdep:
-                r['order_header_id'] = t
-                # set barcode on header department if required
-                if setting['manage_order_progress']:
-                    # as we don't know header_department_id yet, we will create a unique barcode
-                    # based on department id + order_header_id padded to 9 digits
-                    r['barcode'] = f"PS{r['department_id']:03}{t:09}"
             for r in self.lines:
                 r['order_header_id'] = t
             self.lines.insert_records()
-            headersdep.insert_records()
-            for h in headersdep:
-                for i in detail:
-                    if get_item_dep(i['item_id']) == h['department_id']:
-                        r = dict()
-                        r['order_header_department_id'] = h['order_header_department_id']
-                        r['event_id'] = self.header['event_id']
-                        r['event_date'] = self.header['stat_order_date']
-                        r['day_part'] = self.header['stat_order_day_part']
-                        r['item_id'] = i['item_id']
-                        r['variants'] = i['variants']
-                        r['quantity'] = i['quantity']
-                        if setting['manage_order_progress']:
-                            r['ordered_quantity'] = i['quantity']
-                        else:
-                            r['delivered_quantity'] = i['quantity']
-                        linesdep.append(r)
-            linesdep.insert_records()
+            used_dep = insert_departments(self.header, detail, self.depnote, fulfillment,
+                                          setting['manage_order_progress'])
         except PyAppDBError as er:
             appconn.rollback()
             raise PyAppDBError(str(er))

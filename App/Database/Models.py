@@ -1750,12 +1750,13 @@ class OrderHeaderDepartmentModel(TableModel):
         self.table = "company.order_header_department"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
-        self.columns = (("order_header_department_id", _tr('Models', 'ID'), False, 'int'),
-                        ("order_header_id", _tr('Models', 'ID header'), False, 'int'),
-                        ("department_id", _tr('Models', 'Department'), False, 'int'),
+        # only notes and processed state can be changed: the order split makes the rows
+        self.columns = (("order_header_department_id", _tr('Models', 'ID'), True, 'int'),
+                        ("order_header_id", _tr('Models', 'ID header'), True, 'int'),
+                        ("department_id", _tr('Models', 'Department'), True, 'int'),
                         ("note", _tr('Models', 'Notes'), False, 'str'),
-                        ("other_departments", _tr('Models', 'Other departments'), False, 'str'),
-                        ("barcode", _tr('Models', 'Barcode'), False, 'str'),
+                        ("other_departments", _tr('Models', 'Other departments'), True, 'str'),
+                        ("barcode", _tr('Models', 'Barcode'), True, 'str'),
                         ("fulfillment_date", _tr('Models', 'Fulfillment date'), False, 'date'),
                         ("created_by", _tr('Models', 'User Ins'), True, 'str'),
                         ("created_at", _tr('Models', 'Date Ins'), True, 'date'),

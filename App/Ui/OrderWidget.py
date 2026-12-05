@@ -303,6 +303,25 @@ class Ui_OrderWidget(object):
 
         self.verticalLayout_2.addWidget(self.tableViewDetails)
 
+        self.horizontalLayoutDetails = QHBoxLayout()
+        self.horizontalLayoutDetails.setObjectName(u"horizontalLayoutDetails")
+        self.pushButtonAdd = QPushButton(self.tab)
+        self.pushButtonAdd.setObjectName(u"pushButtonAdd")
+
+        self.horizontalLayoutDetails.addWidget(self.pushButtonAdd)
+
+        self.pushButtonRemove = QPushButton(self.tab)
+        self.pushButtonRemove.setObjectName(u"pushButtonRemove")
+
+        self.horizontalLayoutDetails.addWidget(self.pushButtonRemove)
+
+        self.horizontalSpacerDetails = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.horizontalLayoutDetails.addItem(self.horizontalSpacerDetails)
+
+
+        self.verticalLayout_2.addLayout(self.horizontalLayoutDetails)
+
         self.tabWidget.addTab(self.tab, "")
         self.tab_2 = QWidget()
         self.tab_2.setObjectName(u"tab_2")
@@ -411,6 +430,8 @@ class Ui_OrderWidget(object):
         self.groupBox_17.setTitle(QCoreApplication.translate("OrderWidget", u"Customer contact", None))
         self.groupBox_12.setTitle(QCoreApplication.translate("OrderWidget", u"Order status", None))
         self.groupBox_13.setTitle(QCoreApplication.translate("OrderWidget", u"Fulfillment date", None))
+        self.pushButtonAdd.setText("")
+        self.pushButtonRemove.setText("")
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab), QCoreApplication.translate("OrderWidget", u"Order details", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), QCoreApplication.translate("OrderWidget", u"Departments details", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_3), QCoreApplication.translate("OrderWidget", u"Department notes and status", None))
