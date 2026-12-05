@@ -228,8 +228,8 @@ VALUES
 -- DEMO COMPANY
 -- create demo company
 SELECT
-system.pa_company_create(10, 'Comitato Festeggiamenti', false, Null),
-system.pa_company_create(20, 'Associazione Sagra', false, Null);
+system.pa_company_create(10, 'Associazione Festeggiamenti', false, Null),
+system.pa_company_create(20, 'Pro loco Sagra', false, Null);
 
 -- user company settings
 INSERT INTO app_user_company (app_user_code, company_id, profile_code, menu_code, toolbar_code) 

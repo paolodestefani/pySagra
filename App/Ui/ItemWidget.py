@@ -137,7 +137,7 @@ class Ui_ItemWidget(object):
         self.spinBoxRow = QSpinBox(self.groupBox_4)
         self.spinBoxRow.setObjectName(u"spinBoxRow")
         self.spinBoxRow.setEnabled(False)
-        self.spinBoxRow.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
+        self.spinBoxRow.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
 
         self.verticalLayout_9.addWidget(self.spinBoxRow)
 
@@ -151,7 +151,7 @@ class Ui_ItemWidget(object):
         self.spinBoxColumn = QSpinBox(self.groupBox_5)
         self.spinBoxColumn.setObjectName(u"spinBoxColumn")
         self.spinBoxColumn.setEnabled(False)
-        self.spinBoxColumn.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
+        self.spinBoxColumn.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
 
         self.verticalLayout_10.addWidget(self.spinBoxColumn)
 
@@ -165,7 +165,7 @@ class Ui_ItemWidget(object):
         self.spinBoxSorting = QSpinBox(self.groupBox_6)
         self.spinBoxSorting.setObjectName(u"spinBoxSorting")
         self.spinBoxSorting.setEnabled(False)
-        self.spinBoxSorting.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
+        self.spinBoxSorting.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
         self.spinBoxSorting.setMaximum(999)
 
         self.verticalLayout_11.addWidget(self.spinBoxSorting)
@@ -214,7 +214,7 @@ class Ui_ItemWidget(object):
         self.spinBoxWebSorting = QSpinBox(self.groupBox_10)
         self.spinBoxWebSorting.setObjectName(u"spinBoxWebSorting")
         self.spinBoxWebSorting.setEnabled(False)
-        self.spinBoxWebSorting.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignTrailing|Qt.AlignmentFlag.AlignVCenter)
+        self.spinBoxWebSorting.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
 
         self.verticalLayout_13.addWidget(self.spinBoxWebSorting)
 
@@ -248,7 +248,7 @@ class Ui_ItemWidget(object):
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
         self.tableViewVariants = EnhancedTableView(self.tabVariants)
         self.tableViewVariants.setObjectName(u"tableViewVariants")
-        self.tableViewVariants.setEnabled(True)
+        self.tableViewVariants.setEnabled(False)
 
         self.verticalLayout_3.addWidget(self.tableViewVariants)
 
@@ -394,11 +394,13 @@ class Ui_ItemWidget(object):
 
         self.verticalLayout_4.addWidget(self.stackedWidget)
 
+        QWidget.setTabOrder(self.comboBoxDepartment, self.comboBoxType)
         QWidget.setTabOrder(self.comboBoxType, self.lineEditDescription)
         QWidget.setTabOrder(self.lineEditDescription, self.lineEditCustomerDescription)
-        QWidget.setTabOrder(self.lineEditCustomerDescription, self.comboBoxDepartment)
-        QWidget.setTabOrder(self.comboBoxDepartment, self.checkBoxInventoryControl)
-        QWidget.setTabOrder(self.checkBoxInventoryControl, self.checkBoxKitPart)
+        QWidget.setTabOrder(self.lineEditCustomerDescription, self.checkBoxInventoryControl)
+        QWidget.setTabOrder(self.checkBoxInventoryControl, self.checkBoxDeliveredControl)
+        QWidget.setTabOrder(self.checkBoxDeliveredControl, self.checkBoxObsolete)
+        QWidget.setTabOrder(self.checkBoxObsolete, self.checkBoxKitPart)
         QWidget.setTabOrder(self.checkBoxKitPart, self.checkBoxMenuPart)
         QWidget.setTabOrder(self.checkBoxMenuPart, self.checkBoxSalable)
         QWidget.setTabOrder(self.checkBoxSalable, self.spinBoxRow)
@@ -410,12 +412,20 @@ class Ui_ItemWidget(object):
         QWidget.setTabOrder(self.checkBoxWebAvailable, self.spinBoxWebSorting)
         QWidget.setTabOrder(self.spinBoxWebSorting, self.checkBoxVariants)
         QWidget.setTabOrder(self.checkBoxVariants, self.tabWidget)
-        QWidget.setTabOrder(self.tabWidget, self.tableViewPrices)
-        QWidget.setTabOrder(self.tableViewPrices, self.pushButtonCopyVariants)
-        QWidget.setTabOrder(self.pushButtonCopyVariants, self.tableViewVariants)
-        QWidget.setTabOrder(self.tableViewVariants, self.tableView)
-        QWidget.setTabOrder(self.tableView, self.tableViewComponents)
-        QWidget.setTabOrder(self.tableViewComponents, self.tableViewMenuItems)
+        QWidget.setTabOrder(self.tabWidget, self.tableViewVariants)
+        QWidget.setTabOrder(self.tableViewVariants, self.pushButtonAddVar)
+        QWidget.setTabOrder(self.pushButtonAddVar, self.pushButtonRemoveVar)
+        QWidget.setTabOrder(self.pushButtonRemoveVar, self.pushButtonCopyVariants)
+        QWidget.setTabOrder(self.pushButtonCopyVariants, self.tableViewComponents)
+        QWidget.setTabOrder(self.tableViewComponents, self.pushButtonAddKit)
+        QWidget.setTabOrder(self.pushButtonAddKit, self.pushButtonRemoveKit)
+        QWidget.setTabOrder(self.pushButtonRemoveKit, self.tableViewMenuItems)
+        QWidget.setTabOrder(self.tableViewMenuItems, self.pushButtonAddMen)
+        QWidget.setTabOrder(self.pushButtonAddMen, self.pushButtonRemoveMen)
+        QWidget.setTabOrder(self.pushButtonRemoveMen, self.tableViewPrices)
+        QWidget.setTabOrder(self.tableViewPrices, self.pushButtonAddPri)
+        QWidget.setTabOrder(self.pushButtonAddPri, self.pushButtonRemovePri)
+        QWidget.setTabOrder(self.pushButtonRemovePri, self.tableView)
 
         self.retranslateUi(ItemWidget)
 

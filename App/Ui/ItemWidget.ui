@@ -146,7 +146,7 @@
                <bool>false</bool>
               </property>
               <property name="alignment">
-               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
               </property>
              </widget>
             </item>
@@ -165,7 +165,7 @@
                <bool>false</bool>
               </property>
               <property name="alignment">
-               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
               </property>
              </widget>
             </item>
@@ -184,7 +184,7 @@
                <bool>false</bool>
               </property>
               <property name="alignment">
-               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
               </property>
               <property name="maximum">
                <number>999</number>
@@ -253,7 +253,7 @@
                <bool>false</bool>
               </property>
               <property name="alignment">
-               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
               </property>
              </widget>
             </item>
@@ -305,7 +305,7 @@
            <item>
             <widget class="EnhancedTableView" name="tableViewVariants">
              <property name="enabled">
-              <bool>true</bool>
+              <bool>false</bool>
              </property>
             </widget>
            </item>
@@ -521,6 +521,11 @@
  </widget>
  <customwidgets>
   <customwidget>
+   <class>EnhancedTableView</class>
+   <extends>QTableView</extends>
+   <header>App.Widget.View</header>
+  </customwidget>
+  <customwidget>
    <class>RelationalComboBox</class>
    <extends>QComboBox</extends>
    <header>App.Widget.Control</header>
@@ -530,18 +535,15 @@
    <extends>QComboBox</extends>
    <header>App.Widget.Control</header>
   </customwidget>
-  <customwidget>
-   <class>EnhancedTableView</class>
-   <extends>QTableView</extends>
-   <header>App.Widget.View</header>
-  </customwidget>
  </customwidgets>
  <tabstops>
+  <tabstop>comboBoxDepartment</tabstop>
   <tabstop>comboBoxType</tabstop>
   <tabstop>lineEditDescription</tabstop>
   <tabstop>lineEditCustomerDescription</tabstop>
-  <tabstop>comboBoxDepartment</tabstop>
   <tabstop>checkBoxInventoryControl</tabstop>
+  <tabstop>checkBoxDeliveredControl</tabstop>
+  <tabstop>checkBoxObsolete</tabstop>
   <tabstop>checkBoxKitPart</tabstop>
   <tabstop>checkBoxMenuPart</tabstop>
   <tabstop>checkBoxSalable</tabstop>
@@ -554,12 +556,20 @@
   <tabstop>spinBoxWebSorting</tabstop>
   <tabstop>checkBoxVariants</tabstop>
   <tabstop>tabWidget</tabstop>
-  <tabstop>tableViewPrices</tabstop>
-  <tabstop>pushButtonCopyVariants</tabstop>
   <tabstop>tableViewVariants</tabstop>
-  <tabstop>tableView</tabstop>
+  <tabstop>pushButtonAddVar</tabstop>
+  <tabstop>pushButtonRemoveVar</tabstop>
+  <tabstop>pushButtonCopyVariants</tabstop>
   <tabstop>tableViewComponents</tabstop>
+  <tabstop>pushButtonAddKit</tabstop>
+  <tabstop>pushButtonRemoveKit</tabstop>
   <tabstop>tableViewMenuItems</tabstop>
+  <tabstop>pushButtonAddMen</tabstop>
+  <tabstop>pushButtonRemoveMen</tabstop>
+  <tabstop>tableViewPrices</tabstop>
+  <tabstop>pushButtonAddPri</tabstop>
+  <tabstop>pushButtonRemovePri</tabstop>
+  <tabstop>tableView</tabstop>
  </tabstops>
  <resources/>
  <connections/>
