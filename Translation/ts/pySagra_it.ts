@@ -2915,7 +2915,10 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Item.py" line="183"/>
         <location filename="../../App/Item.py" line="451"/>
         <location filename="../../App/Item.py" line="456"/>
-        <location filename="../../App/OrderArchive.py" line="194"/>
+        <location filename="../../App/OrderArchive.py" line="241"/>
+        <location filename="../../App/OrderArchive.py" line="426"/>
+        <location filename="../../App/OrderArchive.py" line="431"/>
+        <location filename="../../App/OrderArchive.py" line="444"/>
         <location filename="../../App/OrderedDelivered.py" line="84"/>
         <location filename="../../App/OrderedDelivered.py" line="162"/>
         <location filename="../../App/OrderedDelivered.py" line="168"/>
@@ -2998,8 +3001,8 @@ Proseguire ugualmente ?</translation>
     <message>
         <location filename="../../App/Common/ExceptionHandler.py" line="198"/>
         <location filename="../../App/Event.py" line="202"/>
-        <location filename="../../App/OrderArchive.py" line="363"/>
-        <location filename="../../App/OrderArchive.py" line="381"/>
+        <location filename="../../App/OrderArchive.py" line="493"/>
+        <location filename="../../App/OrderArchive.py" line="511"/>
         <location filename="../../App/Statistics.py" line="292"/>
         <location filename="../../App/System/Adaptation.py" line="164"/>
         <location filename="../../App/System/Adaptation.py" line="194"/>
@@ -3055,7 +3058,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Event.py" line="259"/>
         <location filename="../../App/Event.py" line="276"/>
         <location filename="../../App/Item.py" line="468"/>
-        <location filename="../../App/OrderArchive.py" line="323"/>
+        <location filename="../../App/OrderArchive.py" line="453"/>
         <location filename="../../App/OrderEntry.py" line="479"/>
         <location filename="../../App/OrderEntry.py" line="1137"/>
         <location filename="../../App/OrderEntry.py" line="1149"/>
@@ -3245,9 +3248,9 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="1322"/>
         <location filename="../../App/Database/Models.py" line="1683"/>
         <location filename="../../App/Database/Models.py" line="1729"/>
-        <location filename="../../App/Database/Models.py" line="1760"/>
-        <location filename="../../App/Database/Models.py" line="1791"/>
-        <location filename="../../App/Database/Models.py" line="1823"/>
+        <location filename="../../App/Database/Models.py" line="1761"/>
+        <location filename="../../App/Database/Models.py" line="1792"/>
+        <location filename="../../App/Database/Models.py" line="1824"/>
         <source>User Ins</source>
         <translation>Utente ins</translation>
     </message>
@@ -3289,9 +3292,9 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="1323"/>
         <location filename="../../App/Database/Models.py" line="1684"/>
         <location filename="../../App/Database/Models.py" line="1730"/>
-        <location filename="../../App/Database/Models.py" line="1761"/>
-        <location filename="../../App/Database/Models.py" line="1792"/>
-        <location filename="../../App/Database/Models.py" line="1824"/>
+        <location filename="../../App/Database/Models.py" line="1762"/>
+        <location filename="../../App/Database/Models.py" line="1793"/>
+        <location filename="../../App/Database/Models.py" line="1825"/>
         <source>Date Ins</source>
         <translation>Data ins</translation>
     </message>
@@ -3333,9 +3336,9 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="1324"/>
         <location filename="../../App/Database/Models.py" line="1685"/>
         <location filename="../../App/Database/Models.py" line="1731"/>
-        <location filename="../../App/Database/Models.py" line="1762"/>
-        <location filename="../../App/Database/Models.py" line="1793"/>
-        <location filename="../../App/Database/Models.py" line="1825"/>
+        <location filename="../../App/Database/Models.py" line="1763"/>
+        <location filename="../../App/Database/Models.py" line="1794"/>
+        <location filename="../../App/Database/Models.py" line="1826"/>
         <source>User Update</source>
         <translation>Utente modifica</translation>
     </message>
@@ -3377,9 +3380,9 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="1325"/>
         <location filename="../../App/Database/Models.py" line="1686"/>
         <location filename="../../App/Database/Models.py" line="1732"/>
-        <location filename="../../App/Database/Models.py" line="1763"/>
-        <location filename="../../App/Database/Models.py" line="1794"/>
-        <location filename="../../App/Database/Models.py" line="1826"/>
+        <location filename="../../App/Database/Models.py" line="1764"/>
+        <location filename="../../App/Database/Models.py" line="1795"/>
+        <location filename="../../App/Database/Models.py" line="1827"/>
         <source>Date Update</source>
         <translation>Data modifica</translation>
     </message>
@@ -3596,9 +3599,9 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="1313"/>
         <location filename="../../App/Database/Models.py" line="1661"/>
         <location filename="../../App/Database/Models.py" line="1707"/>
-        <location filename="../../App/Database/Models.py" line="1753"/>
-        <location filename="../../App/Database/Models.py" line="1784"/>
-        <location filename="../../App/Database/Models.py" line="1815"/>
+        <location filename="../../App/Database/Models.py" line="1754"/>
+        <location filename="../../App/Database/Models.py" line="1785"/>
+        <location filename="../../App/Database/Models.py" line="1816"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
@@ -3801,8 +3804,8 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="882"/>
         <location filename="../../App/Database/Models.py" line="966"/>
         <location filename="../../App/Database/Models.py" line="1005"/>
-        <location filename="../../App/Database/Models.py" line="1755"/>
-        <location filename="../../App/Database/Models.py" line="1869"/>
+        <location filename="../../App/Database/Models.py" line="1756"/>
+        <location filename="../../App/Database/Models.py" line="1870"/>
         <source>Department</source>
         <translation>Reparto</translation>
     </message>
@@ -3824,9 +3827,9 @@ Proseguire ugualmente ?</translation>
     <message>
         <location filename="../../App/Database/Models.py" line="974"/>
         <location filename="../../App/Database/Models.py" line="1013"/>
-        <location filename="../../App/Database/Models.py" line="1787"/>
-        <location filename="../../App/Database/Models.py" line="1821"/>
-        <location filename="../../App/Database/Models.py" line="1871"/>
+        <location filename="../../App/Database/Models.py" line="1788"/>
+        <location filename="../../App/Database/Models.py" line="1822"/>
+        <location filename="../../App/Database/Models.py" line="1872"/>
         <source>Variants</source>
         <translation>Varianti</translation>
     </message>
@@ -3869,9 +3872,9 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="1182"/>
         <location filename="../../App/Database/Models.py" line="1315"/>
         <location filename="../../App/Database/Models.py" line="1405"/>
-        <location filename="../../App/Database/Models.py" line="1786"/>
-        <location filename="../../App/Database/Models.py" line="1820"/>
-        <location filename="../../App/Database/Models.py" line="1870"/>
+        <location filename="../../App/Database/Models.py" line="1787"/>
+        <location filename="../../App/Database/Models.py" line="1821"/>
+        <location filename="../../App/Database/Models.py" line="1871"/>
         <source>Item</source>
         <translation>Articolo</translation>
     </message>
@@ -3899,9 +3902,9 @@ Proseguire ugualmente ?</translation>
     <message>
         <location filename="../../App/Database/Models.py" line="1076"/>
         <location filename="../../App/Database/Models.py" line="1105"/>
-        <location filename="../../App/Database/Models.py" line="1788"/>
-        <location filename="../../App/Database/Models.py" line="1822"/>
-        <location filename="../../App/Database/Models.py" line="1872"/>
+        <location filename="../../App/Database/Models.py" line="1789"/>
+        <location filename="../../App/Database/Models.py" line="1823"/>
+        <location filename="../../App/Database/Models.py" line="1873"/>
         <source>Quantity</source>
         <translation>Quantità</translation>
     </message>
@@ -3912,7 +3915,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="1183"/>
-        <location filename="../../App/Database/Models.py" line="1789"/>
+        <location filename="../../App/Database/Models.py" line="1790"/>
         <source>Price</source>
         <translation>Prezzo</translation>
     </message>
@@ -3923,20 +3926,20 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="1570"/>
         <location filename="../../App/Database/Models.py" line="1662"/>
         <location filename="../../App/Database/Models.py" line="1708"/>
-        <location filename="../../App/Database/Models.py" line="1817"/>
+        <location filename="../../App/Database/Models.py" line="1818"/>
         <source>Event</source>
         <translation>Evento</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="1289"/>
         <location filename="../../App/Database/Models.py" line="1403"/>
-        <location filename="../../App/Database/Models.py" line="1818"/>
+        <location filename="../../App/Database/Models.py" line="1819"/>
         <source>Event date</source>
         <translation>Data dell&apos;evento</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="1290"/>
-        <location filename="../../App/Database/Models.py" line="1819"/>
+        <location filename="../../App/Database/Models.py" line="1820"/>
         <source>Day part</source>
         <translation>Parte del giorno</translation>
     </message>
@@ -4016,7 +4019,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="1461"/>
-        <location filename="../../App/Database/Models.py" line="1873"/>
+        <location filename="../../App/Database/Models.py" line="1874"/>
         <source>Header ID</source>
         <translation>ID della testata</translation>
     </message>
@@ -4212,7 +4215,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Database/Models.py" line="1473"/>
         <location filename="../../App/Database/Models.py" line="1682"/>
         <location filename="../../App/Database/Models.py" line="1728"/>
-        <location filename="../../App/Database/Models.py" line="1759"/>
+        <location filename="../../App/Database/Models.py" line="1760"/>
         <source>Fulfillment date</source>
         <translation>Data evasione</translation>
     </message>
@@ -4494,34 +4497,34 @@ Proseguire ugualmente ?</translation>
         <translation>Contatto cliente</translation>
     </message>
     <message>
-        <location filename="../../App/Database/Models.py" line="1754"/>
-        <location filename="../../App/Database/Models.py" line="1785"/>
-        <location filename="../../App/Database/Models.py" line="1816"/>
+        <location filename="../../App/Database/Models.py" line="1755"/>
+        <location filename="../../App/Database/Models.py" line="1786"/>
+        <location filename="../../App/Database/Models.py" line="1817"/>
         <source>ID header</source>
         <translation>ID testata</translation>
     </message>
     <message>
-        <location filename="../../App/Database/Models.py" line="1756"/>
+        <location filename="../../App/Database/Models.py" line="1757"/>
         <source>Notes</source>
         <translation>Note</translation>
     </message>
     <message>
-        <location filename="../../App/Database/Models.py" line="1757"/>
+        <location filename="../../App/Database/Models.py" line="1758"/>
         <source>Other departments</source>
         <translation>Altri reparti</translation>
     </message>
     <message>
-        <location filename="../../App/Database/Models.py" line="1758"/>
+        <location filename="../../App/Database/Models.py" line="1759"/>
         <source>Barcode</source>
         <translation>Codice a barre</translation>
     </message>
     <message>
-        <location filename="../../App/Database/Models.py" line="1790"/>
+        <location filename="../../App/Database/Models.py" line="1791"/>
         <source>Amount</source>
         <translation>Importo</translation>
     </message>
     <message>
-        <location filename="../../App/Database/Models.py" line="1874"/>
+        <location filename="../../App/Database/Models.py" line="1875"/>
         <source>Header department ID</source>
         <translation>ID testata reparto</translation>
     </message>
@@ -4683,59 +4686,94 @@ Proseguire ugualmente ?</translation>
 <context>
     <name>OrderArchive</name>
     <message>
-        <location filename="../../App/OrderArchive.py" line="195"/>
+        <location filename="../../App/OrderArchive.py" line="242"/>
         <source>No access right to this archive</source>
         <translation>Nessun diritto di accesso a questo archivio</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="324"/>
+        <location filename="../../App/OrderArchive.py" line="390"/>
+        <source>Item price</source>
+        <translation>prezzo</translation>
+    </message>
+    <message>
+        <location filename="../../App/OrderArchive.py" line="427"/>
+        <source>An order needs at least one line: delete the order instead</source>
+        <translation>un ordine deve avere almeno una riga: elimina invece l&apos;ordine</translation>
+    </message>
+    <message>
+        <location filename="../../App/OrderArchive.py" line="432"/>
+        <source>Every line needs an item</source>
+        <translation>Ogni riga deve avere un articolo</translation>
+    </message>
+    <message>
+        <location filename="../../App/OrderArchive.py" line="438"/>
+        <source>Department split</source>
+        <translation>Divisione nei reparti</translation>
+    </message>
+    <message>
+        <location filename="../../App/OrderArchive.py" line="445"/>
+        <source>Order saved, these items now have a negative stock:
+
+- {0}</source>
+        <translation>Ordine salvato, questi articoli hanno adesso una giacenza negativa:
+- {0}</translation>
+    </message>
+    <message>
+        <location filename="../../App/OrderArchive.py" line="454"/>
         <source>Delete current order ?</source>
         <translation>Cancellare l&apos;ordine corrente ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="364"/>
+        <location filename="../../App/OrderArchive.py" line="494"/>
         <source>No covers, not print required</source>
         <translation>Non ci sono coperti, stampa non necessaria</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="382"/>
+        <location filename="../../App/OrderArchive.py" line="512"/>
         <source>No print has been selected</source>
         <translation>Non è stata selezionata nessuna stampa</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="171"/>
+        <location filename="../../App/OrderArchive.py" line="186"/>
         <source>Table</source>
         <translation>Tavolo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="172"/>
+        <location filename="../../App/OrderArchive.py" line="187"/>
         <source>Take Away</source>
         <translation>Asporto</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="175"/>
+        <location filename="../../App/OrderArchive.py" line="190"/>
         <source>Lunch</source>
         <translation>Pranzo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="176"/>
+        <location filename="../../App/OrderArchive.py" line="191"/>
         <source>Dinner</source>
         <translation>Cena</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="179"/>
+        <location filename="../../App/OrderArchive.py" line="194"/>
         <source>Acquired</source>
         <translation>Acquisito</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="180"/>
+        <location filename="../../App/OrderArchive.py" line="195"/>
         <source>In progress</source>
         <translation>In corso</translation>
     </message>
     <message>
-        <location filename="../../App/OrderArchive.py" line="181"/>
+        <location filename="../../App/OrderArchive.py" line="196"/>
+        <location filename="../../App/OrderArchive.py" line="214"/>
         <source>Processed</source>
         <translation>Evaso</translation>
+    </message>
+    <message>
+        <location filename="../../App/OrderArchive.py" line="207"/>
+        <location filename="../../App/OrderArchive.py" line="214"/>
+        <source>Not processed</source>
+        <translation>Non evaso</translation>
     </message>
 </context>
 <context>
@@ -5881,32 +5919,32 @@ Devo procedere comunque?</translation>
         <translation>Dettaglio ordine</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/OrderWidget.ui" line="382"/>
+        <location filename="../../App/Ui/OrderWidget.ui" line="413"/>
         <source>Departments details</source>
         <translation>Dettaglio reparti</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/OrderWidget.ui" line="420"/>
+        <location filename="../../App/Ui/OrderWidget.ui" line="451"/>
         <source>Department notes and status</source>
         <translation>Note e stato per reparto</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/OrderWidget.ui" line="461"/>
+        <location filename="../../App/Ui/OrderWidget.ui" line="492"/>
         <source>Current order reprint</source>
         <translation>Ristampa ordine corrente</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/OrderWidget.ui" line="467"/>
+        <location filename="../../App/Ui/OrderWidget.ui" line="498"/>
         <source>Print</source>
         <translation>Stampa</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/OrderWidget.ui" line="474"/>
+        <location filename="../../App/Ui/OrderWidget.ui" line="505"/>
         <source>Customer</source>
         <translation>Cliente</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/OrderWidget.ui" line="481"/>
+        <location filename="../../App/Ui/OrderWidget.ui" line="512"/>
         <source>Cover</source>
         <translation>Coperti</translation>
     </message>
