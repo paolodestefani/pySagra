@@ -29,6 +29,7 @@ This module provides classes and functions for order management
 
 # standard library
 from typing import Any
+from typing import cast
 import logging
 
 # PySide6
@@ -240,20 +241,20 @@ def insert_departments(header: dict, detail: list[dict], notes: dict, fulfillmen
     t = header['order_header_id']
     used_dep = {get_item_dep(i['item_id']) for i in detail}
     used_dep_desc = [get_department_desc(i) for i in used_dep if i is not None]
-    for i in used_dep:
+    for dep in used_dep:
         r = dict()
         r['order_header_id'] = t
-        r['department_id'] = i
-        r['note'] = notes.get(i)
+        r['department_id'] = dep
+        r['note'] = notes.get(dep)
         others = list(used_dep_desc)
-        if i:
-            others.remove(get_department_desc(i))
+        if dep:
+            others.remove(get_department_desc(dep))
         r['other_departments'] = ", ".join([d for d in others if d]) or None
-        r['fulfillment_date'] = fulfillment.get(i)
+        r['fulfillment_date'] = fulfillment.get(dep)
         if manage_progress:
             # the department header id is not known yet: a unique barcode
             # from department id + order_header_id padded to 9 digits
-            r['barcode'] = f"PS{i:03}{t:09}"
+            r['barcode'] = f"PS{dep:03}{t:09}"
         headersdep.append(r)
     headersdep.insert_records()
     for h in headersdep:
@@ -291,7 +292,7 @@ SELECT order_header_id, event_id, stat_order_date, stat_order_day_part
 FROM order_header
 WHERE order_header_id = {order_header_id};""")
         header = dict(zip(('order_header_id', 'event_id', 'stat_order_date', 'stat_order_day_part'),
-                          cur.fetchone()))
+                          cast(tuple, cur.fetchone())))
         cur.execute(t"""
 SELECT item_id, variants, quantity
 FROM order_line
@@ -328,7 +329,7 @@ WHERE ohd.order_header_id = {order_header_id};""")
         # the status trigger runs on update only: the order status follows its departments here
         done = list(fulfillment.values())
         if done and all(f is not None for f in done):
-            status, fulfilled = 'P', max(done)
+            status, fulfilled = 'P', max(cast(list[QDateTime], done))
         elif any(f is not None for f in done):
             status, fulfilled = 'I', None
         else:

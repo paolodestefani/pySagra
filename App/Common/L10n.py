@@ -105,6 +105,16 @@ def toCurrency(val: decimal.Decimal | float | int) -> str:
     #float_val = float(val / 100) if isinstance(val, int) else float(val)
     return session['qlocale'].toCurrencyString(float(val), ' ')  # Space character suppresses the currency symbol
 
+def formatNumber(val: decimal.Decimal | float | int, decimals: int) -> str:
+    """Return a number with the separators of the current locale, thousands always grouped.
+    QLocale follows the CLDR minimum grouping digits: Italian and Spanish numbers
+    get the group separator from 10.000 only, 1234,50 instead of 1.234,50"""
+    locale: QLocale = session['qlocale']
+    text = format(decimal.Decimal(str(val)), f",.{decimals}f")
+    separators: dict[str, str | int | None] = {',': locale.groupSeparator(), '.': locale.decimalPoint()}
+    return text.translate(str.maketrans(separators))
+
+
 def toString(val: decimal.Decimal | float | int) -> str:
     """Return a localized string representatuin of a quantity value"""
     return session['qlocale'].toString(val)

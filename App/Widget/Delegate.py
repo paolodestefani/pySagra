@@ -83,6 +83,7 @@ from PySide6.QtPrintSupport import QPrinterInfo
 from App import session
 from App import actionDefinition
 from App.Common.L10n import _tr
+from App.Common.L10n import formatNumber
 from App.Database.AbstractModels.TableModel import QueryModel
 from App.Database.AbstractModels.TableModel import TableModel
 from App.Database.Settings import Settings
@@ -146,11 +147,7 @@ class GenericDelegate(ChangeOnlyDelegate):
                 option.text = session['qlocale'].toString(value, QLocale.FormatType.ShortFormat)
                 option.displayAlignment = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
             case Decimal():
-                q_locale = session['qlocale']
-                thousand_sep = q_locale.groupSeparator()
-                decimal_sep = q_locale.decimalPoint()
-                raw_formatted = f"{float(value or 0.0):,.2f}"
-                option.text = raw_formatted.replace(",", "X").replace(".", decimal_sep).replace("X", thousand_sep)
+                option.text = formatNumber(value, 2)
                 option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
             case _:
                 option.text = str(value) if value is not None else ""
@@ -730,11 +727,8 @@ class DecimalDelegate(ChangeOnlyDelegate):
         if val is None:
             option.text = ""
         else:
-            num_val = float(val)
-            if self.currency:
-                option.text = session['qlocale'].toCurrencyString(num_val, ' ', self.prec)
-            else:
-                option.text = session['qlocale'].toString(num_val, 'f', self.prec)
+            # currency values too: the currency symbol is never shown
+            option.text = formatNumber(val, self.prec)
         # apply alignment and visual styles
         option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
         model_font = index.data(Qt.ItemDataRole.FontRole)
@@ -870,7 +864,7 @@ class StockLevelDelegate(QuantityDelegate):
         except (ValueError, TypeError):
             num_val = 0.0
         # format text
-        option.text = session['qlocale'].toString(num_val, 'f', self.prec)
+        option.text = formatNumber(num_val, self.prec)
         # alignment and font
         option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
         # check if the model has a bold font and apply it if necessary
@@ -954,7 +948,7 @@ class GenericReadOnlyDelegate(QStyledItemDelegate):
                 option.text = session['qlocale'].toString(value, QLocale.FormatType.ShortFormat)
                 option.displayAlignment = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
             case Decimal():
-                option.text = session['qlocale'].toString(float(value or 0.0), 'f', 2)
+                option.text = formatNumber(value, 2)
                 option.displayAlignment = Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
             case _:
                 option.text = str(value) if value is not None else ""

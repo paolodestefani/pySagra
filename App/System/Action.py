@@ -80,6 +80,7 @@ from App.Statistics import statisticsPrint
 from App.Statistics import statisticsExport
 from App.OrderedDelivered import orderedDelivered
 from App.SalesSummary import salesSummary
+from App.SalesAnalysis import salesAnalysis
 from App.Tools import eventBasedTool
 from App.Tools import deleteTool
 from App.Tools import copyTool
@@ -652,16 +653,16 @@ def createActionDictionary(mw) -> None:
         QAction.MenuRole.NoRole)
 
     # statistics
-    # actionDefinition['app_statistics_analysis'] = (
-    #     _tr("Action", 'Pivot table analysis'),
-    #     statisticsAnalysis,
-    #     False,
-    #     'statistics_statistic',
-    #     None,
-    #     _tr("Action", 'Pivot table analysis'),
-    #     _tr("Action", 'Pivot table analysis'),
-    #     _tr("Action", 'Pivot table analysis'),
-    #     QAction.MenuRole.NoRole)
+    actionDefinition['app_statistics_analysis'] = (
+        _tr("Action", 'Sales analysis'),
+        salesAnalysis,
+        False,
+        'statistics_statistic',
+        None,
+        _tr("Action", 'Sales analysis'),
+        _tr("Action", 'Sales analysis'),
+        _tr("Action", 'Sales analysis'),
+        QAction.MenuRole.NoRole)
 
     actionDefinition['app_statistics_print'] = (
         _tr("Action", 'Print statistics'),

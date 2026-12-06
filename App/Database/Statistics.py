@@ -67,3 +67,39 @@ def load_statistic_bi_data(view: str,
         else:
             return []
 
+
+
+def load_sales_analysis_data(event_id: int | None) -> list[tuple[Any, ...]]:
+    """Sales of one event, or of all events if None, grouped by event, statistical day,
+    day part, department and item, in the natural order of each of them:
+    (event_id, event, date, day_part, department_id, department, department sorting,
+    item_id, item, item sorting, quantity, amount)"""
+    script = t"""
+SELECT
+    e.event_id,
+    e.description,
+    oh.stat_order_date,
+    oh.stat_order_day_part,
+    d.department_id,
+    d.description,
+    d.sorting,
+    i.item_id,
+    i.description,
+    i.sorting,
+    sum(ol.quantity),
+    sum(ol.amount)
+FROM order_line ol
+JOIN order_header oh ON oh.order_header_id = ol.order_header_id
+JOIN event e ON e.event_id = oh.event_id
+JOIN item i ON i.item_id = ol.item_id
+JOIN department d ON d.department_id = i.department_id
+WHERE oh.company_id = system.pa_current_company()
+    AND ({event_id}::bigint IS NULL OR oh.event_id = {event_id})
+GROUP BY e.event_id, e.description, e.start_date, oh.stat_order_date, oh.stat_order_day_part,
+    d.department_id, d.description, d.sorting, i.item_id, i.description, i.sorting
+ORDER BY e.start_date, e.event_id, oh.stat_order_date, oh.stat_order_day_part DESC,
+    d.sorting, d.description, i.sorting, i.description;"""
+    # Unified context managers in the recommended evaluation order
+    with db_exception_context(), appconn.transaction(), appconn.cursor() as cur:
+        cur.execute(script)
+        return cur.fetchall()

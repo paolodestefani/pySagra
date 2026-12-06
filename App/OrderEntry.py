@@ -80,6 +80,7 @@ from App.Database.Item import get_variants
 from App.Database.Order import Order
 from App.Report.Order import printOrderReport
 from App.Common.L10n import _tr
+from App.Common.L10n import formatNumber
 from App.Widget.Dialog import DateTimeInputDialog
 from App.Widget.Control import ButtonSeat
 from App.Widget.Control import ButtonItem
@@ -151,7 +152,7 @@ class VariantCheckBox(QCheckBox):
         self.price_delta = price_delta
         # Display the price delta in the checkbox text, formatted with the correct number of decimals
         if price_delta > 0:
-            displayed_price = session['qlocale'].toString(float(price_delta / 10 ** decimals), 'f', decimals)
+            displayed_price = formatNumber(price_delta / 10 ** decimals, decimals)
             self.setText(f"{desc} (+{displayed_price})")
         else:
             self.setText(desc)
@@ -854,10 +855,10 @@ class BaseOrderDialog(QDialog):
                 # atomic multiplication using dynamic quantity factor to secure perfect math precision
                 line_amount = self._lineAmount(item, self._amount_factor) / self._amount_factor
                 # format quantity string: handles dynamic decimals configurations nicely (e.g., 1.5 shows "1,5")
-                qty_str = session['qlocale'].toString(float(actual_qty), 'f', self.setting['quantity_decimal_places'])
+                qty_str = formatNumber(actual_qty, self.setting['quantity_decimal_places'])
                 actual_price = item["price_int"] / self._price_factor
-                price_str = session['qlocale'].toString(float(actual_price), 'f', self.setting['price_decimal_places'])
-                amount_str = session['qlocale'].toString(float(line_amount), 'f', self.setting['amount_decimal_places'])
+                price_str = formatNumber(actual_price, self.setting['price_decimal_places'])
+                amount_str = formatNumber(line_amount, self.setting['amount_decimal_places'])
                 # prepare description formatting string (name + variant if present)
                 full_description = item["description"]
                 if item["variant"]:

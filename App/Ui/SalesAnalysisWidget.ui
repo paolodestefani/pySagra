@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SalesAnalysisWidget</class>
+ <widget class="QWidget" name="SalesAnalysisWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Sales analysis</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutOptions">
+     <item>
+      <widget class="QGroupBox" name="groupBoxEvent">
+       <property name="title">
+        <string>Event</string>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayoutEvent">
+        <item>
+         <widget class="QComboBox" name="comboBoxEvent"/>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="groupBoxLevels">
+       <property name="title">
+        <string>Grouping levels</string>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayoutLevels">
+       <item>
+        <widget class="QComboBox" name="comboBoxLevel1"/>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBoxLevel2"/>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBoxLevel3"/>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBoxLevel4"/>
+       </item>
+       <item>
+        <widget class="QComboBox" name="comboBoxLevel5"/>
+       </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacerOptions">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="EnhancedTreeView" name="treeView"/>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutBottom">
+     <item>
+      <widget class="QPushButton" name="pushButtonExpand">
+       <property name="text">
+        <string>Expand all</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButtonCollapse">
+       <property name="text">
+        <string>Collapse all</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacerBottom">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QLabel" name="labelTotal">
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>EnhancedTreeView</class>
+   <extends>QTreeView</extends>
+   <header>App.Widget.View</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>
