@@ -105,6 +105,7 @@ def toCurrency(val: decimal.Decimal | float | int) -> str:
     #float_val = float(val / 100) if isinstance(val, int) else float(val)
     return session['qlocale'].toCurrencyString(float(val), ' ')  # Space character suppresses the currency symbol
 
+
 def formatNumber(val: decimal.Decimal | float | int, decimals: int) -> str:
     """Return a number with the separators of the current locale, thousands always grouped.
     QLocale follows the CLDR minimum grouping digits: Italian and Spanish numbers

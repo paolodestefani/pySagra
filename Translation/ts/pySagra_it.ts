@@ -107,606 +107,614 @@ insieme a questo programma. In caso contrario, consulta
 <context>
     <name>Action</name>
     <message>
-        <location filename="../../App/System/Action.py" line="104"/>
-        <location filename="../../App/System/Action.py" line="109"/>
+        <location filename="../../App/System/Action.py" line="105"/>
+        <location filename="../../App/System/Action.py" line="110"/>
         <source>Change company</source>
         <translation>Cambia azienda</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="110"/>
         <location filename="../../App/System/Action.py" line="111"/>
+        <location filename="../../App/System/Action.py" line="112"/>
         <source>Switch to another company</source>
         <translation>Passa ad un altra azienda</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="115"/>
-        <location filename="../../App/System/Action.py" line="120"/>
-        <location filename="../../App/System/Action.py" line="122"/>
+        <location filename="../../App/System/Action.py" line="116"/>
+        <location filename="../../App/System/Action.py" line="121"/>
+        <location filename="../../App/System/Action.py" line="123"/>
         <source>Change password</source>
         <translation>Modifica password</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="121"/>
+        <location filename="../../App/System/Action.py" line="122"/>
         <source>Change password of the current user</source>
         <translation>Modifica della password dell&apos;utente corrente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="126"/>
+        <location filename="../../App/System/Action.py" line="127"/>
         <source>Preferences</source>
         <translation>Preferenze</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="131"/>
-        <location filename="../../App/System/Action.py" line="133"/>
+        <location filename="../../App/System/Action.py" line="132"/>
+        <location filename="../../App/System/Action.py" line="134"/>
         <source>Change Theme</source>
         <translation>Cambia tema</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="137"/>
-        <location filename="../../App/System/Action.py" line="142"/>
-        <location filename="../../App/System/Action.py" line="144"/>
+        <location filename="../../App/System/Action.py" line="138"/>
+        <location filename="../../App/System/Action.py" line="143"/>
+        <location filename="../../App/System/Action.py" line="145"/>
         <source>Current connections</source>
         <translation>Connessioni correnti</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="148"/>
-        <location filename="../../App/System/Action.py" line="153"/>
-        <location filename="../../App/System/Action.py" line="155"/>
+        <location filename="../../App/System/Action.py" line="149"/>
+        <location filename="../../App/System/Action.py" line="154"/>
+        <location filename="../../App/System/Action.py" line="156"/>
         <source>Connections history</source>
         <translation>Storico delle connessioni</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="154"/>
+        <location filename="../../App/System/Action.py" line="155"/>
         <source>Show connections history</source>
         <translation>Mostra lo storico delle connessioni</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="159"/>
+        <location filename="../../App/System/Action.py" line="160"/>
         <source>Companies</source>
         <translation>Aziende</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="164"/>
-        <location filename="../../App/System/Action.py" line="166"/>
+        <location filename="../../App/System/Action.py" line="165"/>
+        <location filename="../../App/System/Action.py" line="167"/>
         <source>Manage companies</source>
         <translation>Gestione aziende</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="165"/>
+        <location filename="../../App/System/Action.py" line="166"/>
         <source>Create/drop/modify companies</source>
         <translation>Crea/Modifica/elimina aziende</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="170"/>
+        <location filename="../../App/System/Action.py" line="171"/>
         <source>Profiles</source>
         <translation>Profili utente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="175"/>
         <location filename="../../App/System/Action.py" line="176"/>
         <location filename="../../App/System/Action.py" line="177"/>
+        <location filename="../../App/System/Action.py" line="178"/>
         <source>Profiles management</source>
         <translation>Gestione dei profili</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="181"/>
+        <location filename="../../App/System/Action.py" line="182"/>
         <source>Users</source>
         <translation>Utenti</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="186"/>
         <location filename="../../App/System/Action.py" line="187"/>
         <location filename="../../App/System/Action.py" line="188"/>
+        <location filename="../../App/System/Action.py" line="189"/>
         <source>Users management</source>
         <translation>Gestione utenti</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="192"/>
+        <location filename="../../App/System/Action.py" line="193"/>
         <source>Menus</source>
         <translation>Menu</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="197"/>
         <location filename="../../App/System/Action.py" line="198"/>
         <location filename="../../App/System/Action.py" line="199"/>
+        <location filename="../../App/System/Action.py" line="200"/>
         <source>Menus management</source>
         <translation>Gestione dei menu</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="203"/>
+        <location filename="../../App/System/Action.py" line="204"/>
         <source>Toolbars</source>
         <translation>Toolbar</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="208"/>
         <location filename="../../App/System/Action.py" line="209"/>
         <location filename="../../App/System/Action.py" line="210"/>
+        <location filename="../../App/System/Action.py" line="211"/>
         <source>Toolbars management</source>
         <translation>Gestione delle toolbar</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="214"/>
+        <location filename="../../App/System/Action.py" line="215"/>
         <source>Reports</source>
         <translation>Report</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="219"/>
         <location filename="../../App/System/Action.py" line="220"/>
         <location filename="../../App/System/Action.py" line="221"/>
+        <location filename="../../App/System/Action.py" line="222"/>
         <source>Create/Edit reports</source>
         <translation>Crea/Modifica report di stampa</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="225"/>
+        <location filename="../../App/System/Action.py" line="226"/>
         <source>Python scripting</source>
         <translation>Scripting python</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="230"/>
         <location filename="../../App/System/Action.py" line="231"/>
         <location filename="../../App/System/Action.py" line="232"/>
+        <location filename="../../App/System/Action.py" line="233"/>
         <source>Create/Edit python scripts</source>
         <translation>Crea/Modifica script in python</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="236"/>
+        <location filename="../../App/System/Action.py" line="237"/>
         <source>Customizations</source>
         <translation>Personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="241"/>
         <location filename="../../App/System/Action.py" line="242"/>
         <location filename="../../App/System/Action.py" line="243"/>
+        <location filename="../../App/System/Action.py" line="244"/>
         <source>Import/Export adaptations</source>
         <translation>Importa/Esporta personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="247"/>
-        <location filename="../../App/System/Action.py" line="252"/>
-        <location filename="../../App/System/Action.py" line="254"/>
+        <location filename="../../App/System/Action.py" line="248"/>
+        <location filename="../../App/System/Action.py" line="253"/>
+        <location filename="../../App/System/Action.py" line="255"/>
         <source>Quit</source>
         <translation>Esci</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="253"/>
+        <location filename="../../App/System/Action.py" line="254"/>
         <source>Close all windows and quit the application</source>
         <translation>Chiude tutte le finestre ed esce dall&apos;applicazione</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="260"/>
+        <location filename="../../App/System/Action.py" line="261"/>
         <source>New</source>
         <translation>Nuovo</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="265"/>
-        <location filename="../../App/System/Action.py" line="267"/>
+        <location filename="../../App/System/Action.py" line="266"/>
+        <location filename="../../App/System/Action.py" line="268"/>
         <source>New record</source>
         <translation>Nuovo record</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="266"/>
+        <location filename="../../App/System/Action.py" line="267"/>
         <source>Insert new record</source>
         <translation>Inserire un nuovo record</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="271"/>
+        <location filename="../../App/System/Action.py" line="272"/>
         <source>Save</source>
         <translation>Salva</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="276"/>
         <location filename="../../App/System/Action.py" line="277"/>
         <location filename="../../App/System/Action.py" line="278"/>
+        <location filename="../../App/System/Action.py" line="279"/>
         <source>Save record</source>
         <translation>Salva il record corrente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="282"/>
+        <location filename="../../App/System/Action.py" line="283"/>
         <source>Delete</source>
         <translation>Cancella</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="287"/>
         <location filename="../../App/System/Action.py" line="288"/>
         <location filename="../../App/System/Action.py" line="289"/>
+        <location filename="../../App/System/Action.py" line="290"/>
         <source>Delete record</source>
         <translation>Cancella il record corrente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="293"/>
+        <location filename="../../App/System/Action.py" line="294"/>
         <source>Undo/Reload</source>
         <translation>Annulla/Ricarica</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="298"/>
         <location filename="../../App/System/Action.py" line="299"/>
         <location filename="../../App/System/Action.py" line="300"/>
+        <location filename="../../App/System/Action.py" line="301"/>
         <source>Undo last change/Reload data</source>
         <translation>Annulla le ultime modifiche/Rilegge i dati</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="304"/>
+        <location filename="../../App/System/Action.py" line="305"/>
         <source>First</source>
         <translation>Primo</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="309"/>
         <location filename="../../App/System/Action.py" line="310"/>
         <location filename="../../App/System/Action.py" line="311"/>
+        <location filename="../../App/System/Action.py" line="312"/>
         <source>Go to first record</source>
         <translation>Vai al primo record</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="315"/>
+        <location filename="../../App/System/Action.py" line="316"/>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="320"/>
         <location filename="../../App/System/Action.py" line="321"/>
         <location filename="../../App/System/Action.py" line="322"/>
+        <location filename="../../App/System/Action.py" line="323"/>
         <source>Go to previous record</source>
         <translation>Vai al record precedente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="326"/>
+        <location filename="../../App/System/Action.py" line="327"/>
         <source>Counter</source>
         <translation>Contatore</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="331"/>
         <location filename="../../App/System/Action.py" line="332"/>
         <location filename="../../App/System/Action.py" line="333"/>
+        <location filename="../../App/System/Action.py" line="334"/>
         <source>Current view record counter</source>
         <translation>Contatore dei record della visualizzazione corrente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="337"/>
+        <location filename="../../App/System/Action.py" line="338"/>
         <source>Next</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="342"/>
         <location filename="../../App/System/Action.py" line="343"/>
         <location filename="../../App/System/Action.py" line="344"/>
+        <location filename="../../App/System/Action.py" line="345"/>
         <source>Go to next record</source>
         <translation>Vai al record successivo</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="348"/>
+        <location filename="../../App/System/Action.py" line="349"/>
         <source>Last</source>
         <translation>Ultimo</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="353"/>
         <location filename="../../App/System/Action.py" line="354"/>
         <location filename="../../App/System/Action.py" line="355"/>
+        <location filename="../../App/System/Action.py" line="356"/>
         <source>Go to last record</source>
         <translation>Vai all&apos;ultimo record</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="359"/>
+        <location filename="../../App/System/Action.py" line="360"/>
         <source>Filters</source>
         <translation>Filtri</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="364"/>
         <location filename="../../App/System/Action.py" line="365"/>
         <location filename="../../App/System/Action.py" line="366"/>
+        <location filename="../../App/System/Action.py" line="367"/>
         <source>Edit filters</source>
         <translation>Modifica dei filtri</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="370"/>
-        <location filename="../../App/System/Action.py" line="375"/>
+        <location filename="../../App/System/Action.py" line="371"/>
         <location filename="../../App/System/Action.py" line="376"/>
         <location filename="../../App/System/Action.py" line="377"/>
+        <location filename="../../App/System/Action.py" line="378"/>
         <source>Change view</source>
         <translation>Cambia visualizzazione</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="381"/>
+        <location filename="../../App/System/Action.py" line="382"/>
         <source>Print</source>
         <translation>Stampa</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="386"/>
         <location filename="../../App/System/Action.py" line="387"/>
         <location filename="../../App/System/Action.py" line="388"/>
+        <location filename="../../App/System/Action.py" line="389"/>
         <source>Generate a print report</source>
         <translation>Genera un report di stampa</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="392"/>
+        <location filename="../../App/System/Action.py" line="393"/>
         <source>Export</source>
         <translation>Esporta</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="397"/>
-        <location filename="../../App/System/Action.py" line="399"/>
+        <location filename="../../App/System/Action.py" line="398"/>
+        <location filename="../../App/System/Action.py" line="400"/>
         <source>Export data</source>
         <translation>Esporta i dati</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="398"/>
+        <location filename="../../App/System/Action.py" line="399"/>
         <source>Export data to a csv file</source>
         <translation>Esporta i dati su un file csv</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="404"/>
-        <location filename="../../App/System/Action.py" line="409"/>
-        <location filename="../../App/System/Action.py" line="411"/>
+        <location filename="../../App/System/Action.py" line="405"/>
+        <location filename="../../App/System/Action.py" line="410"/>
+        <location filename="../../App/System/Action.py" line="412"/>
         <source>Help</source>
         <translation>Aiuto</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="410"/>
+        <location filename="../../App/System/Action.py" line="411"/>
         <source>Help index</source>
         <translation>Indice dell&apos;Help</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="415"/>
-        <location filename="../../App/System/Action.py" line="420"/>
-        <location filename="../../App/System/Action.py" line="422"/>
+        <location filename="../../App/System/Action.py" line="416"/>
+        <location filename="../../App/System/Action.py" line="421"/>
+        <location filename="../../App/System/Action.py" line="423"/>
         <source>FAQ</source>
         <translation>FAQ</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="421"/>
+        <location filename="../../App/System/Action.py" line="422"/>
         <source>Frequently Asked Questions</source>
         <translation>Domande frequenti</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="427"/>
+        <location filename="../../App/System/Action.py" line="428"/>
         <source>About {}</source>
         <translation>A proposito di {}</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="432"/>
-        <location filename="../../App/System/Action.py" line="434"/>
+        <location filename="../../App/System/Action.py" line="433"/>
+        <location filename="../../App/System/Action.py" line="435"/>
         <source>About...</source>
         <translation>A proposito di...</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="433"/>
+        <location filename="../../App/System/Action.py" line="434"/>
         <source>Information about {}</source>
         <translation>Informazioni su {}</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="438"/>
-        <location filename="../../App/System/Action.py" line="443"/>
+        <location filename="../../App/System/Action.py" line="439"/>
         <location filename="../../App/System/Action.py" line="444"/>
         <location filename="../../App/System/Action.py" line="445"/>
+        <location filename="../../App/System/Action.py" line="446"/>
         <source>About Qt</source>
         <translation>A proposito delle Qt</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="449"/>
+        <location filename="../../App/System/Action.py" line="450"/>
         <source>System informations</source>
         <translation>Informazioni di sistema</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="454"/>
         <location filename="../../App/System/Action.py" line="455"/>
         <location filename="../../App/System/Action.py" line="456"/>
+        <location filename="../../App/System/Action.py" line="457"/>
         <source>System information</source>
         <translation>Informazioni di sistema</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="467"/>
-        <location filename="../../App/System/Action.py" line="472"/>
-        <location filename="../../App/System/Action.py" line="474"/>
+        <location filename="../../App/System/Action.py" line="468"/>
+        <location filename="../../App/System/Action.py" line="473"/>
+        <location filename="../../App/System/Action.py" line="475"/>
         <source>Cash desk</source>
         <translation>Cassa</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="473"/>
+        <location filename="../../App/System/Action.py" line="474"/>
         <source>Manage cash desk names and parameters</source>
         <translation>Gestione dei nomi e dei parametri delle casse</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="500"/>
-        <location filename="../../App/System/Action.py" line="505"/>
-        <location filename="../../App/System/Action.py" line="507"/>
+        <location filename="../../App/System/Action.py" line="501"/>
+        <location filename="../../App/System/Action.py" line="506"/>
+        <location filename="../../App/System/Action.py" line="508"/>
         <source>Order print settings</source>
         <translation>Impostazione stampa ordini</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="544"/>
-        <location filename="../../App/System/Action.py" line="549"/>
+        <location filename="../../App/System/Action.py" line="545"/>
         <location filename="../../App/System/Action.py" line="550"/>
         <location filename="../../App/System/Action.py" line="551"/>
+        <location filename="../../App/System/Action.py" line="552"/>
         <source>Events</source>
         <translation>Eventi</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="555"/>
+        <location filename="../../App/System/Action.py" line="556"/>
         <source>Update WOS</source>
         <translation>Aggiorna il WOS</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="560"/>
         <location filename="../../App/System/Action.py" line="561"/>
         <location filename="../../App/System/Action.py" line="562"/>
+        <location filename="../../App/System/Action.py" line="563"/>
         <source>Update Web Order Server</source>
         <translation>Aggiorna il Web Order Server</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="489"/>
-        <location filename="../../App/System/Action.py" line="494"/>
+        <location filename="../../App/System/Action.py" line="490"/>
         <location filename="../../App/System/Action.py" line="495"/>
         <location filename="../../App/System/Action.py" line="496"/>
+        <location filename="../../App/System/Action.py" line="497"/>
         <source>Departments</source>
         <translation>Reparti</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="132"/>
+        <location filename="../../App/System/Action.py" line="133"/>
         <source>Change the system preferences and theme</source>
         <translation>Modifica le preferenze di sistema ed il tema</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="143"/>
+        <location filename="../../App/System/Action.py" line="144"/>
         <source>Show/Edit current connections</source>
         <translation>Mostra/Modifica le connessioni correnti</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="478"/>
-        <location filename="../../App/System/Action.py" line="483"/>
-        <location filename="../../App/System/Action.py" line="485"/>
+        <location filename="../../App/System/Action.py" line="479"/>
+        <location filename="../../App/System/Action.py" line="484"/>
+        <location filename="../../App/System/Action.py" line="486"/>
         <source>ESC/POS Printers</source>
         <translation>Stampanti ESC/POS</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="484"/>
+        <location filename="../../App/System/Action.py" line="485"/>
         <source>Manage ESC/POS Printers names and parameters</source>
         <translation>Gestione dei nomi e delle impostazionie delle stampanti ESC/POS</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="506"/>
+        <location filename="../../App/System/Action.py" line="507"/>
         <source>Manage order print settings</source>
         <translation>Gestione delle impostazioni di stampa degli ordini</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="511"/>
-        <location filename="../../App/System/Action.py" line="516"/>
+        <location filename="../../App/System/Action.py" line="512"/>
         <location filename="../../App/System/Action.py" line="517"/>
         <location filename="../../App/System/Action.py" line="518"/>
+        <location filename="../../App/System/Action.py" line="519"/>
         <source>Seat map</source>
         <translation>Mappa dei tavoli</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="522"/>
-        <location filename="../../App/System/Action.py" line="527"/>
+        <location filename="../../App/System/Action.py" line="523"/>
         <location filename="../../App/System/Action.py" line="528"/>
         <location filename="../../App/System/Action.py" line="529"/>
+        <location filename="../../App/System/Action.py" line="530"/>
         <source>Items</source>
         <translation>Articoli</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="533"/>
-        <location filename="../../App/System/Action.py" line="538"/>
+        <location filename="../../App/System/Action.py" line="534"/>
         <location filename="../../App/System/Action.py" line="539"/>
         <location filename="../../App/System/Action.py" line="540"/>
+        <location filename="../../App/System/Action.py" line="541"/>
         <source>Price list</source>
         <translation>Listini</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="566"/>
-        <location filename="../../App/System/Action.py" line="571"/>
+        <location filename="../../App/System/Action.py" line="567"/>
         <location filename="../../App/System/Action.py" line="572"/>
         <location filename="../../App/System/Action.py" line="573"/>
+        <location filename="../../App/System/Action.py" line="574"/>
         <source>Orders</source>
         <translation>Ordini</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="577"/>
-        <location filename="../../App/System/Action.py" line="582"/>
-        <location filename="../../App/System/Action.py" line="584"/>
+        <location filename="../../App/System/Action.py" line="578"/>
+        <location filename="../../App/System/Action.py" line="583"/>
+        <location filename="../../App/System/Action.py" line="585"/>
         <source>Order numbers</source>
         <translation>Progressivi ordini</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="583"/>
+        <location filename="../../App/System/Action.py" line="584"/>
         <source>Manage order number current values</source>
         <translation>Gestione dei numeri degli ordini</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="588"/>
-        <location filename="../../App/System/Action.py" line="593"/>
-        <location filename="../../App/System/Action.py" line="595"/>
+        <location filename="../../App/System/Action.py" line="589"/>
+        <location filename="../../App/System/Action.py" line="594"/>
+        <location filename="../../App/System/Action.py" line="596"/>
         <source>Settings</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="594"/>
+        <location filename="../../App/System/Action.py" line="595"/>
         <source>View/Modify application settings</source>
         <translation>Visualizzza/Modifica le impostazioni dell&apos;applicazione</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="600"/>
-        <location filename="../../App/System/Action.py" line="605"/>
+        <location filename="../../App/System/Action.py" line="601"/>
         <location filename="../../App/System/Action.py" line="606"/>
         <location filename="../../App/System/Action.py" line="607"/>
+        <location filename="../../App/System/Action.py" line="608"/>
         <source>Order entry</source>
         <translation>Inserimento ordini</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="611"/>
-        <location filename="../../App/System/Action.py" line="616"/>
+        <location filename="../../App/System/Action.py" line="612"/>
         <location filename="../../App/System/Action.py" line="617"/>
         <location filename="../../App/System/Action.py" line="618"/>
+        <location filename="../../App/System/Action.py" line="619"/>
         <source>Inventory</source>
         <translation>Inventario</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="622"/>
-        <location filename="../../App/System/Action.py" line="627"/>
+        <location filename="../../App/System/Action.py" line="623"/>
         <location filename="../../App/System/Action.py" line="628"/>
         <location filename="../../App/System/Action.py" line="629"/>
+        <location filename="../../App/System/Action.py" line="630"/>
         <source>Order progress</source>
         <translation>Avanzamento ordini</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="633"/>
-        <location filename="../../App/System/Action.py" line="638"/>
+        <location filename="../../App/System/Action.py" line="634"/>
         <location filename="../../App/System/Action.py" line="639"/>
         <location filename="../../App/System/Action.py" line="640"/>
+        <location filename="../../App/System/Action.py" line="641"/>
         <source>Ordered delivered</source>
         <translation>Ordinato consegnato</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="644"/>
-        <location filename="../../App/System/Action.py" line="649"/>
+        <location filename="../../App/System/Action.py" line="645"/>
         <location filename="../../App/System/Action.py" line="650"/>
         <location filename="../../App/System/Action.py" line="651"/>
+        <location filename="../../App/System/Action.py" line="652"/>
         <source>Sales summary</source>
         <translation>Riepilogo delle vendite</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="667"/>
-        <location filename="../../App/System/Action.py" line="672"/>
+        <location filename="../../App/System/Action.py" line="657"/>
+        <location filename="../../App/System/Action.py" line="662"/>
+        <location filename="../../App/System/Action.py" line="663"/>
+        <location filename="../../App/System/Action.py" line="664"/>
+        <source>Sales analysis</source>
+        <translation>Analisi delle vendite</translation>
+    </message>
+    <message>
+        <location filename="../../App/System/Action.py" line="668"/>
         <location filename="../../App/System/Action.py" line="673"/>
         <location filename="../../App/System/Action.py" line="674"/>
+        <location filename="../../App/System/Action.py" line="675"/>
         <source>Print statistics</source>
         <translation>Stampa statistiche</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="678"/>
-        <location filename="../../App/System/Action.py" line="683"/>
+        <location filename="../../App/System/Action.py" line="679"/>
         <location filename="../../App/System/Action.py" line="684"/>
         <location filename="../../App/System/Action.py" line="685"/>
+        <location filename="../../App/System/Action.py" line="686"/>
         <source>Export statistic data</source>
         <translation>Esporta dati statistici</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="690"/>
-        <location filename="../../App/System/Action.py" line="695"/>
+        <location filename="../../App/System/Action.py" line="691"/>
         <location filename="../../App/System/Action.py" line="696"/>
         <location filename="../../App/System/Action.py" line="697"/>
+        <location filename="../../App/System/Action.py" line="698"/>
         <source>Event based tool</source>
         <translation>Strumento basato sugli eventi</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="701"/>
+        <location filename="../../App/System/Action.py" line="702"/>
         <source>Delete tool</source>
         <translation>Strumento di cancellazione</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="706"/>
         <location filename="../../App/System/Action.py" line="707"/>
         <location filename="../../App/System/Action.py" line="708"/>
+        <location filename="../../App/System/Action.py" line="709"/>
         <source>Delete company data</source>
         <translation>Cancellazione dei dati dell&apos;azienda</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="712"/>
+        <location filename="../../App/System/Action.py" line="713"/>
         <source>Copy tool</source>
         <translation>Strumento di copia</translation>
     </message>
     <message>
-        <location filename="../../App/System/Action.py" line="717"/>
         <location filename="../../App/System/Action.py" line="718"/>
         <location filename="../../App/System/Action.py" line="719"/>
+        <location filename="../../App/System/Action.py" line="720"/>
         <source>Copy data from another company</source>
         <translation>Copia dati tra aziende</translation>
     </message>
@@ -2878,6 +2886,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/OrderEntry.py" line="1020"/>
         <location filename="../../App/OrderEntry.py" line="1027"/>
         <location filename="../../App/OrderEntry.py" line="1037"/>
+        <location filename="../../App/SalesAnalysis.py" line="369"/>
         <location filename="../../App/System/Company.py" line="231"/>
         <location filename="../../App/System/MainWindow.py" line="574"/>
         <location filename="../../App/System/User.py" line="374"/>
@@ -2940,6 +2949,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/OrderProgress.py" line="285"/>
         <location filename="../../App/PriceList.py" line="99"/>
         <location filename="../../App/PriceList.py" line="164"/>
+        <location filename="../../App/SalesAnalysis.py" line="256"/>
         <location filename="../../App/SalesSummary.py" line="99"/>
         <location filename="../../App/SalesSummary.py" line="156"/>
         <location filename="../../App/SalesSummary.py" line="162"/>
@@ -3072,6 +3082,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/OrderProgress.py" line="383"/>
         <location filename="../../App/OrderProgress.py" line="401"/>
         <location filename="../../App/PriceList.py" line="183"/>
+        <location filename="../../App/SalesAnalysis.py" line="374"/>
         <location filename="../../App/SeatMap.py" line="182"/>
         <location filename="../../App/SeatMap.py" line="196"/>
         <location filename="../../App/System/Adaptation.py" line="139"/>
@@ -6887,6 +6898,112 @@ Devo procedere comunque?</translation>
     </message>
 </context>
 <context>
+    <name>SalesAnalysis</name>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="115"/>
+        <source>Event</source>
+        <translation>Evento</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="116"/>
+        <source>Day</source>
+        <translation>Giorno</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="117"/>
+        <source>Lunch/Dinner</source>
+        <translation>Pranzo/Cena</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="118"/>
+        <source>Department</source>
+        <translation>Reparto</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="119"/>
+        <source>Item</source>
+        <translation>Articolo</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="131"/>
+        <source>Description</source>
+        <translation>Descrizione</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="132"/>
+        <source>Quantity</source>
+        <translation>Quantità</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="133"/>
+        <source>Amount</source>
+        <translation>Importo</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="134"/>
+        <source>% of group</source>
+        <translation>% del gruppo</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="147"/>
+        <source>Lunch</source>
+        <translation>Pranzo</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="147"/>
+        <source>Dinner</source>
+        <translation>Cena</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="257"/>
+        <source>No access right to this feature</source>
+        <translation>Nessun diritto di accesso a questa funzionalità</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="285"/>
+        <source>All events</source>
+        <translation>Tutti gli eventi</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="330"/>
+        <source>Sales analysis</source>
+        <translation>Analisi delle vendite</translation>
+    </message>
+    <message>
+        <location filename="../../App/SalesAnalysis.py" line="335"/>
+        <source>Total quantity: {0}   Total amount: {1}</source>
+        <translation>Totale quantità: {0}   Totale importo: {1}</translation>
+    </message>
+</context>
+<context>
+    <name>SalesAnalysisWidget</name>
+    <message>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="14"/>
+        <source>Sales analysis</source>
+        <translation>Analisi delle vendite</translation>
+    </message>
+    <message>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="22"/>
+        <source>Event</source>
+        <translation>Evento</translation>
+    </message>
+    <message>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="34"/>
+        <source>Grouping levels</source>
+        <translation>Livelli di raggruppamento</translation>
+    </message>
+    <message>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="78"/>
+        <source>Expand all</source>
+        <translation>Espandi tutto</translation>
+    </message>
+    <message>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="85"/>
+        <source>Collapse all</source>
+        <translation>Comprimi tutto</translation>
+    </message>
+</context>
+<context>
     <name>SalesSummary</name>
     <message>
         <location filename="../../App/SalesSummary.py" line="100"/>
@@ -8889,12 +9006,14 @@ You can recover data only from a backup copy of the database.</source>
         <translation>Errore nel cancellare la riga</translation>
     </message>
     <message>
+        <location filename="../../App/SalesAnalysis.py" line="343"/>
         <location filename="../../App/Statistics.py" line="216"/>
         <location filename="../../App/Widget/View.py" line="686"/>
         <source>Select file name and path</source>
         <translation>Seleziona il nome del file ed il percorso</translation>
     </message>
     <message>
+        <location filename="../../App/SalesAnalysis.py" line="345"/>
         <location filename="../../App/Statistics.py" line="218"/>
         <location filename="../../App/Widget/View.py" line="688"/>
         <source>Comma separated values (*.csv);;All files (*.*)</source>
@@ -8906,6 +9025,7 @@ You can recover data only from a backup copy of the database.</source>
         <translation>TESTO NASCOSTO</translation>
     </message>
     <message>
+        <location filename="../../App/SalesAnalysis.py" line="370"/>
         <location filename="../../App/Widget/View.py" line="728"/>
         <source>Unable to write to filename: {}
 Error: {}</source>
@@ -8917,6 +9037,7 @@ Error: {}</source>
         <translation>DATI BINARY</translation>
     </message>
     <message>
+        <location filename="../../App/SalesAnalysis.py" line="375"/>
         <location filename="../../App/Widget/View.py" line="737"/>
         <source>Export data completed.
 Open the generated file?</source>
