@@ -750,7 +750,7 @@ class CashDeskModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.cash_desk"
+        self.table = "cash_desk"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("cash_desk_id", _tr('Models', 'ID'), True, 'int'),
@@ -844,7 +844,7 @@ class DepartmentModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.department"
+        self.table = "department"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("department_id", _tr('Models', 'ID'), True, 'int'),
@@ -863,7 +863,7 @@ class DepartmentModel(TableModel):
         self.primaryKey = ("department_id",)
         self.automaticPKey = True
         # sql order by clause, plain sql string without ORDER BY
-        self.addOrderBy("department_id")
+        self.addOrderBy("sorting")
         self.newRecordDefault = {'is_obsolete': False,
                                  'is_menu_container': False,
                                  'is_for_takeaway': True}
@@ -905,7 +905,7 @@ class SeatMapModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.seat_map"
+        self.table = "seat_map"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("seat_map_id", _tr('Models', 'ID'), True, 'int'),
@@ -958,7 +958,7 @@ SELECT
     created_at,
     updated_by,
     updated_at
-FROM company.item;"""
+FROM item;"""
         # model columns: (field, description, readonly, type), tuple of tuples
         self.columns = (("item_id", _tr('Models', 'ID'), False, 'int'),
                         ("item_type", _tr('Models', 'Item type'), False, 'str'),
@@ -995,7 +995,7 @@ class ItemModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.item"
+        self.table = "item"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("item_id", _tr('Models', 'ID'), False, 'int'),
@@ -1037,7 +1037,7 @@ class ItemVariantModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.item_variant"
+        self.table = "item_variant"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("item_variant_id", _tr('Models', 'ID'), False, 'int'),
@@ -1066,7 +1066,7 @@ class KitPartModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.item_part"
+        self.table = "item_part"
         self.recordType = {'item_type': 'K'}
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
@@ -1095,7 +1095,7 @@ class MenuPartModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.item_part"
+        self.table = "item_part"
         self.recordType = {'item_type': 'M'}
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
@@ -1132,7 +1132,7 @@ SELECT
     created_at,
     updated_by,
     updated_at
-FROM company.price_list;"""
+FROM price_list;"""
         # model columns: (field, description, readonly, type), tuple of tuples
         self.columns = (("price_list_id", _tr('Models', 'ID'), False, 'int'),
                         ("description", _tr('Models', 'Price list description'), False, 'str'),
@@ -1151,7 +1151,7 @@ class PriceListModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.price_list"
+        self.table = "price_list"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("price_list_id", _tr('Models', 'ID'), False, 'int'),
@@ -1174,7 +1174,7 @@ class PriceListItemModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.price_list_item"
+        self.table = "price_list_item"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("price_list_item_id", _tr('Models', 'ID'), False, 'int'),
@@ -1230,7 +1230,7 @@ SELECT
     created_at,
     updated_by,
     updated_at
-FROM company.event;"""
+FROM event;"""
         # available types: int, bool, decimal, str, date, datetime, None"""
         # model columns: (field, description, readonly, type), tuple of tuples
         self.columns = (("event_id", _tr('Models', 'ID'), True, 'int'),
@@ -1254,7 +1254,7 @@ class EventModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.event"
+        self.table = "event"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("event_id", _tr('Models', 'ID'), True, 'int'),
@@ -1281,7 +1281,7 @@ class OrderNumberingModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.numbering"
+        self.table = "numbering"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("numbering_id", _tr('Models', 'ID'), True, 'int'),
@@ -1307,7 +1307,7 @@ class InventoryModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.inventory"
+        self.table = "inventory"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("inventory_id", _tr('Models', 'ID'), True, 'int'),
@@ -1346,7 +1346,7 @@ SELECT
     item_id,
     item_description,
     available
-FROM company.vw_item_availability
+FROM vw_item_availability
 WHERE company_id = system.pa_current_company()
     AND item_type = 'K' 
     AND event_id = %(event)s
@@ -1368,7 +1368,7 @@ SELECT
     item_id,
     item_description,
     available
-FROM company.vw_item_availability
+FROM vw_item_availability
 WHERE company_id = system.pa_current_company()
     AND item_type = 'M' 
     AND event_id = %(event)s
@@ -1452,7 +1452,7 @@ SELECT
 	fulfillment5,
 	department6,
 	fulfillment6   
-FROM company.vw_order_status;"""
+FROM vw_order_status;"""
         # model columns: (field, description, readonly, type), tuple of tuples
         self.columns = (("company_id", _tr('Models', 'Company ID'), False, 'int'),
                         ("company_description", _tr('Models', 'Company description'), False, 'str'),
@@ -1701,7 +1701,7 @@ class OrderHeaderModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.order_header"
+        self.table = "order_header"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("order_header_id", _tr('Models', 'ID'), True, 'int'),
@@ -1747,7 +1747,7 @@ class OrderHeaderDepartmentModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.order_header_department"
+        self.table = "order_header_department"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         # only notes and processed state can be changed: the order split makes the rows
@@ -1779,7 +1779,7 @@ class OrderLineModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.order_line"
+        self.table = "order_line"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("order_line_id", _tr('Models', 'ID'), False, 'int'),
@@ -1810,7 +1810,7 @@ class OrderLineDepartmentModel(TableModel):
 
     def __init__(self, parent: QObject | None = None) -> None:
         super().__init__(parent)
-        self.table = "company.order_line_department"
+        self.table = "order_line_department"
         # model columns: (field, description, readonly, type), tuple of tuples
         # available types: int, bool, decimal, str, date, datetime, None = no filter
         self.columns = (("order_line_department_id", _tr('Models', 'ID'), False, 'int'),
