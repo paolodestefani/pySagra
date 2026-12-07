@@ -170,8 +170,9 @@ class CenteredProxyStyle(QProxyStyle):
     def subElementRect(self, element, option, widget=None):
         # get the standard rectangle from the underlying style engine
         rect = super().subElementRect(element, option, widget)
-        if element == QStyle.SubElement.SE_ItemViewItemCheckIndicator:
-            # center the checkbox rectangle relative to the entire cell
+        # center the checkbox of a cell without text (boolean grid columns) relative to the
+        # entire cell; with a text (checkable combo box items) it stays beside the text
+        if element == QStyle.SubElement.SE_ItemViewItemCheckIndicator and not getattr(option, 'text', ''):
             rect.moveCenter(option.rect.center())
         return rect
 

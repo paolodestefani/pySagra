@@ -45,6 +45,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtCore import QObject
 from PySide6.QtCore import QSettings
 from PySide6.QtCore import QUrl
+from PySide6.QtCore import QTimer
 from PySide6.QtCore import QLocale
 from PySide6.QtCore import QAbstractItemModel
 from PySide6.QtCore import QSortFilterProxyModel
@@ -56,6 +57,7 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QWidget
 from PySide6.QtWidgets import QMessageBox
 from PySide6.QtWidgets import QFileDialog
+from PySide6.QtWidgets import QLineEdit
 
 # application modules
 from App import session
@@ -285,10 +287,18 @@ class SalesAnalysisForm(QWidget):
         # the description is indented by the levels: twice the default width
         view.setColumnWidth(sam.DESCRIPTION, 2 * view.header().defaultSectionSize())
         # events, the current one first if there is one
-        self.ui.comboBoxEvent.addItem(_tr('SalesAnalysis', 'All events'), None)
+        # events to analyse, none checked means all; the current one checked at first
+        events = self.ui.comboBoxEvent
         for event_id, desc in event_lookup():
-            self.ui.comboBoxEvent.addItem(desc, event_id)
-        self.ui.comboBoxEvent.setCurrentIndex(max(0, self.ui.comboBoxEvent.findData(session.get('event_id'))))
+            events.addItem(desc, event_id)
+        events.setCheckedData([session['event_id']] if session.get('event_id') else [])
+        cast(QLineEdit, events.lineEdit()).setPlaceholderText(_tr('SalesAnalysis', 'All events'))
+        # read again a moment after the last check: no query for every click in the list
+        self.reloadTimer = QTimer(self)
+        self.reloadTimer.setSingleShot(True)
+        self.reloadTimer.setInterval(400)
+        self.reloadTimer.timeout.connect(self.reload)
+        events.model().dataChanged.connect(self.reloadTimer.start)
         # grouping levels, as last used
         st = QSettings()
         stored = st.value("SalesAnalysis/Levels", DEFAULT_LEVELS) or DEFAULT_LEVELS
@@ -302,7 +312,6 @@ class SalesAnalysisForm(QWidget):
             combo.setCurrentIndex(max(0, combo.findData(levels[n] if n < len(levels) else None)))
             combo.currentIndexChanged.connect(self.changeLevels)
         self.model.levels = self.chosenLevels()
-        self.ui.comboBoxEvent.currentIndexChanged.connect(self.reload)
         self.ui.pushButtonExpand.clicked.connect(view.expandAll)
         self.ui.pushButtonCollapse.clicked.connect(view.collapseAll)
         self.reload()
@@ -331,7 +340,7 @@ class SalesAnalysisForm(QWidget):
     def reload(self) -> None:
         "Read again the sales of the chosen event"
         with gui_exception_context(self, _tr('SalesAnalysis', 'Sales analysis')):
-            self.model.setRows(load_sales_analysis_data(self.ui.comboBoxEvent.currentData()))
+            self.model.setRows(load_sales_analysis_data(cast(list[int], self.ui.comboBoxEvent.currentData())))
         quantity, amount = self.model.total()
         setting = Settings()
         self.ui.labelTotal.setText(_tr('SalesAnalysis', 'Total quantity: {0}   Total amount: {1}').format(

@@ -69,8 +69,8 @@ def load_statistic_bi_data(view: str,
 
 
 
-def load_sales_analysis_data(event_id: int | None) -> list[tuple[Any, ...]]:
-    """Sales of one event, or of all events if None, grouped by event, statistical day,
+def load_sales_analysis_data(events: list[int]) -> list[tuple[Any, ...]]:
+    """Sales of the given events, or of all events if the list is empty, grouped by event, statistical day,
     day part, department and item, in the natural order of each of them:
     (event_id, event, date, day_part, department_id, department, department sorting,
     item_id, item, item sorting, quantity, amount)"""
@@ -94,7 +94,7 @@ JOIN event e ON e.event_id = oh.event_id
 JOIN item i ON i.item_id = ol.item_id
 JOIN department d ON d.department_id = i.department_id
 WHERE oh.company_id = system.pa_current_company()
-    AND ({event_id}::bigint IS NULL OR oh.event_id = {event_id})
+    AND (cardinality({events}::bigint[]) = 0 OR oh.event_id = ANY({events}::bigint[]))
 GROUP BY e.event_id, e.description, e.start_date, oh.stat_order_date, oh.stat_order_day_part,
     d.department_id, d.description, d.sorting, i.item_id, i.description, i.sorting
 ORDER BY e.start_date, e.event_id, oh.stat_order_date, oh.stat_order_day_part DESC,

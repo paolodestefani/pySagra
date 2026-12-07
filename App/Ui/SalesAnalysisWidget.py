@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (QApplication, QComboBox, QGroupBox, QHBoxLayout,
     QHeaderView, QLabel, QPushButton, QSizePolicy,
     QSpacerItem, QVBoxLayout, QWidget)
 
+from App.Widget.Control import CheckableComboBox
 from App.Widget.View import EnhancedTreeView
 
 class Ui_SalesAnalysisWidget(object):
@@ -34,8 +35,9 @@ class Ui_SalesAnalysisWidget(object):
         self.groupBoxEvent.setObjectName(u"groupBoxEvent")
         self.horizontalLayoutEvent = QHBoxLayout(self.groupBoxEvent)
         self.horizontalLayoutEvent.setObjectName(u"horizontalLayoutEvent")
-        self.comboBoxEvent = QComboBox(self.groupBoxEvent)
+        self.comboBoxEvent = CheckableComboBox(self.groupBoxEvent)
         self.comboBoxEvent.setObjectName(u"comboBoxEvent")
+        self.comboBoxEvent.setMinimumSize(QSize(220, 0))
 
         self.horizontalLayoutEvent.addWidget(self.comboBoxEvent)
 

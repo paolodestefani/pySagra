@@ -1,18 +1,20 @@
 <html lang="it">
   <head>
-    <title>pySagra - Analisi vendite</title>
+    <title>pySagra - Analisi delle vendite</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>Analisi vendite</h1>
+    <h1>Analisi delle vendite</h1>
     <p>Questa scheda presenta le vendite raggruppate su pi&ugrave; livelli, con quantit&agrave; e importo per ogni gruppo:
     ogni gruppo riporta i totali di tutto quello che contiene, fino ai singoli articoli.</p>
     <p><img src="img/sales_analysis.png" /></p>
+    <h2>Impostazioni e informazioni visualizzate</h2>
     <ul>
-      <li><i>Evento</i>: l'evento da analizzare, oppure <i>Tutti gli eventi</i>; all'apertura viene proposto l'evento corrente</li>
-      <li><i>Livelli di raggruppamento</i>: fino a cinque livelli scelti fra <i>Evento</i>, <i>Giorno</i>, <i>Pranzo/Cena</i>,
+      <li><i>Evento</i>: spuntare uno o pi&ugrave; eventi da analizzare; senza nessuna spunta l'analisi considera <i>Tutti gli eventi</i>.
+      All'apertura &egrave; spuntato l'evento corrente</li>
+      <li><i>Livelli di raggruppamento</i>: impostare fino a cinque livelli scelti fra <i>Evento</i>, <i>Giorno</i>, <i>Pranzo/Cena</i>,
       <i>Reparto</i> e <i>Articolo</i>, nell'ordine delle caselle; una casella vuota viene saltata. Ad esempio
-      <i>Reparto</i>, <i>Articolo</i>, <i>Giorno</i> mostra come &egrave; andato ogni articolo giorno per giorno. I livelli
-      vengono ricordati per la volta successiva</li>
+      <i>Reparto</i>, <i>Articolo</i>, <i>Giorno</i> mostra come &egrave; andato ogni articolo giorno per giorno. Le selezioni effettuate
+      vengono memorizzate localmente e riproposte la volta successiva</li>
       <li><i>Quantit&agrave;</i> e <i>Importo</i>: totali del gruppo; <i>% sul gruppo</i> &egrave; la quota dell'importo
       sul gruppo superiore, sul totale generale per il primo livello</li>
     </ul>
@@ -39,7 +41,7 @@
         <td><a href="preferences_dialog.html" title="Preferenze">Preferenze</a></td>
         <td><a href="cash_desk.html" title="Casse">Casse</a></td>
 		<td><a href="order_entry_dialog.html" title="Inserimento ordini">Inserimento ordini</a></td>
-        <td><a href="sales_analysis.html" title="Analisi vendite">Analisi vendite</a></td>
+        <td><a href="sales_analysis.html" title="Analisi delle vendite">Analisi delle vendite</a></td>
 		<td><a href="event_tool_dialog.html" title="Strumento basato su eventi">Strumento basato sugli eventi</a></td>
 	</tr>
     <tr> <!-- Row 2 -->

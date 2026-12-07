@@ -23,7 +23,14 @@
        </property>
        <layout class="QHBoxLayout" name="horizontalLayoutEvent">
         <item>
-         <widget class="QComboBox" name="comboBoxEvent"/>
+         <widget class="CheckableComboBox" name="comboBoxEvent">
+          <property name="minimumSize">
+           <size>
+            <width>220</width>
+            <height>0</height>
+           </size>
+          </property>
+         </widget>
         </item>
        </layout>
       </widget>
@@ -111,6 +118,11 @@
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>CheckableComboBox</class>
+   <extends>QComboBox</extends>
+   <header>App.Widget.Control</header>
+  </customwidget>
   <customwidget>
    <class>EnhancedTreeView</class>
    <extends>QTreeView</extends>
