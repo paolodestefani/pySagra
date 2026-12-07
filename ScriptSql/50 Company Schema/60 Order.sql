@@ -323,6 +323,9 @@ ALTER TABLE order_header_department
 
 CREATE INDEX order_header_department_keys_idx 
     ON order_header_department (company_id, order_header_department_id, order_header_id, department_id);
+-- the departments of an order, and the cascade delete of its order header
+CREATE INDEX order_header_department_order_header_idx 
+    ON order_header_department (order_header_id);
 
 CREATE TRIGGER t10_update_order_header_department
     AFTER UPDATE ON order_header_department 
@@ -376,6 +379,9 @@ ALTER TABLE order_line
 
 CREATE INDEX order_line_keys_idx 
     ON order_line (company_id, order_line_id, order_header_id, item_id);
+-- the lines of an order, and the cascade delete of its order header
+CREATE INDEX order_line_order_header_idx 
+    ON order_line (order_header_id);
 
 CREATE TRIGGER t99_update_company_user_date 
     BEFORE INSERT OR UPDATE ON order_line 
@@ -664,6 +670,9 @@ ALTER TABLE order_line_department
 
 CREATE INDEX order_line_department_keys_idx 
     ON order_line_department (company_id, order_line_department_id, order_header_department_id, event_id);
+-- the lines of a department, and the cascade delete of its order header department
+CREATE INDEX order_line_department_header_department_idx 
+    ON order_line_department (order_header_department_id);
 
 CREATE TRIGGER t99_update_company_user_date 
     BEFORE INSERT OR UPDATE ON order_line_department 

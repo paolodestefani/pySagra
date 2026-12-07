@@ -120,17 +120,6 @@ BEGIN
         USING HINT = 'Disconnect users from this company', ERRCODE = 'PA013';
 	END IF;
 
-	-- re-index
-	FOR s, t IN 	
-		SELECT table_schema, table_name
-		FROM information_schema.tables
-		WHERE table_catalog = current_database() 
-			AND table_type = 'BASE TABLE'
-			AND table_schema = 'company'
-	LOOP
-		EXECUTE format('REINDEX TABLE %s.%s', s, t);
-	END LOOP;
-
 	-- disable trigger
 	-- can't use DISABLE TRIGGER ALL because is available only for superuser
 	FOR s, t, n IN
@@ -158,17 +147,6 @@ BEGIN
 			AND trigger_schema = 'company'
 	LOOP
 		EXECUTE format('ALTER TABLE %s.%s ENABLE TRIGGER %s', s, t, n);
-	END LOOP;
-
-	-- re-index
-	FOR s, t IN 	
-		SELECT table_schema, table_name
-		FROM information_schema.tables
-		WHERE table_catalog = current_database() 
-			AND table_type = 'BASE TABLE'
-			AND table_schema = 'company'
-	LOOP
-		EXECUTE format('REINDEX TABLE %s.%s', s, t);
 	END LOOP;
 
 	-- update identity: every identity column of the system and company schemas
