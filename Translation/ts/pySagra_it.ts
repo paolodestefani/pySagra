@@ -1572,7 +1572,7 @@ Proseguire ugualmente ?</translation>
 <context>
     <name>Delegate</name>
     <message>
-        <location filename="../../App/Widget/Delegate.py" line="269"/>
+        <location filename="../../App/Widget/Delegate.py" line="266"/>
         <source>Select Color</source>
         <translation>Selezionare il colore</translation>
     </message>
@@ -2880,13 +2880,13 @@ Proseguire ugualmente ?</translation>
     <message>
         <location filename="../../App/Common/ExceptionHandler.py" line="203"/>
         <location filename="../../App/Event.py" line="206"/>
-        <location filename="../../App/OrderEntry.py" line="984"/>
-        <location filename="../../App/OrderEntry.py" line="996"/>
-        <location filename="../../App/OrderEntry.py" line="1015"/>
-        <location filename="../../App/OrderEntry.py" line="1020"/>
-        <location filename="../../App/OrderEntry.py" line="1027"/>
-        <location filename="../../App/OrderEntry.py" line="1037"/>
-        <location filename="../../App/SalesAnalysis.py" line="369"/>
+        <location filename="../../App/OrderEntry.py" line="985"/>
+        <location filename="../../App/OrderEntry.py" line="997"/>
+        <location filename="../../App/OrderEntry.py" line="1016"/>
+        <location filename="../../App/OrderEntry.py" line="1021"/>
+        <location filename="../../App/OrderEntry.py" line="1028"/>
+        <location filename="../../App/OrderEntry.py" line="1038"/>
+        <location filename="../../App/SalesAnalysis.py" line="371"/>
         <location filename="../../App/System/Company.py" line="231"/>
         <location filename="../../App/System/MainWindow.py" line="574"/>
         <location filename="../../App/System/User.py" line="374"/>
@@ -2931,15 +2931,15 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/OrderedDelivered.py" line="84"/>
         <location filename="../../App/OrderedDelivered.py" line="162"/>
         <location filename="../../App/OrderedDelivered.py" line="168"/>
-        <location filename="../../App/OrderEntry.py" line="115"/>
-        <location filename="../../App/OrderEntry.py" line="121"/>
-        <location filename="../../App/OrderEntry.py" line="368"/>
-        <location filename="../../App/OrderEntry.py" line="435"/>
-        <location filename="../../App/OrderEntry.py" line="469"/>
-        <location filename="../../App/OrderEntry.py" line="1054"/>
-        <location filename="../../App/OrderEntry.py" line="1120"/>
-        <location filename="../../App/OrderEntry.py" line="1127"/>
-        <location filename="../../App/OrderEntry.py" line="1188"/>
+        <location filename="../../App/OrderEntry.py" line="116"/>
+        <location filename="../../App/OrderEntry.py" line="122"/>
+        <location filename="../../App/OrderEntry.py" line="369"/>
+        <location filename="../../App/OrderEntry.py" line="436"/>
+        <location filename="../../App/OrderEntry.py" line="470"/>
+        <location filename="../../App/OrderEntry.py" line="1055"/>
+        <location filename="../../App/OrderEntry.py" line="1121"/>
+        <location filename="../../App/OrderEntry.py" line="1128"/>
+        <location filename="../../App/OrderEntry.py" line="1189"/>
         <location filename="../../App/OrderNumbering.py" line="82"/>
         <location filename="../../App/OrderPrintSettings.py" line="106"/>
         <location filename="../../App/OrderPrintSettings.py" line="166"/>
@@ -2949,7 +2949,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/OrderProgress.py" line="285"/>
         <location filename="../../App/PriceList.py" line="99"/>
         <location filename="../../App/PriceList.py" line="164"/>
-        <location filename="../../App/SalesAnalysis.py" line="256"/>
+        <location filename="../../App/SalesAnalysis.py" line="257"/>
         <location filename="../../App/SalesSummary.py" line="99"/>
         <location filename="../../App/SalesSummary.py" line="156"/>
         <location filename="../../App/SalesSummary.py" line="162"/>
@@ -3069,20 +3069,20 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Event.py" line="276"/>
         <location filename="../../App/Item.py" line="468"/>
         <location filename="../../App/OrderArchive.py" line="453"/>
-        <location filename="../../App/OrderEntry.py" line="479"/>
-        <location filename="../../App/OrderEntry.py" line="1137"/>
-        <location filename="../../App/OrderEntry.py" line="1149"/>
-        <location filename="../../App/OrderEntry.py" line="1161"/>
-        <location filename="../../App/OrderEntry.py" line="1180"/>
-        <location filename="../../App/OrderEntry.py" line="1234"/>
-        <location filename="../../App/OrderEntry.py" line="1277"/>
+        <location filename="../../App/OrderEntry.py" line="480"/>
+        <location filename="../../App/OrderEntry.py" line="1138"/>
+        <location filename="../../App/OrderEntry.py" line="1150"/>
+        <location filename="../../App/OrderEntry.py" line="1162"/>
+        <location filename="../../App/OrderEntry.py" line="1181"/>
+        <location filename="../../App/OrderEntry.py" line="1235"/>
+        <location filename="../../App/OrderEntry.py" line="1278"/>
         <location filename="../../App/OrderPrintSettings.py" line="171"/>
         <location filename="../../App/OrderProgress.py" line="296"/>
         <location filename="../../App/OrderProgress.py" line="359"/>
         <location filename="../../App/OrderProgress.py" line="383"/>
         <location filename="../../App/OrderProgress.py" line="401"/>
         <location filename="../../App/PriceList.py" line="183"/>
-        <location filename="../../App/SalesAnalysis.py" line="374"/>
+        <location filename="../../App/SalesAnalysis.py" line="376"/>
         <location filename="../../App/SeatMap.py" line="182"/>
         <location filename="../../App/SeatMap.py" line="196"/>
         <location filename="../../App/System/Adaptation.py" line="139"/>
@@ -5224,234 +5224,234 @@ Proseguire ugualmente ?</translation>
 <context>
     <name>OrderEntry</name>
     <message>
-        <location filename="../../App/OrderEntry.py" line="116"/>
+        <location filename="../../App/OrderEntry.py" line="117"/>
         <source>No access right to this feature</source>
         <translation>Nessun diritto di accesso a questa funzionalità</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="122"/>
+        <location filename="../../App/OrderEntry.py" line="123"/>
         <source>No event available, for order entry is necessary to setup an event for the current date</source>
         <translation>Nessun evento disponibile, per inserire ordini è necessario impostare un evento per la data corrente</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="250"/>
+        <location filename="../../App/OrderEntry.py" line="251"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="251"/>
+        <location filename="../../App/OrderEntry.py" line="252"/>
         <source>Variants</source>
         <translation>Varianti</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="252"/>
+        <location filename="../../App/OrderEntry.py" line="253"/>
         <source>Item</source>
         <translation>Articolo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="253"/>
+        <location filename="../../App/OrderEntry.py" line="254"/>
         <source>Quantity</source>
         <translation>Quantità</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="254"/>
+        <location filename="../../App/OrderEntry.py" line="255"/>
         <source>Price</source>
         <translation>Prezzo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="255"/>
+        <location filename="../../App/OrderEntry.py" line="256"/>
         <source>Amount</source>
         <translation>Importo</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="297"/>
+        <location filename="../../App/OrderEntry.py" line="298"/>
         <source>Change Event and date</source>
         <translation>Cambia evento e data</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="302"/>
+        <location filename="../../App/OrderEntry.py" line="303"/>
         <source>Set focus on web order input</source>
         <translation>Imposta il focus sull&apos;imput dell&apos;ordine web</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="337"/>
+        <location filename="../../App/OrderEntry.py" line="338"/>
         <source>cash desk name to set</source>
         <translation>nome cassa da impostare</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="353"/>
+        <location filename="../../App/OrderEntry.py" line="354"/>
         <source>Select the date for event selection:</source>
         <translation>Selezionare la data per la selezione dell&apos;evento:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="409"/>
+        <location filename="../../App/OrderEntry.py" line="410"/>
         <source>Warning: No order inserted since {} seconds.
 It is recommended to update the window data, Update it now ?</source>
         <translation>Attenzione: non è stato inserito nessun ordine da {} secondi
 Si consiglia di aggiornare i dati della finestra. Aggiorno adesso ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="413"/>
+        <location filename="../../App/OrderEntry.py" line="414"/>
         <source>Question</source>
         <translation>Richiesta</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="433"/>
+        <location filename="../../App/OrderEntry.py" line="434"/>
         <source>Warning: the number of covers is greater than {}</source>
         <translation>Attenzione: il numero di coperti è maggiore di {}</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="454"/>
+        <location filename="../../App/OrderEntry.py" line="455"/>
         <source>Order</source>
         <translation>Ordine</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="452"/>
+        <location filename="../../App/OrderEntry.py" line="453"/>
         <source>Tables</source>
         <translation>Tavoli</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="342"/>
+        <location filename="../../App/OrderEntry.py" line="343"/>
         <source>Company: {} User: {} Event: {} Cash Desk: {}  [Press ESC to quit, {} for help]</source>
         <translation>Azienda: {} Utente: {} Evento: {} Cassa: {}  [Premere ESC per uscire, {} per aiuto]</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="369"/>
+        <location filename="../../App/OrderEntry.py" line="370"/>
         <source>No event for the selected date, the current event is kept</source>
         <translation>Non esiste un evento per la data selezionata, viene mantenuto l&apos;evento corrente</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="470"/>
+        <location filename="../../App/OrderEntry.py" line="471"/>
         <source>No event available. For order entry it is necessary to setup an event for the current date.</source>
         <translation>Nessun evento disponibile. Per inserire un ordine è necessario impostare un evento per la data odierna.</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="480"/>
+        <location filename="../../App/OrderEntry.py" line="481"/>
         <source>There are items already entered, the item list will be cleared. Proceed anyway ?</source>
         <translation>Sono già presenti degli articoli, l&apos;elenco verrà cancellato. Procedere comunque?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="525"/>
+        <location filename="../../App/OrderEntry.py" line="526"/>
         <source>Loading tables from database</source>
         <translation>Caricamento dei tavoli dal database</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="607"/>
+        <location filename="../../App/OrderEntry.py" line="608"/>
         <source>Loading items from database</source>
         <translation>Caricamento degli articoli dal database</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="621"/>
+        <location filename="../../App/OrderEntry.py" line="622"/>
         <source>Item &apos;{}&apos; lacks layout position settings, will not be created.</source>
         <translation>l&apos;articolo &apos;{}&apos; manca dell&apos;impostazione della posizione, non verrà creato.</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="623"/>
-        <location filename="../../App/OrderEntry.py" line="812"/>
+        <location filename="../../App/OrderEntry.py" line="624"/>
+        <location filename="../../App/OrderEntry.py" line="813"/>
         <source>Warning</source>
         <translation>Avviso</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="781"/>
+        <location filename="../../App/OrderEntry.py" line="782"/>
         <source>Any button must have an ID</source>
         <translation>Tutti i pulsanti devono avere un ID</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="812"/>
+        <location filename="../../App/OrderEntry.py" line="813"/>
         <source>Not enough stock available.</source>
         <translation>Giacenza non disponibile.</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="943"/>
+        <location filename="../../App/OrderEntry.py" line="944"/>
         <source>Department note</source>
         <translation>Nota del reparto</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="944"/>
+        <location filename="../../App/OrderEntry.py" line="945"/>
         <source>Message text for {}</source>
         <translation>Messaggio per {}</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="983"/>
+        <location filename="../../App/OrderEntry.py" line="984"/>
         <source>Unrecognized QRC structure:</source>
         <translation>Struttura del QRC non riconosciuta:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="989"/>
+        <location filename="../../App/OrderEntry.py" line="990"/>
         <source>Unrecognized QRC format:</source>
         <translation>Formato del QRC non riconosciuto:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="991"/>
+        <location filename="../../App/OrderEntry.py" line="992"/>
         <source>Unrecognized delivery option:</source>
         <translation>Opzione di consegna non riconosciuta:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="993"/>
+        <location filename="../../App/OrderEntry.py" line="994"/>
         <source>Unrecognized covers number:</source>
         <translation>Numero di coperti non coerente:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="995"/>
+        <location filename="../../App/OrderEntry.py" line="996"/>
         <source>Unrecognized parameters:</source>
         <translation>Parametri non riconosciuti:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1014"/>
+        <location filename="../../App/OrderEntry.py" line="1015"/>
         <source>Unrecognized item id:</source>
         <translation>Articolo non riconosciuto:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1019"/>
+        <location filename="../../App/OrderEntry.py" line="1020"/>
         <source>Unrecognized quantity:</source>
         <translation>Quantità non coerente:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1026"/>
+        <location filename="../../App/OrderEntry.py" line="1027"/>
         <source>Unrecognized price:</source>
         <translation>Prezzo non riconosciuto:</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1038"/>
+        <location filename="../../App/OrderEntry.py" line="1039"/>
         <source>Item NOT available in buttons&apos; grid, web order skipped.</source>
         <translation>Articolo NON disponibile nella griglia dei pulsanti, ordine web saltato.</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1051"/>
+        <location filename="../../App/OrderEntry.py" line="1052"/>
         <source>These items are not available and not included in the order:
 </source>
         <translation>Questi articoli non sono disponibili e non saranno inclusi nell&apos;ordine:
 </translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1119"/>
+        <location filename="../../App/OrderEntry.py" line="1120"/>
         <source>No item inserted!</source>
         <translation>Nessun articolo inserito!</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1126"/>
+        <location filename="../../App/OrderEntry.py" line="1127"/>
         <source>The table number is missing!</source>
         <translation>Manca il numero del tavolo!</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1135"/>
+        <location filename="../../App/OrderEntry.py" line="1136"/>
         <source>The table number does not exist, use it anyway ?</source>
         <translation>Il numero del tavolo non esiste, lo uso lo stesso?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1147"/>
+        <location filename="../../App/OrderEntry.py" line="1148"/>
         <source>Customer&apos;s name is missing! proced anyway?</source>
         <translation>Il nome del cliente non è presente! Procedo comunque ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1157"/>
+        <location filename="../../App/OrderEntry.py" line="1158"/>
         <source>Warning: there are no covers even though delivery to the table has been indicated,
 do you want to correct it?</source>
         <translation>Attenzione: non sono presenti coperti nonostante sia stata indicata la consegna al tavolo
 Vuoi correggere ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1177"/>
+        <location filename="../../App/OrderEntry.py" line="1178"/>
         <source>Warning: the following items are not available for take away:
 - {}
 
@@ -5462,17 +5462,17 @@ Do i proceed anyway ?</source>
 Procedo comunque ?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1187"/>
+        <location filename="../../App/OrderEntry.py" line="1188"/>
         <source>Discount amount greater than the total amount!</source>
         <translation>L&apos;importo dello sconto supera il totale ordine!</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1224"/>
+        <location filename="../../App/OrderEntry.py" line="1225"/>
         <source>Checking stock availability</source>
         <translation>Verifica della disponibilità</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1230"/>
+        <location filename="../../App/OrderEntry.py" line="1231"/>
         <source>Warning: these items are unavailable for the current order:
 
 - {0}
@@ -5485,12 +5485,12 @@ Do i proceed anyway ?</source>
 Devo procedere comunque?</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1243"/>
+        <location filename="../../App/OrderEntry.py" line="1244"/>
         <source>Saving order to database</source>
         <translation>Memorizzo l&apos;ordine sul database</translation>
     </message>
     <message>
-        <location filename="../../App/OrderEntry.py" line="1275"/>
+        <location filename="../../App/OrderEntry.py" line="1276"/>
         <source>Do you want to exit the order entry?</source>
         <translation>Vuoi uscire dall&apos;inserimento ordini ?</translation>
     </message>
@@ -6900,77 +6900,77 @@ Devo procedere comunque?</translation>
 <context>
     <name>SalesAnalysis</name>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="115"/>
+        <location filename="../../App/SalesAnalysis.py" line="116"/>
         <source>Event</source>
         <translation>Evento</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="116"/>
+        <location filename="../../App/SalesAnalysis.py" line="117"/>
         <source>Day</source>
         <translation>Giorno</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="117"/>
+        <location filename="../../App/SalesAnalysis.py" line="118"/>
         <source>Lunch/Dinner</source>
         <translation>Pranzo/Cena</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="118"/>
+        <location filename="../../App/SalesAnalysis.py" line="119"/>
         <source>Department</source>
         <translation>Reparto</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="119"/>
+        <location filename="../../App/SalesAnalysis.py" line="120"/>
         <source>Item</source>
         <translation>Articolo</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="131"/>
+        <location filename="../../App/SalesAnalysis.py" line="132"/>
         <source>Description</source>
         <translation>Descrizione</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="132"/>
+        <location filename="../../App/SalesAnalysis.py" line="133"/>
         <source>Quantity</source>
         <translation>Quantità</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="133"/>
+        <location filename="../../App/SalesAnalysis.py" line="134"/>
         <source>Amount</source>
         <translation>Importo</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="134"/>
+        <location filename="../../App/SalesAnalysis.py" line="135"/>
         <source>% of group</source>
-        <translation>% del gruppo</translation>
+        <translation>% sul gruppo</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="147"/>
+        <location filename="../../App/SalesAnalysis.py" line="148"/>
         <source>Lunch</source>
         <translation>Pranzo</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="147"/>
+        <location filename="../../App/SalesAnalysis.py" line="148"/>
         <source>Dinner</source>
         <translation>Cena</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="257"/>
+        <location filename="../../App/SalesAnalysis.py" line="258"/>
         <source>No access right to this feature</source>
         <translation>Nessun diritto di accesso a questa funzionalità</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="285"/>
+        <location filename="../../App/SalesAnalysis.py" line="288"/>
         <source>All events</source>
         <translation>Tutti gli eventi</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="330"/>
+        <location filename="../../App/SalesAnalysis.py" line="333"/>
         <source>Sales analysis</source>
         <translation>Analisi delle vendite</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="335"/>
+        <location filename="../../App/SalesAnalysis.py" line="337"/>
         <source>Total quantity: {0}   Total amount: {1}</source>
         <translation>Totale quantità: {0}   Totale importo: {1}</translation>
     </message>
@@ -9006,14 +9006,14 @@ You can recover data only from a backup copy of the database.</source>
         <translation>Errore nel cancellare la riga</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="343"/>
+        <location filename="../../App/SalesAnalysis.py" line="345"/>
         <location filename="../../App/Statistics.py" line="216"/>
         <location filename="../../App/Widget/View.py" line="686"/>
         <source>Select file name and path</source>
         <translation>Seleziona il nome del file ed il percorso</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="345"/>
+        <location filename="../../App/SalesAnalysis.py" line="347"/>
         <location filename="../../App/Statistics.py" line="218"/>
         <location filename="../../App/Widget/View.py" line="688"/>
         <source>Comma separated values (*.csv);;All files (*.*)</source>
@@ -9025,7 +9025,7 @@ You can recover data only from a backup copy of the database.</source>
         <translation>TESTO NASCOSTO</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="370"/>
+        <location filename="../../App/SalesAnalysis.py" line="372"/>
         <location filename="../../App/Widget/View.py" line="728"/>
         <source>Unable to write to filename: {}
 Error: {}</source>
@@ -9037,7 +9037,7 @@ Error: {}</source>
         <translation>DATI BINARY</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="375"/>
+        <location filename="../../App/SalesAnalysis.py" line="377"/>
         <location filename="../../App/Widget/View.py" line="737"/>
         <source>Export data completed.
 Open the generated file?</source>
