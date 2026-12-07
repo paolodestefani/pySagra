@@ -16,8 +16,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QComboBox, QGroupBox, QHBoxLayout,
-    QHeaderView, QLabel, QPushButton, QSizePolicy,
-    QSpacerItem, QVBoxLayout, QWidget)
+    QHeaderView, QLabel, QLineEdit, QPushButton,
+    QSizePolicy, QSpacerItem, QVBoxLayout, QWidget)
 
 from App.Widget.Control import CheckableComboBox
 from App.Widget.View import EnhancedTreeView
@@ -104,14 +104,51 @@ class Ui_SalesAnalysisWidget(object):
 
         self.horizontalLayoutBottom.addItem(self.horizontalSpacerBottom)
 
-        self.labelTotal = QLabel(SalesAnalysisWidget)
-        self.labelTotal.setObjectName(u"labelTotal")
+        self.label = QLabel(SalesAnalysisWidget)
+        self.label.setObjectName(u"label")
 
-        self.horizontalLayoutBottom.addWidget(self.labelTotal)
+        self.horizontalLayoutBottom.addWidget(self.label)
+
+        self.lineEditTotalQuantity = QLineEdit(SalesAnalysisWidget)
+        self.lineEditTotalQuantity.setObjectName(u"lineEditTotalQuantity")
+        sizePolicy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.lineEditTotalQuantity.sizePolicy().hasHeightForWidth())
+        self.lineEditTotalQuantity.setSizePolicy(sizePolicy)
+        self.lineEditTotalQuantity.setFrame(True)
+        self.lineEditTotalQuantity.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
+        self.lineEditTotalQuantity.setReadOnly(True)
+
+        self.horizontalLayoutBottom.addWidget(self.lineEditTotalQuantity)
+
+        self.label_2 = QLabel(SalesAnalysisWidget)
+        self.label_2.setObjectName(u"label_2")
+
+        self.horizontalLayoutBottom.addWidget(self.label_2)
+
+        self.lineEditTotalAmount = QLineEdit(SalesAnalysisWidget)
+        self.lineEditTotalAmount.setObjectName(u"lineEditTotalAmount")
+        sizePolicy.setHeightForWidth(self.lineEditTotalAmount.sizePolicy().hasHeightForWidth())
+        self.lineEditTotalAmount.setSizePolicy(sizePolicy)
+        self.lineEditTotalAmount.setAlignment(Qt.AlignmentFlag.AlignRight|Qt.AlignmentFlag.AlignVCenter)
+        self.lineEditTotalAmount.setReadOnly(True)
+
+        self.horizontalLayoutBottom.addWidget(self.lineEditTotalAmount)
 
 
         self.verticalLayout.addLayout(self.horizontalLayoutBottom)
 
+        QWidget.setTabOrder(self.comboBoxEvent, self.comboBoxLevel1)
+        QWidget.setTabOrder(self.comboBoxLevel1, self.comboBoxLevel2)
+        QWidget.setTabOrder(self.comboBoxLevel2, self.comboBoxLevel3)
+        QWidget.setTabOrder(self.comboBoxLevel3, self.comboBoxLevel4)
+        QWidget.setTabOrder(self.comboBoxLevel4, self.comboBoxLevel5)
+        QWidget.setTabOrder(self.comboBoxLevel5, self.treeView)
+        QWidget.setTabOrder(self.treeView, self.pushButtonExpand)
+        QWidget.setTabOrder(self.pushButtonExpand, self.pushButtonCollapse)
+        QWidget.setTabOrder(self.pushButtonCollapse, self.lineEditTotalQuantity)
+        QWidget.setTabOrder(self.lineEditTotalQuantity, self.lineEditTotalAmount)
 
         self.retranslateUi(SalesAnalysisWidget)
 
@@ -124,6 +161,7 @@ class Ui_SalesAnalysisWidget(object):
         self.groupBoxLevels.setTitle(QCoreApplication.translate("SalesAnalysisWidget", u"Grouping levels", None))
         self.pushButtonExpand.setText(QCoreApplication.translate("SalesAnalysisWidget", u"Expand all", None))
         self.pushButtonCollapse.setText(QCoreApplication.translate("SalesAnalysisWidget", u"Collapse all", None))
-        self.labelTotal.setText("")
+        self.label.setText(QCoreApplication.translate("SalesAnalysisWidget", u"Total quantity:", None))
+        self.label_2.setText(QCoreApplication.translate("SalesAnalysisWidget", u"Total amount:", None))
     # retranslateUi
 

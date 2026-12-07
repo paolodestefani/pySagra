@@ -343,9 +343,8 @@ class SalesAnalysisForm(QWidget):
             self.model.setRows(load_sales_analysis_data(cast(list[int], self.ui.comboBoxEvent.currentData())))
         quantity, amount = self.model.total()
         setting = Settings()
-        self.ui.labelTotal.setText(_tr('SalesAnalysis', 'Total quantity: {0}   Total amount: {1}').format(
-            formatNumber(quantity, setting['quantity_decimal_places']),
-            formatNumber(amount, setting['amount_decimal_places'])))
+        self.ui.lineEditTotalQuantity.setText(formatNumber(quantity, setting['quantity_decimal_places']))
+        self.ui.lineEditTotalAmount.setText(formatNumber(amount, setting['amount_decimal_places']))
 
     def export(self) -> None:
         "Every node in a CSV row: the description of its level and of the levels above, quantity, amount and percent"

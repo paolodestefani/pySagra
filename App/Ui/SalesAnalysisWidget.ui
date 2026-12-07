@@ -41,21 +41,21 @@
         <string>Grouping levels</string>
        </property>
        <layout class="QHBoxLayout" name="horizontalLayoutLevels">
-       <item>
-        <widget class="QComboBox" name="comboBoxLevel1"/>
-       </item>
-       <item>
-        <widget class="QComboBox" name="comboBoxLevel2"/>
-       </item>
-       <item>
-        <widget class="QComboBox" name="comboBoxLevel3"/>
-       </item>
-       <item>
-        <widget class="QComboBox" name="comboBoxLevel4"/>
-       </item>
-       <item>
-        <widget class="QComboBox" name="comboBoxLevel5"/>
-       </item>
+        <item>
+         <widget class="QComboBox" name="comboBoxLevel1"/>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBoxLevel2"/>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBoxLevel3"/>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBoxLevel4"/>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBoxLevel5"/>
+        </item>
        </layout>
       </widget>
      </item>
@@ -107,9 +107,51 @@
       </spacer>
      </item>
      <item>
-      <widget class="QLabel" name="labelTotal">
+      <widget class="QLabel" name="label">
        <property name="text">
-        <string/>
+        <string>Total quantity:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="lineEditTotalQuantity">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="frame">
+        <bool>true</bool>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+       </property>
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="label_2">
+       <property name="text">
+        <string>Total amount:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="lineEditTotalAmount">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+       </property>
+       <property name="readOnly">
+        <bool>true</bool>
        </property>
       </widget>
      </item>
@@ -119,16 +161,29 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>CheckableComboBox</class>
-   <extends>QComboBox</extends>
-   <header>App.Widget.Control</header>
-  </customwidget>
-  <customwidget>
    <class>EnhancedTreeView</class>
    <extends>QTreeView</extends>
    <header>App.Widget.View</header>
   </customwidget>
+  <customwidget>
+   <class>CheckableComboBox</class>
+   <extends>QComboBox</extends>
+   <header>App.Widget.Control</header>
+  </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>comboBoxEvent</tabstop>
+  <tabstop>comboBoxLevel1</tabstop>
+  <tabstop>comboBoxLevel2</tabstop>
+  <tabstop>comboBoxLevel3</tabstop>
+  <tabstop>comboBoxLevel4</tabstop>
+  <tabstop>comboBoxLevel5</tabstop>
+  <tabstop>treeView</tabstop>
+  <tabstop>pushButtonExpand</tabstop>
+  <tabstop>pushButtonCollapse</tabstop>
+  <tabstop>lineEditTotalQuantity</tabstop>
+  <tabstop>lineEditTotalAmount</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>

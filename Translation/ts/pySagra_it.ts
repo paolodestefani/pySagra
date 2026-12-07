@@ -2886,7 +2886,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/OrderEntry.py" line="1021"/>
         <location filename="../../App/OrderEntry.py" line="1028"/>
         <location filename="../../App/OrderEntry.py" line="1038"/>
-        <location filename="../../App/SalesAnalysis.py" line="371"/>
+        <location filename="../../App/SalesAnalysis.py" line="379"/>
         <location filename="../../App/System/Company.py" line="231"/>
         <location filename="../../App/System/MainWindow.py" line="574"/>
         <location filename="../../App/System/User.py" line="374"/>
@@ -2949,7 +2949,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/OrderProgress.py" line="285"/>
         <location filename="../../App/PriceList.py" line="99"/>
         <location filename="../../App/PriceList.py" line="164"/>
-        <location filename="../../App/SalesAnalysis.py" line="257"/>
+        <location filename="../../App/SalesAnalysis.py" line="259"/>
         <location filename="../../App/SalesSummary.py" line="99"/>
         <location filename="../../App/SalesSummary.py" line="156"/>
         <location filename="../../App/SalesSummary.py" line="162"/>
@@ -3082,7 +3082,7 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/OrderProgress.py" line="383"/>
         <location filename="../../App/OrderProgress.py" line="401"/>
         <location filename="../../App/PriceList.py" line="183"/>
-        <location filename="../../App/SalesAnalysis.py" line="376"/>
+        <location filename="../../App/SalesAnalysis.py" line="384"/>
         <location filename="../../App/SeatMap.py" line="182"/>
         <location filename="../../App/SeatMap.py" line="196"/>
         <location filename="../../App/System/Adaptation.py" line="139"/>
@@ -6900,79 +6900,74 @@ Devo procedere comunque?</translation>
 <context>
     <name>SalesAnalysis</name>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="116"/>
+        <location filename="../../App/SalesAnalysis.py" line="118"/>
         <source>Event</source>
         <translation>Evento</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="117"/>
+        <location filename="../../App/SalesAnalysis.py" line="119"/>
         <source>Day</source>
         <translation>Giorno</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="118"/>
+        <location filename="../../App/SalesAnalysis.py" line="120"/>
         <source>Lunch/Dinner</source>
         <translation>Pranzo/Cena</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="119"/>
+        <location filename="../../App/SalesAnalysis.py" line="121"/>
         <source>Department</source>
         <translation>Reparto</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="120"/>
+        <location filename="../../App/SalesAnalysis.py" line="122"/>
         <source>Item</source>
         <translation>Articolo</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="132"/>
+        <location filename="../../App/SalesAnalysis.py" line="134"/>
         <source>Description</source>
         <translation>Descrizione</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="133"/>
+        <location filename="../../App/SalesAnalysis.py" line="135"/>
         <source>Quantity</source>
         <translation>Quantità</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="134"/>
+        <location filename="../../App/SalesAnalysis.py" line="136"/>
         <source>Amount</source>
         <translation>Importo</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="135"/>
+        <location filename="../../App/SalesAnalysis.py" line="137"/>
         <source>% of group</source>
         <translation>% sul gruppo</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="148"/>
+        <location filename="../../App/SalesAnalysis.py" line="150"/>
         <source>Lunch</source>
         <translation>Pranzo</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="148"/>
+        <location filename="../../App/SalesAnalysis.py" line="150"/>
         <source>Dinner</source>
         <translation>Cena</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="258"/>
+        <location filename="../../App/SalesAnalysis.py" line="260"/>
         <source>No access right to this feature</source>
         <translation>Nessun diritto di accesso a questa funzionalità</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="288"/>
+        <location filename="../../App/SalesAnalysis.py" line="295"/>
         <source>All events</source>
         <translation>Tutti gli eventi</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="333"/>
+        <location filename="../../App/SalesAnalysis.py" line="342"/>
         <source>Sales analysis</source>
         <translation>Analisi delle vendite</translation>
-    </message>
-    <message>
-        <location filename="../../App/SalesAnalysis.py" line="337"/>
-        <source>Total quantity: {0}   Total amount: {1}</source>
-        <translation>Totale quantità: {0}   Totale importo: {1}</translation>
     </message>
 </context>
 <context>
@@ -6988,19 +6983,29 @@ Devo procedere comunque?</translation>
         <translation>Evento</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="34"/>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="41"/>
         <source>Grouping levels</source>
         <translation>Livelli di raggruppamento</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="78"/>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="85"/>
         <source>Expand all</source>
         <translation>Espandi tutto</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="85"/>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="92"/>
         <source>Collapse all</source>
         <translation>Comprimi tutto</translation>
+    </message>
+    <message>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="112"/>
+        <source>Total quantity:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="138"/>
+        <source>Total amount:</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9006,14 +9011,14 @@ You can recover data only from a backup copy of the database.</source>
         <translation>Errore nel cancellare la riga</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="345"/>
+        <location filename="../../App/SalesAnalysis.py" line="353"/>
         <location filename="../../App/Statistics.py" line="216"/>
         <location filename="../../App/Widget/View.py" line="686"/>
         <source>Select file name and path</source>
         <translation>Seleziona il nome del file ed il percorso</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="347"/>
+        <location filename="../../App/SalesAnalysis.py" line="355"/>
         <location filename="../../App/Statistics.py" line="218"/>
         <location filename="../../App/Widget/View.py" line="688"/>
         <source>Comma separated values (*.csv);;All files (*.*)</source>
@@ -9025,7 +9030,7 @@ You can recover data only from a backup copy of the database.</source>
         <translation>TESTO NASCOSTO</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="372"/>
+        <location filename="../../App/SalesAnalysis.py" line="380"/>
         <location filename="../../App/Widget/View.py" line="728"/>
         <source>Unable to write to filename: {}
 Error: {}</source>
@@ -9037,7 +9042,7 @@ Error: {}</source>
         <translation>DATI BINARY</translation>
     </message>
     <message>
-        <location filename="../../App/SalesAnalysis.py" line="377"/>
+        <location filename="../../App/SalesAnalysis.py" line="385"/>
         <location filename="../../App/Widget/View.py" line="737"/>
         <source>Export data completed.
 Open the generated file?</source>
