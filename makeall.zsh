@@ -37,3 +37,19 @@ echo "Resource file created"
 
 # exit from venv
 deactivate
+
+# regenerate the plain sql dumps from the pgAdmin custom backups, dropping the
+# lines older PostgreSQL servers or psql clients reject:
+# - pg_attver column options added by recent PostgreSQL releases
+# - \restrict / \unrestrict psql meta commands
+# - transaction_timeout (PostgreSQL 17+ only)
+setopt pipefail
+PG_RESTORE=/Applications/Postgres.app/Contents/Versions/latest/bin/pg_restore
+for db in pysagra pysagra_demo; do
+    if [[ ! -e Dump/$db.sql || Dump/$db.backup -nt Dump/$db.sql ]]; then
+        echo "regenerating Dump/$db.sql"
+        $PG_RESTORE -f - Dump/$db.backup \
+            | grep -vE '^ALTER TABLE ONLY .* SET \(pg_attver=[0-9]+\);$|^\\(un)?restrict [A-Za-z0-9]+$|^SET transaction_timeout = 0;$' \
+            > Dump/$db.sql || exit 1
+    fi
+done
