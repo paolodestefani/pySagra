@@ -84,6 +84,7 @@
 	<file alias="activities_order_progress">Icon/oxygen/user-away-extended.png</file>
     <file alias="activities_ordered_delivered">Icon/oxygen/document-preview.png</file>
     <file alias="activities_sales_summary">Icon/oxygen/face-smile.png</file>
+    <file alias="statistics_analysis">Icon/oxygen/view-statistics.png</file>
     <file alias="statistics_statistic">Icon/oxygen/view-statistics.png</file>
     <file alias="tools_tool">Icon/oxygen/applications-development.png</file>
     <file alias="help_content">Icon/oxygen/help-contents.png</file>
@@ -150,6 +151,7 @@
 	<file alias="activities_order_progress">Icon/crystal_clear/karm-clock.png</file>
     <file alias="activities_ordered_delivered">Icon/crystal_clear/appfinder.png</file>
     <file alias="activities_sales_summary">Icon/crystal_clear/amor-smile.png</file>
+    <file alias="statistics_analysis">Icon/crystal_clear/volume-manager.png</file>
     <file alias="statistics_statistic">Icon/crystal_clear/volume-manager.png</file>
     <file alias="tools_tool">Icon/crystal_clear/configure.png</file>
     <file alias="help_content">Icon/crystal_clear/help-index.png</file>
@@ -216,6 +218,7 @@
 	<file alias="activities_order_progress">Icon/fluentui/Eleven-Thirty.png</file>
     <file alias="activities_ordered_delivered">Icon/fluentui/Delivery-Truck.png</file>
     <file alias="activities_sales_summary">Icon/fluentui/Slightly-Smiling-Face.png</file>
+    <file alias="statistics_analysis">Icon/fluentui/Bar-Chart.png</file>
     <file alias="statistics_statistic">Icon/fluentui/Bar-Chart.png</file>
     <file alias="tools_tool">Icon/fluentui/Hammer.png</file>
     <file alias="help_content">Icon/fluentui/Blue-Book.png</file>
@@ -282,6 +285,7 @@
 	<file alias="activities_order_progress">Icon/flatwoken/Stopwatch.png</file>
     <file alias="activities_ordered_delivered">Icon/flatwoken/Search-Log.png</file>
     <file alias="activities_sales_summary">Icon/flatwoken/Accessories.png</file>
+    <file alias="statistics_analysis">Icon/flatwoken/Apps-Sharing-icon.png</file>
     <file alias="statistics_statistic">Icon/flatwoken/System-Monitor.png</file>
     <file alias="tools_tool">Icon/flatwoken/Apps-Settings-B.png</file>
     <file alias="help_content">Icon/flatwoken/Help.png</file>

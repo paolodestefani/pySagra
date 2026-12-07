@@ -657,7 +657,7 @@ def createActionDictionary(mw) -> None:
         _tr("Action", 'Sales analysis'),
         salesAnalysis,
         False,
-        'statistics_statistic',
+        'statistics_analysis',
         None,
         _tr("Action", 'Sales analysis'),
         _tr("Action", 'Sales analysis'),
