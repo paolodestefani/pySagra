@@ -7000,12 +7000,12 @@ Devo procedere comunque?</translation>
     <message>
         <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="112"/>
         <source>Total quantity:</source>
-        <translation type="unfinished"></translation>
+        <translation>Totale quantità:</translation>
     </message>
     <message>
         <location filename="../../App/Ui/SalesAnalysisWidget.ui" line="138"/>
         <source>Total amount:</source>
-        <translation type="unfinished"></translation>
+        <translation>Totale importo:</translation>
     </message>
 </context>
 <context>
