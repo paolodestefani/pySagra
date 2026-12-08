@@ -1880,8 +1880,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/EscposPrinter.py" line="126"/>
-        <source>A printer with this name already exists</source>
-        <translation>Una stampante con questo nome esiste già</translation>
+        <source>A printer with this name for this computer already exists</source>
+        <translation>Una stampante con questo nome per questo computer esiste già</translation>
     </message>
 </context>
 <context>

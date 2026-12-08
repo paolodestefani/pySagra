@@ -446,11 +446,82 @@
                 "sorting": null,
                 "is_visible": null,
                 "size": null,
+                "element_type": "F",
+                "layout_row": 0,
+                "field_name": "h.event_id",
+                "negate_state": false,
+                "operator_sql": "=#LIST",
+                "widget_value": "2"
+            },
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
                 "element_type": "S",
                 "layout_row": 0,
                 "field_name": "h.order_header_id",
                 "negate_state": null,
                 "operator_sql": "DESC",
+                "widget_value": "None"
+            }
+        ]
+    },
+    {
+        "type": "S",
+        "class": "DepartmentForm",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": null,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": [
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "S",
+                "layout_row": 0,
+                "field_name": "sorting",
+                "negate_state": null,
+                "operator_sql": "ASC",
+                "widget_value": "None"
+            }
+        ]
+    },
+    {
+        "type": "S",
+        "class": "CashDeskForm",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": null,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "S",
+        "class": "EscposPrinterForm",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": null,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": [
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "S",
+                "layout_row": 0,
+                "field_name": "hostname",
+                "negate_state": null,
+                "operator_sql": "ASC",
                 "widget_value": "None"
             }
         ]

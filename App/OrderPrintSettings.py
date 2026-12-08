@@ -124,7 +124,7 @@ class OrderPrintSettingsForm(FormViewManager[Ui_OrderPrintSettingsWidget]):
         # NEW, SAVE, DELETE, RELOAD, FIRST, PREVIOUS, NEXT, LAST
         # FILTER, CHANGE, REPORT, EXPORT
         self.availableStatus = (True, True, True, True, True, True, True, True,
-                                True, True, True, False)
+                                True, False, True, False)
         self.ui = Ui_OrderPrintSettingsWidget()
         self.ui.setupUi(self)
         self.setView(self.ui.tableView)  # required for formviewmanager

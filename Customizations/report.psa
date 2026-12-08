@@ -3,20 +3,9 @@
         "type": "R",
         "class": "COMPANY",
         "description": "Default",
-        "class_sorting": 0,
-        "is_default_for_class": true,
-        "report_id": 2,
-        "row_count_limit": null,
-        "is_system_object": false,
-        "settings": []
-    },
-    {
-        "type": "R",
-        "class": "PROFILE",
-        "description": "Default",
-        "class_sorting": 0,
-        "is_default_for_class": true,
-        "report_id": 4,
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 1,
         "row_count_limit": null,
         "is_system_object": false,
         "settings": [
@@ -31,94 +20,14 @@
                 "negate_state": null,
                 "operator_sql": null,
                 "widget_value": "False"
-            }
-        ]
-    },
-    {
-        "type": "R",
-        "class": "USER",
-        "description": "Default",
-        "class_sorting": 0,
-        "is_default_for_class": true,
-        "report_id": 6,
-        "row_count_limit": null,
-        "is_system_object": false,
-        "settings": [
+            },
             {
                 "column_number": null,
                 "sorting": null,
                 "is_visible": null,
                 "size": null,
                 "element_type": "P",
-                "layout_row": 0,
-                "field_name": "printCompanyAccess",
-                "negate_state": null,
-                "operator_sql": null,
-                "widget_value": "False"
-            }
-        ]
-    },
-    {
-        "type": "R",
-        "class": "TABLE",
-        "description": "Default C-R",
-        "class_sorting": 0,
-        "is_default_for_class": false,
-        "report_id": 10,
-        "row_count_limit": null,
-        "is_system_object": false,
-        "settings": []
-    },
-    {
-        "type": "R",
-        "class": "TABLE",
-        "description": "Default R-C",
-        "class_sorting": 0,
-        "is_default_for_class": true,
-        "report_id": 12,
-        "row_count_limit": null,
-        "is_system_object": false,
-        "settings": []
-    },
-    {
-        "type": "R",
-        "class": "ITEM",
-        "description": "Default",
-        "class_sorting": 1,
-        "is_default_for_class": true,
-        "report_id": 16,
-        "row_count_limit": null,
-        "is_system_object": false,
-        "settings": []
-    },
-    {
-        "type": "R",
-        "class": "PRICE_LIST",
-        "description": "Default",
-        "class_sorting": 0,
-        "is_default_for_class": true,
-        "report_id": 20,
-        "row_count_limit": null,
-        "is_system_object": false,
-        "settings": []
-    },
-    {
-        "type": "R",
-        "class": "EVENT",
-        "description": "Default",
-        "class_sorting": 0,
-        "is_default_for_class": true,
-        "report_id": 14,
-        "row_count_limit": null,
-        "is_system_object": false,
-        "settings": [
-            {
-                "column_number": null,
-                "sorting": null,
-                "is_visible": null,
-                "size": null,
-                "element_type": "P",
-                "layout_row": 0,
+                "layout_row": 1,
                 "field_name": "printImage",
                 "negate_state": null,
                 "operator_sql": null,
@@ -128,11 +37,77 @@
     },
     {
         "type": "R",
-        "class": "ORDER_LIST",
+        "class": "PROFILE",
         "description": "Default",
-        "class_sorting": 0,
-        "is_default_for_class": true,
-        "report_id": 40,
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 3,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "USER",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 5,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "PRINT_SETTINGS",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 7,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "TABLE",
+        "description": "Default C-R",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 9,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "TABLE",
+        "description": "Default R-C",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 11,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ITEM",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 15,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ITEM",
+        "description": "Default detail",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 17,
         "row_count_limit": null,
         "is_system_object": false,
         "settings": [
@@ -143,7 +118,43 @@
                 "size": null,
                 "element_type": "P",
                 "layout_row": 0,
-                "field_name": "printDetails",
+                "field_name": "printVariants",
+                "negate_state": null,
+                "operator_sql": null,
+                "widget_value": "False"
+            },
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "P",
+                "layout_row": 1,
+                "field_name": "printKitParts",
+                "negate_state": null,
+                "operator_sql": null,
+                "widget_value": "False"
+            },
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "P",
+                "layout_row": 2,
+                "field_name": "printMenuParts",
+                "negate_state": null,
+                "operator_sql": null,
+                "widget_value": "False"
+            },
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "P",
+                "layout_row": 3,
+                "field_name": "printPrices",
                 "negate_state": null,
                 "operator_sql": null,
                 "widget_value": "False"
@@ -152,8 +163,221 @@
     },
     {
         "type": "R",
+        "class": "PRICE_LIST",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 19,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "EVENT",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 13,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ORDER_LIST",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 39,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ORDER_LIST",
+        "description": "Default Escpos",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 57,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": [
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "P",
+                "layout_row": 0,
+                "field_name": "print_details",
+                "negate_state": null,
+                "operator_sql": null,
+                "widget_value": "False"
+            }
+        ]
+    },
+    {
+        "type": "R",
+        "class": "INVENTORY",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 41,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "INVENTORY",
+        "description": "Default Escpos",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 59,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ORDERED_DELIVERED",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 43,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ORDERED_DELIVERED",
+        "description": "Default Escpos",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 61,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "SALES_SUMMARY",
+        "description": "Default",
+        "class_sorting": 1,
+        "is_default_for_class": false,
+        "report_id": 45,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "SALES_SUMMARY",
+        "description": "Default Escpos",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 63,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": [
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "P",
+                "layout_row": 0,
+                "field_name": "print_details",
+                "negate_state": null,
+                "operator_sql": null,
+                "widget_value": "False"
+            }
+        ]
+    },
+    {
+        "type": "R",
+        "class": "COMPANY",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 2,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "PROFILE",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 4,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "USER",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 6,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "PRINT_SETTINGS",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 8,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "TABLE",
+        "description": "Predefinita C-R",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 10,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "TABLE",
+        "description": "Predefinita R-C",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 12,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
         "class": "ITEM",
-        "description": "Dettaglio",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 16,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ITEM",
+        "description": "Dettagliata",
         "class_sorting": 2,
         "is_default_for_class": false,
         "report_id": 18,
@@ -207,6 +431,142 @@
                 "negate_state": null,
                 "operator_sql": null,
                 "widget_value": "True"
+            }
+        ]
+    },
+    {
+        "type": "R",
+        "class": "PRICE_LIST",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 20,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "EVENT",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 14,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ORDER_LIST",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 40,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ORDER_LIST",
+        "description": "Predefinita Escpos",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 58,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": [
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "P",
+                "layout_row": 0,
+                "field_name": "print_details",
+                "negate_state": null,
+                "operator_sql": null,
+                "widget_value": "False"
+            }
+        ]
+    },
+    {
+        "type": "R",
+        "class": "INVENTORY",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 42,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "INVENTORY",
+        "description": "Predefinita Escpos",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 60,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ORDERED_DELIVERED",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 44,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "ORDERED_DELIVERED",
+        "description": "Predefinita Escpos",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 62,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "SALES_SUMMARY",
+        "description": "Predefinita",
+        "class_sorting": 1,
+        "is_default_for_class": true,
+        "report_id": 46,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": []
+    },
+    {
+        "type": "R",
+        "class": "SALES_SUMMARY",
+        "description": "Predefinita Escpos",
+        "class_sorting": 2,
+        "is_default_for_class": false,
+        "report_id": 64,
+        "row_count_limit": null,
+        "is_system_object": false,
+        "settings": [
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "P",
+                "layout_row": 0,
+                "field_name": "print_details",
+                "negate_state": null,
+                "operator_sql": null,
+                "widget_value": "False"
             }
         ]
     }

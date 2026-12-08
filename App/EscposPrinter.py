@@ -112,8 +112,8 @@ class EscposPrinterForm(FormViewManager[Ui_GenericFormViewWidget]):
         # available edit status
         # NEW, SAVE, DELETE, RELOAD, FIRST, PREVIOUS, NEXT, LAST
         # FILTER, CHANGE, REPORT, EXPORT
-        self.availableStatus = (True, True, True, True, False, False, False, False,
-                                False, False, False, False)
+        self.availableStatus = (True, True, True, True, True, True, True, True,
+                                True, False, False, False)
         self.ui = Ui_GenericFormViewWidget()
         self.ui.setupUi(self)
         self.setView(self.ui.tableView)  # required for formviewmanager
@@ -123,7 +123,7 @@ class EscposPrinterForm(FormViewManager[Ui_GenericFormViewWidget]):
         self.ui.tableView.setItemDelegateForColumn(ep.TYPE, RelationDelegate(self, printer_type))
         # messages for the user on save errors, by constraint name
         self.errorMessages = {
-            'escpos_printer_unique': _tr('EscposPrinter', 'A printer with this name already exists')}
+            'escpos_printer_unique': _tr('EscposPrinter', 'A printer with this name for this computer already exists')}
         # scripting init
         self.script = scriptInit(self)
         

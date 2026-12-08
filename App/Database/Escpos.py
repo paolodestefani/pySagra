@@ -74,7 +74,7 @@ SELECT
     name
 FROM escpos_printer
 WHERE company_id = system.pa_current_company()
-    AND hostname = {session['hostname']};
+    AND (hostname IS NULL OR hostname = {session['hostname']});
 """
     # Unified context managers ensuring proper evaluation order
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
