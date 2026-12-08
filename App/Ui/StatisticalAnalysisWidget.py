@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'SalesAnalysisWidget.ui'
+## Form generated from reading UI file 'StatisticalAnalysisWidget.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.12.1
 ##
@@ -15,23 +15,36 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QComboBox, QGroupBox, QHBoxLayout,
-    QHeaderView, QLabel, QLineEdit, QPushButton,
-    QSizePolicy, QSpacerItem, QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QGroupBox,
+    QHBoxLayout, QHeaderView, QLabel, QLineEdit,
+    QPushButton, QSizePolicy, QSpacerItem, QVBoxLayout,
+    QWidget)
 
 from App.Widget.Control import CheckableComboBox
 from App.Widget.View import EnhancedTreeView
 
-class Ui_SalesAnalysisWidget(object):
-    def setupUi(self, SalesAnalysisWidget):
-        if not SalesAnalysisWidget.objectName():
-            SalesAnalysisWidget.setObjectName(u"SalesAnalysisWidget")
-        SalesAnalysisWidget.resize(900, 600)
-        self.verticalLayout = QVBoxLayout(SalesAnalysisWidget)
+class Ui_StatisticalAnalysisWidget(object):
+    def setupUi(self, StatisticalAnalysisWidget):
+        if not StatisticalAnalysisWidget.objectName():
+            StatisticalAnalysisWidget.setObjectName(u"StatisticalAnalysisWidget")
+        StatisticalAnalysisWidget.resize(900, 600)
+        self.verticalLayout = QVBoxLayout(StatisticalAnalysisWidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
         self.horizontalLayoutOptions = QHBoxLayout()
         self.horizontalLayoutOptions.setObjectName(u"horizontalLayoutOptions")
-        self.groupBoxEvent = QGroupBox(SalesAnalysisWidget)
+        self.groupBoxAnalysis = QGroupBox(StatisticalAnalysisWidget)
+        self.groupBoxAnalysis.setObjectName(u"groupBoxAnalysis")
+        self.horizontalLayoutAnalysis = QHBoxLayout(self.groupBoxAnalysis)
+        self.horizontalLayoutAnalysis.setObjectName(u"horizontalLayoutAnalysis")
+        self.comboBoxAnalysis = QComboBox(self.groupBoxAnalysis)
+        self.comboBoxAnalysis.setObjectName(u"comboBoxAnalysis")
+
+        self.horizontalLayoutAnalysis.addWidget(self.comboBoxAnalysis)
+
+
+        self.horizontalLayoutOptions.addWidget(self.groupBoxAnalysis)
+
+        self.groupBoxEvent = QGroupBox(StatisticalAnalysisWidget)
         self.groupBoxEvent.setObjectName(u"groupBoxEvent")
         self.horizontalLayoutEvent = QHBoxLayout(self.groupBoxEvent)
         self.horizontalLayoutEvent.setObjectName(u"horizontalLayoutEvent")
@@ -44,7 +57,7 @@ class Ui_SalesAnalysisWidget(object):
 
         self.horizontalLayoutOptions.addWidget(self.groupBoxEvent)
 
-        self.groupBoxLevels = QGroupBox(SalesAnalysisWidget)
+        self.groupBoxLevels = QGroupBox(StatisticalAnalysisWidget)
         self.groupBoxLevels.setObjectName(u"groupBoxLevels")
         self.horizontalLayoutLevels = QHBoxLayout(self.groupBoxLevels)
         self.horizontalLayoutLevels.setObjectName(u"horizontalLayoutLevels")
@@ -83,33 +96,38 @@ class Ui_SalesAnalysisWidget(object):
 
         self.verticalLayout.addLayout(self.horizontalLayoutOptions)
 
-        self.treeView = EnhancedTreeView(SalesAnalysisWidget)
+        self.treeView = EnhancedTreeView(StatisticalAnalysisWidget)
         self.treeView.setObjectName(u"treeView")
 
         self.verticalLayout.addWidget(self.treeView)
 
         self.horizontalLayoutBottom = QHBoxLayout()
         self.horizontalLayoutBottom.setObjectName(u"horizontalLayoutBottom")
-        self.pushButtonExpand = QPushButton(SalesAnalysisWidget)
+        self.pushButtonExpand = QPushButton(StatisticalAnalysisWidget)
         self.pushButtonExpand.setObjectName(u"pushButtonExpand")
 
         self.horizontalLayoutBottom.addWidget(self.pushButtonExpand)
 
-        self.pushButtonCollapse = QPushButton(SalesAnalysisWidget)
+        self.pushButtonCollapse = QPushButton(StatisticalAnalysisWidget)
         self.pushButtonCollapse.setObjectName(u"pushButtonCollapse")
 
         self.horizontalLayoutBottom.addWidget(self.pushButtonCollapse)
+
+        self.checkBoxInventory = QCheckBox(StatisticalAnalysisWidget)
+        self.checkBoxInventory.setObjectName(u"checkBoxInventory")
+
+        self.horizontalLayoutBottom.addWidget(self.checkBoxInventory)
 
         self.horizontalSpacerBottom = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
         self.horizontalLayoutBottom.addItem(self.horizontalSpacerBottom)
 
-        self.label = QLabel(SalesAnalysisWidget)
+        self.label = QLabel(StatisticalAnalysisWidget)
         self.label.setObjectName(u"label")
 
         self.horizontalLayoutBottom.addWidget(self.label)
 
-        self.lineEditTotalQuantity = QLineEdit(SalesAnalysisWidget)
+        self.lineEditTotalQuantity = QLineEdit(StatisticalAnalysisWidget)
         self.lineEditTotalQuantity.setObjectName(u"lineEditTotalQuantity")
         sizePolicy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         sizePolicy.setHorizontalStretch(0)
@@ -122,12 +140,12 @@ class Ui_SalesAnalysisWidget(object):
 
         self.horizontalLayoutBottom.addWidget(self.lineEditTotalQuantity)
 
-        self.label_2 = QLabel(SalesAnalysisWidget)
-        self.label_2.setObjectName(u"label_2")
+        self.labelTotalAmount = QLabel(StatisticalAnalysisWidget)
+        self.labelTotalAmount.setObjectName(u"labelTotalAmount")
 
-        self.horizontalLayoutBottom.addWidget(self.label_2)
+        self.horizontalLayoutBottom.addWidget(self.labelTotalAmount)
 
-        self.lineEditTotalAmount = QLineEdit(SalesAnalysisWidget)
+        self.lineEditTotalAmount = QLineEdit(StatisticalAnalysisWidget)
         self.lineEditTotalAmount.setObjectName(u"lineEditTotalAmount")
         sizePolicy.setHeightForWidth(self.lineEditTotalAmount.sizePolicy().hasHeightForWidth())
         self.lineEditTotalAmount.setSizePolicy(sizePolicy)
@@ -150,18 +168,20 @@ class Ui_SalesAnalysisWidget(object):
         QWidget.setTabOrder(self.pushButtonCollapse, self.lineEditTotalQuantity)
         QWidget.setTabOrder(self.lineEditTotalQuantity, self.lineEditTotalAmount)
 
-        self.retranslateUi(SalesAnalysisWidget)
+        self.retranslateUi(StatisticalAnalysisWidget)
 
-        QMetaObject.connectSlotsByName(SalesAnalysisWidget)
+        QMetaObject.connectSlotsByName(StatisticalAnalysisWidget)
     # setupUi
 
-    def retranslateUi(self, SalesAnalysisWidget):
-        SalesAnalysisWidget.setWindowTitle(QCoreApplication.translate("SalesAnalysisWidget", u"Sales analysis", None))
-        self.groupBoxEvent.setTitle(QCoreApplication.translate("SalesAnalysisWidget", u"Event", None))
-        self.groupBoxLevels.setTitle(QCoreApplication.translate("SalesAnalysisWidget", u"Grouping levels", None))
-        self.pushButtonExpand.setText(QCoreApplication.translate("SalesAnalysisWidget", u"Expand all", None))
-        self.pushButtonCollapse.setText(QCoreApplication.translate("SalesAnalysisWidget", u"Collapse all", None))
-        self.label.setText(QCoreApplication.translate("SalesAnalysisWidget", u"Total quantity:", None))
-        self.label_2.setText(QCoreApplication.translate("SalesAnalysisWidget", u"Total amount:", None))
+    def retranslateUi(self, StatisticalAnalysisWidget):
+        StatisticalAnalysisWidget.setWindowTitle(QCoreApplication.translate("StatisticalAnalysisWidget", u"Statistical analysis", None))
+        self.groupBoxAnalysis.setTitle(QCoreApplication.translate("StatisticalAnalysisWidget", u"Analysis", None))
+        self.groupBoxEvent.setTitle(QCoreApplication.translate("StatisticalAnalysisWidget", u"Event", None))
+        self.groupBoxLevels.setTitle(QCoreApplication.translate("StatisticalAnalysisWidget", u"Grouping levels", None))
+        self.pushButtonExpand.setText(QCoreApplication.translate("StatisticalAnalysisWidget", u"Expand all", None))
+        self.pushButtonCollapse.setText(QCoreApplication.translate("StatisticalAnalysisWidget", u"Collapse all", None))
+        self.checkBoxInventory.setText(QCoreApplication.translate("StatisticalAnalysisWidget", u"Only items with inventory control", None))
+        self.label.setText(QCoreApplication.translate("StatisticalAnalysisWidget", u"Total quantity:", None))
+        self.labelTotalAmount.setText(QCoreApplication.translate("StatisticalAnalysisWidget", u"Total amount:", None))
     # retranslateUi
 

@@ -1,14 +1,17 @@
 <html lang="en">
   <head>
-    <title>pySagra - Sales analysis</title>
+    <title>pySagra - Statistical analysis</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>Sales analysis</h1>
-    <p>This form shows the sales grouped on several levels, with quantity and amount for every group:
+    <h1>Statistical analysis</h1>
+    <p>This form shows the sales, or the consumption, grouped on several levels, with quantity and amount for every group:
     each group shows the totals of everything below it, down to the single items.</p>
-    <p><img src="img/sales_analysis.png" /></p>
+    <p><img src="img/statistical_analysis.png" /></p>
     <h2>Settings and displayed information</h2>
     <ul>
+      <li><i>Analysis</i>: <i>Sales</i> analyses quantities and amounts of the customer orders, <i>Consumption</i> the
+      quantities delivered by the departments, with the kits split into their parts (see below). After changing the
+      analysis type press <i>Reload</i>; the choice is kept for the next time</li>
       <li><i>Event</i>: check one or more events to analyse; with none checked the analysis takes <i>All events</i>.
       When it opens the current event is checked, or the most recent one if there is no current event.
       After changing the checked events press <i>Reload</i> to read their data</li>
@@ -22,6 +25,12 @@
     <p>Day and lunch/dinner are the statistical ones of the order: an order after midnight belongs to the dinner of the
     day before. The department is the one of the item sold, so the menus are in their own department. Amounts are
     the ones of the order lines, before the discount of the order.</p>
+    <p>The consumption is based on the department orders instead: the menus are already split there into their items
+    and the kits are split into their parts, multiplying the delivered quantity by the quantity of the part. The
+    department is the one of the department order, so every part is in the department that prepared it. The consumption
+    has no amount: the amount column and total are hidden and <i>% of group</i> is computed on the quantity.
+    Checking <i>Only items with inventory control</i>, at the bottom, shows only the consumption of the items with
+    inventory control; the box acts at once, without reading the data again, and is kept for the next time.</p>
     <p>Clicking a column title sorts the rows of every group, for instance the items by amount; the description
     sorts in the natural order (date, lunch before dinner, department and item sorting). <i>Expand all</i> and
     <i>Collapse all</i> open and close all the groups, the grand total is at the bottom. <i>Reload</i> reads the
@@ -42,7 +51,7 @@
         <td><a href="preferences_dialog.html" title="Preferences">Preferences</a></td>
         <td><a href="cash_desk.html" title="Cash desks">Cash desks</a></td>
 		<td><a href="order_entry_dialog.html" title="Order entry">Order entry</a></td>
-        <td><a href="sales_analysis.html" title="Sales analysis">Sales analysis</a></td>
+        <td><a href="statistical_analysis.html" title="Statistical analysis">Statistical analysis</a></td>
 		<td><a href="event_tool_dialog.html" title="Event based tool">Event based tool</a></td>
 	</tr>
     <tr> <!-- Row 2 -->

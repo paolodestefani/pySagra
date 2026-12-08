@@ -73,7 +73,7 @@ def load_sales_analysis_data(events: list[int]) -> list[tuple[Any, ...]]:
     """Sales of the given events, or of all events if the list is empty, grouped by event, statistical day,
     day part, department and item, in the natural order of each of them:
     (event_id, event, date, day_part, department_id, department, department sorting,
-    item_id, item, item sorting, quantity, amount)"""
+    item_id, item, item sorting, quantity, amount, item has inventory control)"""
     script = t"""
 SELECT
     e.event_id,
@@ -87,7 +87,8 @@ SELECT
     i.description,
     i.sorting,
     sum(ol.quantity),
-    sum(ol.amount)
+    sum(ol.amount),
+    i.has_inventory_control
 FROM order_line ol
 JOIN order_header oh ON oh.order_header_id = ol.order_header_id
 JOIN event e ON e.event_id = oh.event_id
@@ -96,8 +97,46 @@ JOIN department d ON d.department_id = i.department_id
 WHERE oh.company_id = system.pa_current_company()
     AND (cardinality({events}::bigint[]) = 0 OR oh.event_id = ANY({events}::bigint[]))
 GROUP BY e.event_id, e.description, e.start_date, oh.stat_order_date, oh.stat_order_day_part,
-    d.department_id, d.description, d.sorting, i.item_id, i.description, i.sorting
+    d.department_id, d.description, d.sorting, i.item_id, i.description, i.sorting, i.has_inventory_control
 ORDER BY e.start_date, e.event_id, oh.stat_order_date, oh.stat_order_day_part DESC,
+    d.sorting, d.description, i.sorting, i.description;"""
+    # Unified context managers in the recommended evaluation order
+    with db_exception_context(), appconn.transaction(), appconn.cursor() as cur:
+        cur.execute(script)
+        return cur.fetchall()
+
+
+def load_consumption_analysis_data(events: list[int]) -> list[tuple[Any, ...]]:
+    """Delivered quantities of the department orders of the given events, or of all events if the list
+    is empty, with the kits exploded in their parts (the menus are already exploded in the department
+    orders), in the same columns and order of load_sales_analysis_data; the amount is always zero"""
+    script = t"""
+SELECT
+    e.event_id,
+    e.description,
+    l.event_date,
+    l.day_part,
+    d.department_id,
+    d.description,
+    d.sorting,
+    i.item_id,
+    i.description,
+    i.sorting,
+    sum(l.delivered_quantity * coalesce(k.quantity, 1.0)),
+    0::numeric,
+    i.has_inventory_control
+FROM order_line_department l
+JOIN order_header_department ohd ON ohd.order_header_department_id = l.order_header_department_id
+JOIN event e ON e.event_id = l.event_id
+JOIN department d ON d.department_id = ohd.department_id
+LEFT JOIN item_part k ON k.item_id = l.item_id
+JOIN item i ON i.item_id = coalesce(k.part_id, l.item_id)
+WHERE l.company_id = system.pa_current_company()
+    AND (cardinality({events}::bigint[]) = 0 OR l.event_id = ANY({events}::bigint[]))
+GROUP BY e.event_id, e.description, e.start_date, l.event_date, l.day_part,
+    d.department_id, d.description, d.sorting, i.item_id, i.description, i.sorting, i.has_inventory_control
+HAVING sum(l.delivered_quantity * coalesce(k.quantity, 1.0)) <> 0
+ORDER BY e.start_date, e.event_id, l.event_date, l.day_part DESC,
     d.sorting, d.description, i.sorting, i.description;"""
     # Unified context managers in the recommended evaluation order
     with db_exception_context(), appconn.transaction(), appconn.cursor() as cur:

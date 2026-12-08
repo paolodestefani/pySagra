@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>SalesAnalysisWidget</class>
- <widget class="QWidget" name="SalesAnalysisWidget">
+ <class>StatisticalAnalysisWidget</class>
+ <widget class="QWidget" name="StatisticalAnalysisWidget">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -11,11 +11,23 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Sales analysis</string>
+   <string>Statistical analysis</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
     <layout class="QHBoxLayout" name="horizontalLayoutOptions">
+     <item>
+      <widget class="QGroupBox" name="groupBoxAnalysis">
+       <property name="title">
+        <string>Analysis</string>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayoutAnalysis">
+        <item>
+         <widget class="QComboBox" name="comboBoxAnalysis"/>
+        </item>
+       </layout>
+      </widget>
+     </item>
      <item>
       <widget class="QGroupBox" name="groupBoxEvent">
        <property name="title">
@@ -94,6 +106,13 @@
       </widget>
      </item>
      <item>
+      <widget class="QCheckBox" name="checkBoxInventory">
+       <property name="text">
+        <string>Only items with inventory control</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <spacer name="horizontalSpacerBottom">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
@@ -133,7 +152,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="label_2">
+      <widget class="QLabel" name="labelTotalAmount">
        <property name="text">
         <string>Total amount:</string>
        </property>

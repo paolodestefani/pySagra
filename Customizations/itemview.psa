@@ -5593,7 +5593,7 @@
     },
     {
         "type": "I",
-        "class": "SalesAnalysis",
+        "class": "StatisticalAnalysis",
         "description": "Default",
         "class_sorting": 0,
         "is_default_for_class": true,

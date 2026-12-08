@@ -1,14 +1,17 @@
 <html lang="it">
   <head>
-    <title>pySagra - Analisi delle vendite</title>
+    <title>pySagra - Analisi statistiche</title>
   </head>
   <body style="font-family: Arial, Sans-Serif;">
-    <h1>Analisi delle vendite</h1>
-    <p>Questa scheda presenta le vendite raggruppate su pi&ugrave; livelli, con quantit&agrave; e importo per ogni gruppo:
+    <h1>Analisi statistiche</h1>
+    <p>Questa scheda presenta le vendite, oppure i consumi, raggruppati su pi&ugrave; livelli, con quantit&agrave; e importo per ogni gruppo:
     ogni gruppo riporta i totali di tutto quello che contiene, fino ai singoli articoli.</p>
-    <p><img src="img/sales_analysis.png" /></p>
+    <p><img src="img/statistical_analysis.png" /></p>
     <h2>Impostazioni e informazioni visualizzate</h2>
     <ul>
+      <li><i>Analisi</i>: <i>Vendite</i> analizza quantit&agrave; e importi degli ordini dei clienti, <i>Consumi</i> le quantit&agrave;
+      consegnate dai reparti, con i kit scomposti nei loro componenti (vedi sotto). Dopo aver cambiato il tipo di analisi premere
+      <i>Ricarica</i>; la scelta viene memorizzata localmente e riproposta la volta successiva</li>
       <li><i>Evento</i>: spuntare uno o pi&ugrave; eventi da analizzare; senza nessuna spunta l'analisi considera <i>Tutti gli eventi</i>.
       All'apertura &egrave; spuntato l'evento corrente o, se non c'&egrave;, il pi&ugrave; recente.
       Dopo aver cambiato gli eventi spuntati premere <i>Ricarica</i> per leggerne i dati</li>
@@ -22,6 +25,12 @@
     <p>Giorno e pranzo/cena sono quelli statistici dell'ordine: un ordine dopo mezzanotte appartiene alla cena del giorno
     prima. Il reparto &egrave; quello dell'articolo venduto, quindi i men&ugrave; stanno nel loro reparto. Gli importi sono
     quelli delle righe d'ordine, prima dello sconto dell'ordine.</p>
+    <p>I consumi si basano invece sugli ordini di reparto: i men&ugrave; vi sono gi&agrave; scomposti nei loro articoli e i kit
+    vengono scomposti nei componenti, moltiplicando la quantit&agrave; consegnata per quella del componente. Il reparto &egrave;
+    quello dell'ordine di reparto, quindi ogni componente sta nel reparto che lo ha preparato. I consumi non hanno importo:
+    la colonna e il totale dell'importo sono nascosti e <i>% sul gruppo</i> &egrave; calcolata sulla quantit&agrave;.
+    Spuntando <i>Solo articoli con controllo inventario</i>, in basso, si vedono solo i consumi degli articoli con il controllo
+    dell'inventario attivo; la casella agisce subito, senza rileggere i dati, e viene memorizzata localmente.</p>
     <p>Un clic sul titolo di una colonna ordina le righe di ogni gruppo, ad esempio gli articoli per importo; la descrizione
     ordina nell'ordine naturale (data, pranzo prima della cena, ordinamento di reparti e articoli). <i>Espandi tutto</i> e
     <i>Comprimi tutto</i> aprono e chiudono tutti i gruppi, il totale generale &egrave; in basso. <i>Ricarica</i> legge di nuovo
@@ -42,7 +51,7 @@
         <td><a href="preferences_dialog.html" title="Preferenze">Preferenze</a></td>
         <td><a href="cash_desk.html" title="Casse">Casse</a></td>
 		<td><a href="order_entry_dialog.html" title="Inserimento ordini">Inserimento ordini</a></td>
-        <td><a href="sales_analysis.html" title="Analisi delle vendite">Analisi delle vendite</a></td>
+        <td><a href="statistical_analysis.html" title="Analisi statistiche">Analisi statistiche</a></td>
 		<td><a href="event_tool_dialog.html" title="Strumento basato su eventi">Strumento basato sugli eventi</a></td>
 	</tr>
     <tr> <!-- Row 2 -->
