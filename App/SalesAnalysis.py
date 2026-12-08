@@ -45,7 +45,6 @@ from PySide6.QtCore import Qt
 from PySide6.QtCore import QObject
 from PySide6.QtCore import QSettings
 from PySide6.QtCore import QUrl
-from PySide6.QtCore import QTimer
 from PySide6.QtCore import QLocale
 from PySide6.QtCore import QAbstractItemModel
 from PySide6.QtCore import QSortFilterProxyModel
@@ -286,19 +285,19 @@ class SalesAnalysisForm(QWidget):
         view.sortByColumn(sam.DESCRIPTION, Qt.SortOrder.AscendingOrder)
         # the description is indented by the levels: twice the default width
         view.setColumnWidth(sam.DESCRIPTION, 2 * view.header().defaultSectionSize())
-        # events, the current one first if there is one
-        # events to analyse, none checked means all; the current one checked at first
+        # events to analyse, none checked means all; at first the current event is checked,
+        # without one the most recent: all the events of many years take a while to read
         events = self.ui.comboBoxEvent
-        for event_id, desc in event_lookup():
+        event_list = event_lookup()   # most recent first
+        for event_id, desc in event_list:
             events.addItem(desc, event_id)
-        events.setCheckedData([session['event_id']] if session.get('event_id') else [])
+        if session.get('event_id'):
+            events.setCheckedData([session['event_id']])
+        elif event_list:
+            events.setCheckedData([event_list[0][0]])
         cast(QLineEdit, events.lineEdit()).setPlaceholderText(_tr('SalesAnalysis', 'All events'))
-        # read again a moment after the last check: no query for every click in the list
-        self.reloadTimer = QTimer(self)
-        self.reloadTimer.setSingleShot(True)
-        self.reloadTimer.setInterval(400)
-        self.reloadTimer.timeout.connect(self.reload)
-        events.model().dataChanged.connect(self.reloadTimer.start)
+        # the checked events are read with the Reload of the toolbar only: many events
+        # are checked with many clicks, and reading them takes a while
         # grouping levels, as last used
         st = QSettings()
         stored = st.value("SalesAnalysis/Levels", DEFAULT_LEVELS) or DEFAULT_LEVELS
