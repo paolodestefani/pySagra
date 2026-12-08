@@ -1137,7 +1137,8 @@ class BaseOrderDialog(QDialog):
                 if QMessageBox.question(self,
                                         _tr("MessageDialog", "Question"),
                                         msg,
-                                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+                                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                        QMessageBox.StandardButton.No
                                         ) == QMessageBox.StandardButton.No:
                     self.ui.lineEditTable.setFocus()
                     return    
@@ -1149,7 +1150,8 @@ class BaseOrderDialog(QDialog):
             if QMessageBox.question(self,
                                     _tr("MessageDialog", "Question"),
                                     msg,
-                                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+                                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                    QMessageBox.StandardButton.No
                                     ) == QMessageBox.StandardButton.No:
                 self.ui.lineEditCustomerName.setFocus()
                 return
@@ -1161,7 +1163,8 @@ class BaseOrderDialog(QDialog):
             if QMessageBox.question(self,
                                     _tr("MessageDialog", "Question"),
                                     msg,
-                                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+                                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                    QMessageBox.StandardButton.Yes
                                     ) == QMessageBox.StandardButton.Yes:
                 self.ui.spinBoxCovers.setFocus()
                 self.ui.spinBoxCovers.selectAll()
@@ -1180,7 +1183,8 @@ class BaseOrderDialog(QDialog):
                 if QMessageBox.question(self,
                                         _tr("MessageDialog", "Question"),
                                         msg,
-                                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+                                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                        QMessageBox.StandardButton.No
                                         ) == QMessageBox.StandardButton.No:
                     return       
         # DISCOUNT CHECK: The discount cannot be greater than the order amount
