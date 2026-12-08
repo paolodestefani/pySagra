@@ -88,8 +88,10 @@ CREATE TABLE escpos_printer (
         MATCH SIMPLE ON UPDATE NO ACTION ON DELETE CASCADE,
     CONSTRAINT escpos_printer_type_check
         CHECK (type IN ('U', 'N')),
+    -- the same name on different computers; NULLS NOT DISTINCT: two printers
+    -- without computer can not share a name either
     CONSTRAINT escpos_printer_unique 
-        UNIQUE (company_id, name)
+        UNIQUE NULLS NOT DISTINCT (company_id, hostname, name)
 
 ) TABLESPACE {pyAppPgTablesTS};
 COMMENT ON TABLE escpos_printer IS 

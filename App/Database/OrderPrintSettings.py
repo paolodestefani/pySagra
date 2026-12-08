@@ -68,7 +68,9 @@ WHERE
 
 
 def copy_order_print_settings(from_host: str, to_host: str) -> None:
-    "Copy all settings from / to the provided host names"
+    """Copy all settings from / to the provided host names. An ESC/POS printer of the
+    source computer becomes the printer with the same name of the destination one,
+    if it has it; otherwise, and for printers without computer, it stays the same"""
     script = t"""
 INSERT INTO order_print_settings(
 	company_id,
@@ -84,21 +86,26 @@ INSERT INTO order_print_settings(
 	escpos_printer
 )
 SELECT
-	company_id,
+	o.company_id,
 	{to_host},
-	print_type,
-	department_id,
-	print_copy,
-	print_method,
-	number_of_copies,
-	driver_report,
-	driver_printer,
-	escpos_report,
-	escpos_printer
-FROM order_print_settings
-WHERE company_id = system.pa_current_company()
-	AND hostname = {from_host}
-ORDER BY order_print_settings_id;"""
+	o.print_type,
+	o.department_id,
+	o.print_copy,
+	o.print_method,
+	o.number_of_copies,
+	o.driver_report,
+	o.driver_printer,
+	o.escpos_report,
+	coalesce(t.escpos_printer_id, o.escpos_printer)
+FROM order_print_settings o
+LEFT JOIN escpos_printer s ON s.escpos_printer_id = o.escpos_printer
+LEFT JOIN escpos_printer t ON t.company_id = s.company_id
+	AND t.hostname = {to_host}
+	AND t.name = s.name
+	AND s.hostname IS NOT NULL
+WHERE o.company_id = system.pa_current_company()
+	AND o.hostname = {from_host}
+ORDER BY o.order_print_settings_id;"""
     # Unified context managers in the recommended evaluation order
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
