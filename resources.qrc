@@ -84,7 +84,7 @@
 	<file alias="activities_order_progress">Icon/oxygen/user-away-extended.png</file>
     <file alias="activities_ordered_delivered">Icon/oxygen/document-preview.png</file>
     <file alias="activities_sales_summary">Icon/oxygen/face-smile.png</file>
-    <file alias="statistics_analysis">Icon/oxygen/view-statistics.png</file>
+    <file alias="statistics_analysis">Icon/oxygen/office-chart-pie.png</file>
     <file alias="statistics_statistic">Icon/oxygen/view-statistics.png</file>
     <file alias="tools_tool">Icon/oxygen/applications-development.png</file>
     <file alias="help_content">Icon/oxygen/help-contents.png</file>
