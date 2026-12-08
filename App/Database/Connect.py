@@ -91,6 +91,7 @@ class AppConnection():
                                          user=par['db_user'],
                                          password=par['db_password'],
                                          autocommit=True,
+                                         connect_timeout=10,  # seconds
                                          application_name=APPNAME)
         except psycopg.OperationalError as er:
             msg = str(er) # avoid loggin max recursion error
