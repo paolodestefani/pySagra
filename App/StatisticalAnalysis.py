@@ -105,11 +105,11 @@ class sam(IntEnum):
 
 # grouping levels
 class lvl(StrEnum):
-    EVENT           = 'E'
-    DAY             = 'G'
-    DAY_PART        = 'P'
-    DEPARTMENT      = 'R'
-    ITEM            = 'A'
+    EVENT           = 'E' # E
+    DAY             = 'D' # G
+    DAY_PART        = 'P' # P
+    DEPARTMENT      = 'R' # R
+    ITEM            = 'I' # A
 
 DEFAULT_LEVELS = [lvl.EVENT, lvl.DAY, lvl.DAY_PART, lvl.DEPARTMENT, lvl.ITEM]
 
@@ -241,7 +241,7 @@ class StatisticalAnalysisModel(QAbstractItemModel):
                 if col == sam.PERCENT:
                     value = 1 if self.analysis == ant.CONSUMPTION else 2
                     group = cast(TreeItem, item.parent()).itemData[value]
-                    return (item.itemData[value] * 100 / group).quantize(Decimal('0.1')) if group else None
+                    return (item.itemData[value] * 100 / group).quantize(Decimal('0.01')) if group else None
                 if col == sam.DESCRIPTION and role == Qt.ItemDataRole.EditRole:
                     return item.itemData[3]   # natural order of the level
                 return item.itemData[col]
@@ -297,7 +297,7 @@ class StatisticalAnalysisForm(QWidget):
         view.setItemDelegate(GenericDelegate(self))
         view.setItemDelegateForColumn(sam.QUANTITY, QuantityDelegate(self))
         view.setItemDelegateForColumn(sam.AMOUNT, AmountDelegate(self))
-        view.setItemDelegateForColumn(sam.PERCENT, DecimalDelegate(self, 1))
+        view.setItemDelegateForColumn(sam.PERCENT, DecimalDelegate(self, 2))
         view.setSortingEnabled(True)
         view.sortByColumn(sam.DESCRIPTION, Qt.SortOrder.AscendingOrder)
         # the description is indented by the levels: twice the default width
