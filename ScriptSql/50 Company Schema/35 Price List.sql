@@ -67,7 +67,9 @@ CREATE TABLE price_list (
     CONSTRAINT price_list_company_fk 
         FOREIGN KEY (company_id)
         REFERENCES system.company (company_id) 
-        MATCH SIMPLE ON UPDATE NO ACTION ON DELETE CASCADE
+        MATCH SIMPLE ON UPDATE NO ACTION ON DELETE CASCADE,
+    CONSTRAINT price_list_description_unique 
+        UNIQUE (company_id, description)
 		
 ) TABLESPACE {pyAppPgTablesTS};
 COMMENT ON TABLE price_list IS 

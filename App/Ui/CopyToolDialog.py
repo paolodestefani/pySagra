@@ -88,15 +88,10 @@ class Ui_CopyToolDialog(object):
 
         self.gridLayout.addWidget(self.checkBoxItem, 1, 1, 1, 1)
 
-        self.checkBoxInventory = QCheckBox(self.groupBoxDelete)
-        self.checkBoxInventory.setObjectName(u"checkBoxInventory")
-
-        self.gridLayout.addWidget(self.checkBoxInventory, 2, 1, 1, 1)
-
         self.checkBoxPriceList = QCheckBox(self.groupBoxDelete)
         self.checkBoxPriceList.setObjectName(u"checkBoxPriceList")
 
-        self.gridLayout.addWidget(self.checkBoxPriceList, 3, 1, 1, 1)
+        self.gridLayout.addWidget(self.checkBoxPriceList, 2, 1, 1, 1)
 
         self.checkBoxDepartment = QCheckBox(self.groupBoxDelete)
         self.checkBoxDepartment.setObjectName(u"checkBoxDepartment")
@@ -113,10 +108,20 @@ class Ui_CopyToolDialog(object):
 
         self.gridLayout.addWidget(self.checkBoxTable, 1, 0, 1, 1)
 
+        self.checkBoxEscposPrinter = QCheckBox(self.groupBoxDelete)
+        self.checkBoxEscposPrinter.setObjectName(u"checkBoxEscposPrinter")
+
+        self.gridLayout.addWidget(self.checkBoxEscposPrinter, 2, 0, 1, 1)
+
+        self.checkBoxPrintSettings = QCheckBox(self.groupBoxDelete)
+        self.checkBoxPrintSettings.setObjectName(u"checkBoxPrintSettings")
+
+        self.gridLayout.addWidget(self.checkBoxPrintSettings, 3, 0, 1, 1)
+
         self.checkBoxSettings = QCheckBox(self.groupBoxDelete)
         self.checkBoxSettings.setObjectName(u"checkBoxSettings")
 
-        self.gridLayout.addWidget(self.checkBoxSettings, 2, 0, 1, 1)
+        self.gridLayout.addWidget(self.checkBoxSettings, 3, 1, 1, 1)
 
 
         self.verticalLayout_2.addLayout(self.gridLayout)
@@ -145,11 +150,12 @@ class Ui_CopyToolDialog(object):
 
         QWidget.setTabOrder(self.comboBoxCompany, self.checkBoxCashDesk)
         QWidget.setTabOrder(self.checkBoxCashDesk, self.checkBoxTable)
-        QWidget.setTabOrder(self.checkBoxTable, self.checkBoxSettings)
-        QWidget.setTabOrder(self.checkBoxSettings, self.checkBoxDepartment)
+        QWidget.setTabOrder(self.checkBoxTable, self.checkBoxEscposPrinter)
+        QWidget.setTabOrder(self.checkBoxEscposPrinter, self.checkBoxPrintSettings)
+        QWidget.setTabOrder(self.checkBoxPrintSettings, self.checkBoxDepartment)
         QWidget.setTabOrder(self.checkBoxDepartment, self.checkBoxItem)
-        QWidget.setTabOrder(self.checkBoxItem, self.checkBoxInventory)
-        QWidget.setTabOrder(self.checkBoxInventory, self.checkBoxPriceList)
+        QWidget.setTabOrder(self.checkBoxItem, self.checkBoxPriceList)
+        QWidget.setTabOrder(self.checkBoxPriceList, self.checkBoxSettings)
 
         self.retranslateUi(CopyToolDialog)
         self.buttonBox.accepted.connect(CopyToolDialog.accept)
@@ -166,11 +172,12 @@ class Ui_CopyToolDialog(object):
         self.labelWarning.setText(QCoreApplication.translate("CopyToolDialog", u"Copy text", None))
         self.groupBoxDelete.setTitle(QCoreApplication.translate("CopyToolDialog", u"What to copy", None))
         self.checkBoxItem.setText(QCoreApplication.translate("CopyToolDialog", u"Items", None))
-        self.checkBoxInventory.setText(QCoreApplication.translate("CopyToolDialog", u"Inventory", None))
         self.checkBoxPriceList.setText(QCoreApplication.translate("CopyToolDialog", u"Price lists", None))
         self.checkBoxDepartment.setText(QCoreApplication.translate("CopyToolDialog", u"Departments", None))
         self.checkBoxCashDesk.setText(QCoreApplication.translate("CopyToolDialog", u"Cash desks", None))
         self.checkBoxTable.setText(QCoreApplication.translate("CopyToolDialog", u"Tables", None))
+        self.checkBoxEscposPrinter.setText(QCoreApplication.translate("CopyToolDialog", u"ESC/POS printers", None))
+        self.checkBoxPrintSettings.setText(QCoreApplication.translate("CopyToolDialog", u"Order print settings", None))
         self.checkBoxSettings.setText(QCoreApplication.translate("CopyToolDialog", u"Settings", None))
     # retranslateUi
 

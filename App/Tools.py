@@ -59,7 +59,11 @@ from App.Database.Tool import delete_all_cash_desks
 from App.Database.Tool import copy_cash_desk
 from App.Database.Tool import copy_table
 from App.Database.Tool import copy_department
+from App.Database.Tool import copy_escpos_printer
+from App.Database.Tool import copy_print_settings
 from App.Database.Tool import copy_item
+from App.Database.Tool import copy_price_list
+from App.Database.Tool import copy_settings
 
 from App.Database.Company import company_list
 from App.Ui.EventToolDialog import Ui_EventToolDialog
@@ -302,11 +306,16 @@ class CopyToolDialog(QDialog):
         "Proceed with the selected utility"
         # selected company id
         company_id = self.ui.comboBoxCompany.currentData()
-        # departments before items: copied items look for them by description
+        # departments and printers before print settings, departments before items and items before
+        # price lists: the copies look for them by description, or by computer and name for the printers
         copies = [(self.ui.checkBoxCashDesk, copy_cash_desk),
                   (self.ui.checkBoxTable, copy_table),
                   (self.ui.checkBoxDepartment, copy_department),
-                  (self.ui.checkBoxItem, copy_item)]
+                  (self.ui.checkBoxEscposPrinter, copy_escpos_printer),
+                  (self.ui.checkBoxPrintSettings, copy_print_settings),
+                  (self.ui.checkBoxItem, copy_item),
+                  (self.ui.checkBoxPriceList, copy_price_list),
+                  (self.ui.checkBoxSettings, copy_settings)]
         selected = [func for check, func in copies if check.isChecked()]
         if company_id is None or not selected:
             QMessageBox.information(self,

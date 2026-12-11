@@ -103,13 +103,6 @@
              </widget>
             </item>
             <item row="2" column="1">
-             <widget class="QCheckBox" name="checkBoxInventory">
-              <property name="text">
-               <string>Inventory</string>
-              </property>
-             </widget>
-            </item>
-            <item row="3" column="1">
              <widget class="QCheckBox" name="checkBoxPriceList">
               <property name="text">
                <string>Price lists</string>
@@ -138,6 +131,20 @@
              </widget>
             </item>
             <item row="2" column="0">
+             <widget class="QCheckBox" name="checkBoxEscposPrinter">
+              <property name="text">
+               <string>ESC/POS printers</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="0">
+             <widget class="QCheckBox" name="checkBoxPrintSettings">
+              <property name="text">
+               <string>Order print settings</string>
+              </property>
+             </widget>
+            </item>
+            <item row="3" column="1">
              <widget class="QCheckBox" name="checkBoxSettings">
               <property name="text">
                <string>Settings</string>
@@ -185,11 +192,12 @@
   <tabstop>comboBoxCompany</tabstop>
   <tabstop>checkBoxCashDesk</tabstop>
   <tabstop>checkBoxTable</tabstop>
-  <tabstop>checkBoxSettings</tabstop>
+  <tabstop>checkBoxEscposPrinter</tabstop>
+  <tabstop>checkBoxPrintSettings</tabstop>
   <tabstop>checkBoxDepartment</tabstop>
   <tabstop>checkBoxItem</tabstop>
-  <tabstop>checkBoxInventory</tabstop>
   <tabstop>checkBoxPriceList</tabstop>
+  <tabstop>checkBoxSettings</tabstop>
  </tabstops>
  <resources/>
  <connections>
