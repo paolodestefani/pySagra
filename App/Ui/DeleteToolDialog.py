@@ -24,7 +24,7 @@ class Ui_DeleteToolDialog(object):
     def setupUi(self, DeleteToolDialog):
         if not DeleteToolDialog.objectName():
             DeleteToolDialog.setObjectName(u"DeleteToolDialog")
-        DeleteToolDialog.resize(512, 348)
+        DeleteToolDialog.resize(576, 384)
         self.verticalLayout_5 = QVBoxLayout(DeleteToolDialog)
         self.verticalLayout_5.setObjectName(u"verticalLayout_5")
         self.horizontalLayout = QHBoxLayout()
@@ -36,9 +36,9 @@ class Ui_DeleteToolDialog(object):
 
         self.verticalLayout_4.addWidget(self.labelIcon)
 
-        self.verticalSpacer = QSpacerItem(20, 29, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.spacer_2 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.verticalLayout_4.addItem(self.verticalSpacer)
+        self.verticalLayout_4.addItem(self.spacer_2)
 
 
         self.horizontalLayout.addLayout(self.verticalLayout_4)
@@ -123,9 +123,9 @@ class Ui_DeleteToolDialog(object):
 
         self.verticalLayout_5.addLayout(self.horizontalLayout)
 
-        self.verticalSpacer_2 = QSpacerItem(20, 84, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.spacer = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.verticalLayout_5.addItem(self.verticalSpacer_2)
+        self.verticalLayout_5.addItem(self.spacer)
 
         self.buttonBox = QDialogButtonBox(DeleteToolDialog)
         self.buttonBox.setObjectName(u"buttonBox")

@@ -24,7 +24,7 @@ class Ui_CopyToolDialog(object):
     def setupUi(self, CopyToolDialog):
         if not CopyToolDialog.objectName():
             CopyToolDialog.setObjectName(u"CopyToolDialog")
-        CopyToolDialog.resize(512, 360)
+        CopyToolDialog.resize(576, 400)
         self.verticalLayout_6 = QVBoxLayout(CopyToolDialog)
         self.verticalLayout_6.setObjectName(u"verticalLayout_6")
         self.horizontalLayout = QHBoxLayout()
@@ -36,9 +36,9 @@ class Ui_CopyToolDialog(object):
 
         self.verticalLayout_5.addWidget(self.labelIcon)
 
-        self.verticalSpacer = QSpacerItem(20, 29, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.spacer_2 = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.verticalLayout_5.addItem(self.verticalSpacer)
+        self.verticalLayout_5.addItem(self.spacer_2)
 
 
         self.horizontalLayout.addLayout(self.verticalLayout_5)
@@ -136,9 +136,9 @@ class Ui_CopyToolDialog(object):
 
         self.verticalLayout_6.addLayout(self.horizontalLayout)
 
-        self.verticalSpacer_2 = QSpacerItem(20, 28, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.spacer = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.verticalLayout_6.addItem(self.verticalSpacer_2)
+        self.verticalLayout_6.addItem(self.spacer)
 
         self.buttonBox = QDialogButtonBox(CopyToolDialog)
         self.buttonBox.setObjectName(u"buttonBox")

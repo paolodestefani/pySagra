@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>512</width>
-    <height>348</height>
+    <width>576</width>
+    <height>384</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -104,17 +104,7 @@
     </layout>
    </item>
    <item>
-    <spacer name="verticalSpacer">
-     <property name="orientation">
-      <enum>Qt::Orientation::Vertical</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>20</width>
-       <height>32</height>
-      </size>
-     </property>
-    </spacer>
+    <spacer name="spacer"/>
    </item>
    <item>
     <widget class="QDialogButtonBox" name="buttonBox">

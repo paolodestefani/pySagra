@@ -23,7 +23,7 @@ class Ui_EventToolDialog(object):
     def setupUi(self, EventToolDialog):
         if not EventToolDialog.objectName():
             EventToolDialog.setObjectName(u"EventToolDialog")
-        EventToolDialog.resize(512, 348)
+        EventToolDialog.resize(576, 384)
         self.verticalLayout_6 = QVBoxLayout(EventToolDialog)
         self.verticalLayout_6.setObjectName(u"verticalLayout_6")
         self.horizontalLayout = QHBoxLayout()
@@ -95,9 +95,9 @@ class Ui_EventToolDialog(object):
 
         self.verticalLayout_6.addLayout(self.horizontalLayout)
 
-        self.verticalSpacer = QSpacerItem(20, 32, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.spacer = QSpacerItem(0, 0, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.verticalLayout_6.addItem(self.verticalSpacer)
+        self.verticalLayout_6.addItem(self.spacer)
 
         self.buttonBox = QDialogButtonBox(EventToolDialog)
         self.buttonBox.setObjectName(u"buttonBox")

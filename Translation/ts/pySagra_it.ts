@@ -1501,57 +1501,62 @@ Proseguire ugualmente ?</translation>
         <translation>Icona</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="48"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="38"/>
         <source>Copy from company</source>
         <translation>Copia dall&apos;azienda</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="69"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="59"/>
         <source>Warning</source>
         <translation>Avviso</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="80"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="70"/>
         <source>Copy text</source>
         <translation>Copia testo</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="93"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="83"/>
         <source>What to copy</source>
         <translation>Cosa copiare</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="101"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="91"/>
         <source>Items</source>
         <translation>Articoli</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="108"/>
-        <source>Inventory</source>
-        <translation>Inventario</translation>
-    </message>
-    <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="115"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="98"/>
         <source>Price lists</source>
         <translation>Listini</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="122"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="105"/>
         <source>Departments</source>
         <translation>Reparti</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="129"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="112"/>
         <source>Cash desks</source>
         <translation>Casse</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="136"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="119"/>
         <source>Tables</source>
         <translation>Tavoli</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/CopyToolDialog.ui" line="143"/>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="126"/>
+        <source>ESC/POS printers</source>
+        <translation>Stampanti ESC/POS</translation>
+    </message>
+    <message>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="133"/>
+        <source>Order print settings</source>
+        <translation>Impostazione stampa ordini</translation>
+    </message>
+    <message>
+        <location filename="../../App/Ui/CopyToolDialog.ui" line="140"/>
         <source>Settings</source>
         <translation>Impostazioni</translation>
     </message>
@@ -1590,57 +1595,57 @@ Proseguire ugualmente ?</translation>
         <translation>Icona</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="53"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="43"/>
         <source>Warning</source>
         <translation>Avvertenza</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="64"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="54"/>
         <source>Delete text</source>
         <translation>Cancella testo</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="77"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="67"/>
         <source>What to delete</source>
         <translation>Cosa cancellare</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="85"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="75"/>
         <source>Orders</source>
         <translation>Ordini</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="92"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="82"/>
         <source>Items</source>
         <translation>Articoli</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="99"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="89"/>
         <source>Tables</source>
         <translation>Tavoli</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="106"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="96"/>
         <source>Cash desks</source>
         <translation>Casse</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="113"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="103"/>
         <source>Inventory</source>
         <translation>Inventario</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="134"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="124"/>
         <source>Events</source>
         <translation>Eventi</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="120"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="110"/>
         <source>Departments</source>
         <translation>Reparti</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/DeleteToolDialog.ui" line="127"/>
+        <location filename="../../App/Ui/DeleteToolDialog.ui" line="117"/>
         <source>Price lists</source>
         <translation>Listini</translation>
     </message>
@@ -2982,9 +2987,9 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/System/User.py" line="248"/>
         <location filename="../../App/System/User.py" line="255"/>
         <location filename="../../App/System/User.py" line="341"/>
-        <location filename="../../App/Tools.py" line="85"/>
-        <location filename="../../App/Tools.py" line="108"/>
-        <location filename="../../App/Tools.py" line="126"/>
+        <location filename="../../App/Tools.py" line="89"/>
+        <location filename="../../App/Tools.py" line="112"/>
+        <location filename="../../App/Tools.py" line="130"/>
         <location filename="../../App/UpdateWOS.py" line="77"/>
         <location filename="../../App/UpdateWOS.py" line="114"/>
         <location filename="../../App/UpdateWOS.py" line="123"/>
@@ -3035,12 +3040,12 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/System/User.py" line="280"/>
         <location filename="../../App/System/User.py" line="368"/>
         <location filename="../../App/System/User.py" line="443"/>
-        <location filename="../../App/Tools.py" line="90"/>
-        <location filename="../../App/Tools.py" line="216"/>
-        <location filename="../../App/Tools.py" line="254"/>
-        <location filename="../../App/Tools.py" line="273"/>
-        <location filename="../../App/Tools.py" line="313"/>
-        <location filename="../../App/Tools.py" line="331"/>
+        <location filename="../../App/Tools.py" line="94"/>
+        <location filename="../../App/Tools.py" line="220"/>
+        <location filename="../../App/Tools.py" line="258"/>
+        <location filename="../../App/Tools.py" line="277"/>
+        <location filename="../../App/Tools.py" line="322"/>
+        <location filename="../../App/Tools.py" line="340"/>
         <location filename="../../App/UpdateWOS.py" line="163"/>
         <location filename="../../App/Widget/Dialog.py" line="411"/>
         <location filename="../../App/Widget/Dialog.py" line="446"/>
@@ -3105,8 +3110,8 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/System/Scripting.py" line="305"/>
         <location filename="../../App/System/Toolbar.py" line="246"/>
         <location filename="../../App/System/User.py" line="287"/>
-        <location filename="../../App/Tools.py" line="258"/>
-        <location filename="../../App/Tools.py" line="317"/>
+        <location filename="../../App/Tools.py" line="262"/>
+        <location filename="../../App/Tools.py" line="326"/>
         <location filename="../../App/Widget/Dialog.py" line="467"/>
         <location filename="../../App/Widget/Dialog.py" line="864"/>
         <location filename="../../App/Widget/Dialog.py" line="1139"/>
@@ -8455,169 +8460,169 @@ Devo procedere comunque?</translation>
 <context>
     <name>Tools</name>
     <message>
-        <location filename="../../App/Tools.py" line="86"/>
-        <location filename="../../App/Tools.py" line="109"/>
-        <location filename="../../App/Tools.py" line="127"/>
+        <location filename="../../App/Tools.py" line="90"/>
+        <location filename="../../App/Tools.py" line="113"/>
+        <location filename="../../App/Tools.py" line="131"/>
         <source>No access right to this function</source>
         <translation>Nessun diritto di accesso a questa funzione</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="91"/>
+        <location filename="../../App/Tools.py" line="95"/>
         <source>No event available</source>
         <translation>Nessun evento disponibile</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="145"/>
+        <location filename="../../App/Tools.py" line="149"/>
         <source>Delete Orders</source>
         <translation>Cancellazione ordini</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="146"/>
+        <location filename="../../App/Tools.py" line="150"/>
         <source>Inventory rebuild</source>
         <translation>Ricostruzione dell&apos;inventario</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="147"/>
+        <location filename="../../App/Tools.py" line="151"/>
         <source>Ordered delivered rebuild</source>
         <translation>Ricostruzione dell&apos;Ordinato Consegnato</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="148"/>
+        <location filename="../../App/Tools.py" line="152"/>
         <source>Numbering Rebuild</source>
         <translation>Ricostruzione delle numerazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="149"/>
+        <location filename="../../App/Tools.py" line="153"/>
         <source>Mark Orders as Processed</source>
         <translation>Imposta gli ordini come evasi</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="161"/>
-        <location filename="../../App/Tools.py" line="233"/>
+        <location filename="../../App/Tools.py" line="165"/>
+        <location filename="../../App/Tools.py" line="237"/>
         <source>Warning</source>
         <translation>Avvertenza</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="162"/>
+        <location filename="../../App/Tools.py" line="166"/>
         <source>This tool function delete ALL orders of the selected event. It&apos;s not possible to undo this operation.</source>
         <translation>Questa utility cancella TUTTI gli ordini dell&apos;evento selezionato. Non è possibile ripristinare questa operazione.</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="165"/>
-        <location filename="../../App/Tools.py" line="170"/>
-        <location filename="../../App/Tools.py" line="173"/>
-        <location filename="../../App/Tools.py" line="176"/>
+        <location filename="../../App/Tools.py" line="169"/>
+        <location filename="../../App/Tools.py" line="174"/>
+        <location filename="../../App/Tools.py" line="177"/>
+        <location filename="../../App/Tools.py" line="180"/>
         <source>Information</source>
         <translation>Informazione</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="166"/>
+        <location filename="../../App/Tools.py" line="170"/>
         <source>This tool function rebuild stock unload from orders of the selected event. Use this when changed item state/flags or when manually altered orders.</source>
         <translation>Questa funzione ricalcola lo scarico di magazzino a partire dagli ordini dell&apos;evento selezionato. Da utilizzare in caso di modifica dello stato o dei flag di un articolo, oppure in seguito a una modifica manuale degli ordini.</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="171"/>
+        <location filename="../../App/Tools.py" line="175"/>
         <source>This tool function rebuild the ordered and delivered quantities from orders of the selected event.</source>
         <translation>Questa strumento ricostruisce le quantità ordinate e consegnate a partire dagli ordini dell&apos;evento selezionato.</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="174"/>
+        <location filename="../../App/Tools.py" line="178"/>
         <source>This utility function rebuild numbering from orders of the selected event.</source>
         <translation>Questa funzione di utilità ricostruisce la numerazione a partire dagli ordini dell&apos;evento selezionato.</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="177"/>
+        <location filename="../../App/Tools.py" line="181"/>
         <source>This utility function mark all orders as processed at the order date</source>
         <translation>Questa funzione di utilità contrassegna tutti gli ordini come evasi alla data dell&apos;ordine</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="191"/>
+        <location filename="../../App/Tools.py" line="195"/>
         <source>Are you sure you want to delete all orders of event
 &apos;{}&apos; ?</source>
         <translation>Sei sicuro di voler cancellare tutti gli ordini dell&apos;evento
 &apos;{}&apos; ?</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="194"/>
+        <location filename="../../App/Tools.py" line="198"/>
         <source>Are you sure you want to procede with inventory rebuild for event
 &apos;{}&apos; ?</source>
         <translation>Sei sicuro di voler procedere con la ricostruzione dell&apos;inventario per l&apos;evento
 &apos;{}&apos;?</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="197"/>
+        <location filename="../../App/Tools.py" line="201"/>
         <source>Are you sure you want to procede with ordered delivered rebuild for event
 &apos;{}&apos; ?</source>
         <translation>Sei sicuro di voler procedere con la ricostruzione dell&apos;ordinato consegnato per l&apos;evento
 &apos;{}&apos;?</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="200"/>
+        <location filename="../../App/Tools.py" line="204"/>
         <source>Are you sure you want to procede with rebuild number sequence for event
 &apos;{}&apos; ?</source>
         <translation>Sei sicuro di voler procedere con la ricostruzione della sequenza numerica per l&apos;evento
 &apos;{}&apos;?</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="203"/>
+        <location filename="../../App/Tools.py" line="207"/>
         <source>Are you sure you want to mark all orders as processed for event
 &apos;{}&apos; ?</source>
         <translation>Sei sicuro di voler contrassegnare tutti gli ordini come evasi per l&apos;evento
 &apos;{}&apos;?</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="212"/>
+        <location filename="../../App/Tools.py" line="216"/>
         <source>Execute event tool</source>
         <translation>Esecuzione dello strumento</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="217"/>
-        <location filename="../../App/Tools.py" line="274"/>
-        <location filename="../../App/Tools.py" line="332"/>
+        <location filename="../../App/Tools.py" line="221"/>
+        <location filename="../../App/Tools.py" line="278"/>
+        <location filename="../../App/Tools.py" line="341"/>
         <source>Operation completed successfully</source>
         <translation>Operazione completata correttamente</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="234"/>
+        <location filename="../../App/Tools.py" line="238"/>
         <source>This utility deletes ALL the data from the selected objects of the current company. It&apos;s not possible to undo this operation. Use with caution!
 You can recover data only from a backup copy of the database.</source>
         <translation>Questa utility elimina TUTTI i dati dagli oggetti selezionati dell&apos;azienda corrente. Non è possibile annullare questa operazione. Usare con cautela!
 È possibile recuperare i dati solo da una copia di backup del database.</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="255"/>
+        <location filename="../../App/Tools.py" line="259"/>
         <source>Select the objects to delete</source>
         <translation>Selezionare gli elementi da eliminare</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="259"/>
+        <location filename="../../App/Tools.py" line="263"/>
         <source>Are you sure you want to delete all the records of the selected objects from the current company ?</source>
         <translation>Sei sicuro di voler eliminare tutti i record degli oggetti selezionati dall&apos;azienda corrente?</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="267"/>
+        <location filename="../../App/Tools.py" line="271"/>
         <source>Delete tool</source>
         <translation>Strumento di cancellazione</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="294"/>
+        <location filename="../../App/Tools.py" line="298"/>
         <source>This utility append ALL the records from the selected objects of the selected company to the current company. It&apos;s not possible to undo this operation. Use with caution!
 You can recover data only from a backup copy of the database.</source>
         <translation>Questa utility aggiunge TUTTI i record degli oggetti selezionati dell&apos;azienda selezionata all&apos;azienda corrente. Non è possibile annullare questa operazione. Usare con cautela!
 È possibile recuperare i dati solo da una copia di backup del database.</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="314"/>
+        <location filename="../../App/Tools.py" line="323"/>
         <source>Select the company and the objects to copy</source>
         <translation>Selezionare l&apos;azienda e gli oggetti da copiare</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="318"/>
+        <location filename="../../App/Tools.py" line="327"/>
         <source>Are you sure you want to copy all the records of the selected objects of the selected company to the current company ?</source>
         <translation>Sei sicuro di voler copiare tutti i record degli oggetti selezionati dell&apos;azienda selezionata nell&apos;azienda corrente?</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="325"/>
+        <location filename="../../App/Tools.py" line="334"/>
         <source>Copy tool</source>
         <translation>Strumento di copia</translation>
     </message>
@@ -8883,27 +8888,27 @@ You can recover data only from a backup copy of the database.</source>
 <context>
     <name>Utility</name>
     <message>
-        <location filename="../../App/Tools.py" line="190"/>
+        <location filename="../../App/Tools.py" line="194"/>
         <source>Delete Orders</source>
         <translation>Cancellazione ordini</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="196"/>
+        <location filename="../../App/Tools.py" line="200"/>
         <source>Ordered delivered rebuild</source>
         <translation>Ricostruzione dell&apos;Ordinato Consegnato</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="199"/>
+        <location filename="../../App/Tools.py" line="203"/>
         <source>Numbering Rebuild</source>
         <translation>Ricostruzione delle numerazioni</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="202"/>
+        <location filename="../../App/Tools.py" line="206"/>
         <source>Mark Orders as Processed</source>
         <translation>Imposta gli ordini come evasi</translation>
     </message>
     <message>
-        <location filename="../../App/Tools.py" line="193"/>
+        <location filename="../../App/Tools.py" line="197"/>
         <source>Inventory Rebuild</source>
         <translation>Ricostruzione inventario</translation>
     </message>
