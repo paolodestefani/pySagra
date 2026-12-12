@@ -500,7 +500,20 @@
         "report_id": null,
         "row_count_limit": null,
         "is_system_object": false,
-        "settings": []
+        "settings": [
+            {
+                "column_number": null,
+                "sorting": null,
+                "is_visible": null,
+                "size": null,
+                "element_type": "S",
+                "layout_row": 0,
+                "field_name": "hostname",
+                "negate_state": null,
+                "operator_sql": "ASC",
+                "widget_value": "None"
+            }
+        ]
     },
     {
         "type": "S",
