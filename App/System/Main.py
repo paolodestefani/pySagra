@@ -43,6 +43,7 @@ from psycopg import __version__ as psycopg_version
 # PySide6
 from PySide6 import __version__ as pyside6_version
 from PySide6.QtCore import QLocale
+from PySide6.QtCore import Qt
 from PySide6.QtCore import qVersion
 from PySide6.QtGui import QIcon
 from PySide6.QtNetwork import QHostInfo
@@ -128,6 +129,9 @@ def run() -> None:
     # start PySide6 Application
     logger.info('Setting up QApplication')
     app = QApplication(sys.argv)
+    # macOS menus without icons, as most native applications; the toolbar keeps them
+    if sys.platform == 'darwin':
+        app.setAttribute(Qt.ApplicationAttribute.AA_DontShowIconsInMenus)
     # host name
     session['hostname'] = QHostInfo.localHostName()
     logger.info('Computer hostname has been set to %s', session['hostname'])
