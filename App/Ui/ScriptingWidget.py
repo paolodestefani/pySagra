@@ -253,9 +253,9 @@ class Ui_ScriptingWidget(object):
         self.groupBox_7.setTitle(QCoreApplication.translate("ScriptingWidget", u"Note", None))
         self.checkBoxSystem.setText(QCoreApplication.translate("ScriptingWidget", u"System", None))
         self.label_5.setText(QCoreApplication.translate("ScriptingWidget", u"Font", None))
-        self.pushButtonDownload.setText(QCoreApplication.translate("ScriptingWidget", u"Download ...", None))
-        self.pushButtonUpload.setText(QCoreApplication.translate("ScriptingWidget", u"Upload ...", None))
+        self.pushButtonDownload.setText(QCoreApplication.translate("ScriptingWidget", u"Download...", None))
+        self.pushButtonUpload.setText(QCoreApplication.translate("ScriptingWidget", u"Upload...", None))
         self.pushButtonDownloadAll.setText(QCoreApplication.translate("ScriptingWidget", u"Download all scripts...", None))
-        self.pushButtonUploadAll.setText(QCoreApplication.translate("ScriptingWidget", u"Upload all scripts ...", None))
+        self.pushButtonUploadAll.setText(QCoreApplication.translate("ScriptingWidget", u"Upload all scripts...", None))
     # retranslateUi
 

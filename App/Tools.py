@@ -146,11 +146,11 @@ class EventToolDialog(QDialog):
         addHelpAction(self, "help/event_tool_dialog.html")
         self.setWindowTitle(title)
         self.ui.labelIcon.setPixmap(icon.pixmap(128))
-        for i, u in ((0, _tr('Tools', 'Delete Orders')),
+        for i, u in ((0, _tr('Tools', 'Delete orders')),
                      (1, _tr('Tools', 'Inventory rebuild')),
                      (2, _tr('Tools', 'Ordered delivered rebuild')),
-                     (3, _tr('Tools', 'Numbering Rebuild')),
-                     (4, _tr('Tools', 'Mark Orders as Processed'))):
+                     (3, _tr('Tools', 'Numbering rebuild')),
+                     (4, _tr('Tools', 'Mark orders as processed'))):
             self.ui.comboBoxUtility.addItem(u, i)
         for i, d in event_lookup():
             self.ui.comboBoxEvent.addItem(d, i)
@@ -163,23 +163,23 @@ class EventToolDialog(QDialog):
         "Update warning text according to selected utility"
         texts = {
             0: (_tr('Tools', 'Warning'),
-                _tr('Tools', "This tool function delete ALL "
+                _tr('Tools', "This tool deletes ALL the "
                                "orders of the selected event. It's not possible "
                                "to undo this operation.")),
             1: (_tr('Tools', 'Information'),
-                _tr('Tools', "This tool function rebuild stock "
-                               "unload from orders of the selected event. Use "
-                               "this when changed item state/flags "
-                               "or when manually altered orders.")),
+                _tr('Tools', "This tool rebuilds the stock "
+                               "unload from the orders of the selected event. Use "
+                               "it after changing item states/flags "
+                               "or after manually editing orders.")),
             2: (_tr('Tools', 'Information'),
-                _tr('Tools', "This tool function rebuild the ordered and "
-                               "delivered quantities from orders of the selected event.")),
+                _tr('Tools', "This tool rebuilds the ordered and "
+                               "delivered quantities from the orders of the selected event.")),
             3: (_tr('Tools', 'Information'),
-                _tr('Tools', "This utility function rebuild "
-                               "numbering from orders of the selected event.")),
+                _tr('Tools', "This tool rebuilds the "
+                               "numbering from the orders of the selected event.")),
             4: (_tr('Tools', 'Information'),
-                _tr('Tools', "This utility function mark all "
-                               "orders as processed at the order date"))}
+                _tr('Tools', "This tool marks all the "
+                               "orders as processed at the order date."))}
         title, text = texts.get(self.ui.comboBoxUtility.currentData(), ('', ''))
         self.ui.groupBoxWarning.setTitle(title)
         self.ui.labelWarning.setText(text)
@@ -191,21 +191,21 @@ class EventToolDialog(QDialog):
         eventDescription = self.ui.comboBoxEvent.currentText()
         utility_id = self.ui.comboBoxUtility.currentData()
         utilities = {
-            0: [delete_event_order, _tr('Utility', 'Delete Orders'), 
+            0: [delete_event_order, _tr('Utility', 'Delete orders'), 
                 _tr("Tools", "Are you sure you want to delete all orders of event\n"
-                               "'{}' ?").format(eventDescription)],
-            1: [inventory_rebuild, _tr('Utility', 'Inventory Rebuild'), 
-                _tr("Tools", "Are you sure you want to procede with inventory rebuild for event\n"
-                               "'{}' ?").format(eventDescription)],
+                               "'{}'?").format(eventDescription)],
+            1: [inventory_rebuild, _tr('Utility', 'Inventory rebuild'), 
+                _tr("Tools", "Are you sure you want to proceed with the inventory rebuild for event\n"
+                               "'{}'?").format(eventDescription)],
             2: [ordered_delivered_rebuild, _tr('Utility', 'Ordered delivered rebuild'), 
-                _tr("Tools", "Are you sure you want to procede with ordered delivered rebuild for event\n"
-                               "'{}' ?").format(eventDescription)],
-            3: [numbering_rebuild, _tr('Utility', 'Numbering Rebuild'), 
-                _tr("Tools", "Are you sure you want to procede with rebuild number sequence for event\n"
-                               "'{}' ?").format(eventDescription)],
-            4: [set_order_as_processed, _tr('Utility', 'Mark Orders as Processed'), 
+                _tr("Tools", "Are you sure you want to proceed with the ordered delivered rebuild for event\n"
+                               "'{}'?").format(eventDescription)],
+            3: [numbering_rebuild, _tr('Utility', 'Numbering rebuild'), 
+                _tr("Tools", "Are you sure you want to proceed with the numbering rebuild for event\n"
+                               "'{}'?").format(eventDescription)],
+            4: [set_order_as_processed, _tr('Utility', 'Mark orders as processed'), 
                 _tr("Tools", "Are you sure you want to mark all orders as processed for event\n"
-                               "'{}' ?").format(eventDescription)]}
+                               "'{}'?").format(eventDescription)]}
         if QMessageBox.question(self,
                                 utilities[utility_id][DESC],
                                 utilities[utility_id][MESSAGE],
@@ -261,7 +261,7 @@ class DeleteToolDialog(QDialog):
         if QMessageBox.question(self,
                                 _tr("MessageDialog","Question"),
                                 _tr("Tools", "Are you sure you want to delete all the records "
-                                    "of the selected objects from the current company ?"),
+                                    "of the selected objects from the current company?"),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                 QMessageBox.StandardButton.No  # default botton
                                 ) == QMessageBox.StandardButton.No:
@@ -296,7 +296,7 @@ class CopyToolDialog(QDialog):
             if i != session['current_company']:
                 self.ui.comboBoxCompany.addItem(d, i)
         self.ui.labelWarning.setText(_tr('Tools', 
-                                         "This utility append ALL the records from the "
+                                         "This utility appends ALL the records from the "
                                          "selected objects of the selected company to the current company. "
                                          "It's not possible to undo this operation. Use with caution!\n"
                                          "You can recover data only from a backup copy of the database."))
@@ -325,7 +325,7 @@ class CopyToolDialog(QDialog):
         if QMessageBox.question(self,
                                 _tr("MessageDialog","Question"),
                                 _tr("Tools", "Are you sure you want to copy all the records "
-                                    "of the selected objects of the selected company to the current company ?"),
+                                    "of the selected objects of the selected company to the current company?"),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                 QMessageBox.StandardButton.No  # default botton
                                 ) == QMessageBox.StandardButton.No:

@@ -7,7 +7,7 @@
     <p>Il programma viene fornito con pacchetti di installazione generati da PyInstaller in 2 versioni:</p>
     <ul>
     	<li>Per architettura x86-64 per sistema operativo <i>Windows</i>, compatibile con Windows 10 e versioni successive</li>
-    	<li>Per architettura arm-64 per sistema operativo <i>MacOS</i>, compatibile con MacOS 26 Tahoe e versioni successive</li>
+    	<li>Per architettura arm-64 per sistema operativo <i>macOS</i>, compatibile con macOS 26 Tahoe e versioni successive</li>
     </ul>
     <p>E' fornito il programma sorgente quindi &egrave; possibile far funzionare <b>pySagra</b> anche su versioni diverse sia del sistema operativo sia dei componenti software rispetto a quanto indicato sopra. Il database server utilizzato &egrave; PostgreSQL 18 ma probabilmente il programma funziona anche con versioni precedenti, comunque non testate.</p>
     <p>In ogni caso il programma è testato solo con questi componenti e sistemi operativi:</p>
@@ -17,12 +17,12 @@
     	<li><i>Psycopg</i> in versione 3.3.x</li> 
     	<li><i>python-escpos</i> in versione 3.1</li>
     	<li><i>Windows</i> in versione 11 pro</li>
-    	<li><i>MacOS</i> in versione 26.x e 27.x</li>
+    	<li><i>macOS</i> in versione 26.x e 27.x</li>
     </ul>
     <p>Se si utilizzano i pacchetti generati da PyInstaller per installare il programma &egrave; sufficiente copiare la cartella in una qualunque posizione del file system della macchina da utilizzare. Non servono setup, basta lanciare l'applicativo con le modalit&agrave; richieste dal sistema operativo:</p>
     <ul>
     	<li>Doppio click sul file pySagra.exe in ambiente Windows</li>
-    	<li>Doppio click sulla cartella pySagra.app in ambiente MacOS</li>
+    	<li>Doppio click sulla cartella pySagra.app in ambiente macOS</li>
     </ul>
     <p>Per funzionare l'applicazione ha bisogno di accedere ad un database server PostgreSQL e ad un database applicativo di <b>pySagra</b>. Per l'installazione di PostgreSQL fare riferimento ai pacchetti di installazione e alle istruzioni disponibili in <a href="https://www.postgresql.org/">www.postgresql.org</a>, il programma pu&ograve; funzionare in ambienti misti con server di database in linux, client in windows o mac o combinazioni di questi ambienti.</p>
     <p>Vengono forniti due database applicativi del programma:</p>
@@ -44,7 +44,7 @@
     <p>Il modo pi&ugrave; semplice per installare un database &egrave; lo script fornito nella cartella <i>Dump</i>, che crea i due ruoli (se non esistono gi&agrave;), crea il database e ci carica i dati del file <i>.sql</i> scelto. Serve il client a riga di comando <i>psql</i>, che viene installato insieme a PostgreSQL; su un computer senza il server si possono installare solo gli strumenti a riga di comando di PostgreSQL. Serve inoltre la password di un superutente del server (di solito <i>postgres</i>).</p>
     <ul>
     	<li>In ambiente Windows: doppio click sul file <i>install.bat</i></li>
-    	<li>In ambiente MacOS o Linux: da un terminale nella cartella <i>Dump</i> eseguire <i>./install.sh</i></li>
+    	<li>In ambiente macOS o Linux: da un terminale nella cartella <i>Dump</i> eseguire <i>./install.sh</i></li>
     </ul>
     <p>Lo script chiede quale database installare (<i>pysagra</i> o <i>pysagra_demo</i>), il nome del nuovo database, il server, la porta ed il superutente. Se il ruolo <i>pa_login_role</i> non esiste viene chiesta anche la sua password, da annotare perch&eacute; &egrave; la <i>Password DB</i> da indicare nella procedura di login. Lo script non modifica nulla se il database esiste gi&agrave;. Tutti i dettagli sono nei file <i>INSTALL_it.txt</i> e <i>INSTALL_en.txt</i> della cartella <i>Dump</i>.</p>
     <p>Al primo accesso si pu&ograve; usare l'utente applicativo <i>sistema</i> con password <i>sistema</i>.</p>

@@ -510,7 +510,7 @@ class MainWindow(QMainWindow):
                 if QMessageBox.question(
                     self,
                     _tr("MessageDialog", "Question"),
-                    _tr("Form", "Undo changes and reload data ?"),
+                    _tr("Form", "Undo changes and reload data?"),
                     QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,
                     QMessageBox.StandardButton.No
                     ) == QMessageBox.StandardButton.No:
@@ -586,7 +586,7 @@ class MainWindow(QMainWindow):
                 self,
                 _tr('MessageDialog', "Question"),
                 _tr('MainWindow', "Warning: open tabs will "
-                    "be closed, continue anyway ?"),
+                    "be closed, continue anyway?"),
                 QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
                 QMessageBox.StandardButton.No  # default botton
                 ) == QMessageBox.StandardButton.No:
@@ -609,7 +609,7 @@ class MainWindow(QMainWindow):
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),
-            f"{msg} <b>{APPNAME}</b> ?",
+            f"{msg} <b>{APPNAME}</b>?",
             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
             QMessageBox.StandardButton.No  # default botton
             ) == QMessageBox.StandardButton.Yes:

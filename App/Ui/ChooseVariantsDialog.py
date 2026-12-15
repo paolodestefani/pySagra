@@ -101,7 +101,7 @@ class Ui_ChooseVariantsDialog(object):
     # setupUi
 
     def retranslateUi(self, ChooseVariantsDialog):
-        ChooseVariantsDialog.setWindowTitle(QCoreApplication.translate("ChooseVariantsDialog", u"Varianti", None))
+        ChooseVariantsDialog.setWindowTitle(QCoreApplication.translate("ChooseVariantsDialog", u"Variants", None))
         self.label.setText(QCoreApplication.translate("ChooseVariantsDialog", u"+", None))
         self.label_2.setText(QCoreApplication.translate("ChooseVariantsDialog", u"Quantity", None))
     # retranslateUi

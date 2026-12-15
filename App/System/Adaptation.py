@@ -137,7 +137,7 @@ class AdaptationsDialog(QDialog):
                         overwrite = QMessageBox.question(
                             self,
                             _tr('MessageDialog', 'Question'),
-                            _tr('Adaptations', 'File {0} already exists, overwrite ?').format(fileName),
+                            _tr('Adaptations', 'File {0} already exists, overwrite?').format(fileName),
                             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
                             QMessageBox.StandardButton.No  # default botton
                             ) == QMessageBox.StandardButton.Yes
@@ -214,7 +214,7 @@ class AdaptationsDialog(QDialog):
         if QMessageBox.question(
             self,
             _tr('MessageDialog', 'Question'),
-            _tr('Adaptations', 'Adaptations will be cleared, continue ?'),
+            _tr('Adaptations', 'Adaptations will be cleared, continue?'),
             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
             QMessageBox.StandardButton.No  # default botton
             ) == QMessageBox.StandardButton.No:

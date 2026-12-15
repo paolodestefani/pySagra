@@ -210,7 +210,7 @@ class ProfileForm(FormIndexManager):
         "Delete current profile"
         profile = self.ui.lineEditCode.text()
         description = self.ui.lineEditDescription.text()
-        msg = _tr('Profile', "Are you sure you want to delete this profile ?")
+        msg = _tr('Profile', "Are you sure you want to delete this profile?")
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),

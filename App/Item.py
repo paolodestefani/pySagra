@@ -312,10 +312,10 @@ class ItemForm(FormIndexManager):
         self.ui.pushButtonRemovePri.clicked.connect(self.ui.tableViewPrices.remove)
         # error messages
         self.errorMessages = {
-            'order_line_item_fk': _tr('Item', 'The item is used in orders, it can not be deleted'),
-            'order_line_department_item_fk': _tr('Item', 'The item is used in orders, it can not be deleted'),
-            'inventory_item_fk': _tr('Item', 'The item has stock movements, it can not be deleted'),
-            'item_part_part_fk': _tr('Item', 'The item is a component of a kit or menu, it can not be deleted'),
+            'order_line_item_fk': _tr('Item', 'The item is used in orders, it cannot be deleted'),
+            'order_line_department_item_fk': _tr('Item', 'The item is used in orders, it cannot be deleted'),
+            'inventory_item_fk': _tr('Item', 'The item has stock movements, it cannot be deleted'),
+            'item_part_part_fk': _tr('Item', 'The item is a component of a kit or menu, it cannot be deleted'),
             'item_description_unique': _tr('Item', 'An item with this description already exists'),
             'item_customer_description_unique': _tr('Item', 'An item with this customer description already exists'),
             'item_grid_position': _tr('Item', 'Another salable item of the department is already in this row and column'),
@@ -463,7 +463,7 @@ class ItemForm(FormIndexManager):
     def delete(self):
         if not self.canDelete():   # no question for a delete that can not happen
             return
-        msg = _tr('Item', 'Delete this item ?')
+        msg = _tr('Item', 'Delete this item?')
         if QMessageBox.question(self,
                                 _tr('MessageDialog', "Question"),
                                 f"{msg}\n{self.ui.lineEditDescription.text()}",

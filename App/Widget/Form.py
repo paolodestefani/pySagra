@@ -303,7 +303,7 @@ class BaseFormManager[T](QWidget):
             result = QMessageBox.question(
                 self,
                 _tr("MessageDialog", "Question"),
-                _tr("Form", "The data has been modified, save ?"),
+                _tr("Form", "The data has been modified, save?"),
                 QMessageBox.StandardButton.Yes|
                 QMessageBox.StandardButton.No|
                 QMessageBox.StandardButton.Cancel

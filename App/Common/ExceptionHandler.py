@@ -67,7 +67,7 @@ error_code_messages = {
     'PA006': _tr("PGError", "Authentication failed, wrong password (connect sp)"),
     'PA007': _tr("PGError", "Unknown company (change company)"),
     'PA008': _tr("PGError", "No access rights to required company (change company)"),
-    'PA009': _tr("PGError", "Can not kill current connection (kill client)"),
+    'PA009': _tr("PGError", "Cannot kill current connection (kill client)"),
     'PA011': _tr("PGError", "Database schema already exists (create company sp)"),
     'PA012': _tr("PGError", "Company id already exists (create company sp)"),
     'PA013': _tr("PGError", "Company is in use (drop company sp)"),
@@ -189,7 +189,7 @@ def _showReportError(parent_widget: Any, error: Exception) -> None:
                                     _tr('MessageDialog', "Error"),
                                     msg)
         case NotEnoughtReportParameters():
-            msg = _tr('ReportException', 'Not enought print parameters available')
+            msg = _tr('ReportException', 'Not enough print parameters available')
             QMessageBox.information(parent_widget,
                                     _tr('MessageDialog', "Error"),
                                     msg)

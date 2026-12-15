@@ -131,7 +131,7 @@ class EventForm(FormIndexManager):
         self.mapper.addMapping(self.ui.labelEventImage, evn.IMAGE)
         # messages for the user on save and delete errors, by constraint name
         self.errorMessages = {
-            'event_dates_check': _tr('Event', 'The end date can not be before the start date'),
+            'event_dates_check': _tr('Event', 'The end date cannot be before the start date'),
             'event_exclude_date_overlap_exclude': _tr('Event', 'The dates overlap another event')}
         # scripting init
         self.script = scriptInit(self)
@@ -254,7 +254,7 @@ class EventForm(FormIndexManager):
         "Delete and update current event"
         if not self.canDelete():   # no question for a delete that can not happen
             return
-        msg = _tr('Event', "Are you sure you want to delete this event ?")
+        msg = _tr('Event', "Are you sure you want to delete this event?")
         if QMessageBox.question(self,
                                 _tr('MessageDialog', "Question"),
                                 f"{msg}\n{self.ui.lineEditDescription.text()}",
@@ -271,7 +271,7 @@ class EventForm(FormIndexManager):
             lost.append(_tr('Event', "the stock inventory data of the event"))
         if lost:
             msg = _tr('Event', "Deleting the event also deletes, without any possible recovery:")
-            question = _tr('Event', "Delete the event anyway ?")
+            question = _tr('Event', "Delete the event anyway?")
             if QMessageBox.question(self,
                                     _tr('MessageDialog', "Question"),
                                     msg + "\n- " + "\n- ".join(lost) + "\n\n" + question,

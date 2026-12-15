@@ -430,7 +430,7 @@
                 <item row="0" column="2">
                  <widget class="QPushButton" name="pushButtonSelectDirectory">
                   <property name="text">
-                   <string>Select ...</string>
+                   <string>Select...</string>
                   </property>
                  </widget>
                 </item>

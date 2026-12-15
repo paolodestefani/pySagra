@@ -506,7 +506,7 @@ class Ui_PrintDialog(object):
         self.pushButtonUserDefault.setText(QCoreApplication.translate("PrintDialog", u"Set as default", None))
         self.groupBoxPDFExport.setTitle(QCoreApplication.translate("PrintDialog", u"Export to PDF file", None))
         self.label_6.setText(QCoreApplication.translate("PrintDialog", u"Directory", None))
-        self.pushButtonSelectDirectory.setText(QCoreApplication.translate("PrintDialog", u"Select ...", None))
+        self.pushButtonSelectDirectory.setText(QCoreApplication.translate("PrintDialog", u"Select...", None))
         self.label_7.setText(QCoreApplication.translate("PrintDialog", u"File name", None))
         self.label_8.setText(QCoreApplication.translate("PrintDialog", u".pdf", None))
         self.checkBoxOpenPDF.setText(QCoreApplication.translate("PrintDialog", u"Open PDF file after creation", None))

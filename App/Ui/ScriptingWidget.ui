@@ -225,14 +225,14 @@
        <item>
         <widget class="QPushButton" name="pushButtonDownload">
          <property name="text">
-          <string>Download ...</string>
+          <string>Download...</string>
          </property>
         </widget>
        </item>
        <item>
         <widget class="QPushButton" name="pushButtonUpload">
          <property name="text">
-          <string>Upload ...</string>
+          <string>Upload...</string>
          </property>
         </widget>
        </item>
@@ -246,7 +246,7 @@
        <item>
         <widget class="QPushButton" name="pushButtonUploadAll">
          <property name="text">
-          <string>Upload all scripts ...</string>
+          <string>Upload all scripts...</string>
          </property>
         </widget>
        </item>

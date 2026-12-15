@@ -259,17 +259,17 @@ class CompanyForm(FormIndexManager):
             QMessageBox.information(
                 self,
                 _tr('MessageDialog', "Information"),
-                _tr('Company', "Is not possible to delete a system company")
+                _tr('Company', "It is not possible to delete a system company")
             )
             return
         if company_is_in_use(companyId):
             QMessageBox.information(
                 self,
                 _tr('MessageDialog', "Information"),
-                _tr('Company', "Is not possible to delete this company because it is currently in use")
+                _tr('Company', "It is not possible to delete this company because it is currently in use")
             )
             return
-        msg = _tr('Company', "Delete this company ?")
+        msg = _tr('Company', "Delete this company?")
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),
@@ -283,7 +283,7 @@ class CompanyForm(FormIndexManager):
             _tr('MessageDialog', "Question"),
             _tr('Company', "It is possible to restore the "
                 "company only if you have a valid copy of "
-                "the database\nProceed anyway ?"),
+                "the database\nProceed anyway?"),
             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
             QMessageBox.StandardButton.No  # default botton
             ) == QMessageBox.StandardButton.No:
@@ -368,7 +368,7 @@ class NewCompanyDialog(QDialog):
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),
-            _tr('Company', "Create the new company ?"),
+            _tr('Company', "Create the new company?"),
             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
             QMessageBox.StandardButton.No  # default botton
             ) == QMessageBox.StandardButton.No:
@@ -404,7 +404,7 @@ class NewCompanyDialog(QDialog):
         QMessageBox.information(
             self,
             _tr('MessageDialog', "Information"),
-            _tr('Company', "Company created succesfully")
+            _tr('Company', "Company created successfully")
         )
         logger.info('New company %s/%s created', companyCode, companyDescription)
         super().accept()

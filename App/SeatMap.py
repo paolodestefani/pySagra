@@ -180,7 +180,7 @@ class SeatMapForm(FormManager[Ui_SeatMapWidget]):
         table = self.model.data(self.model.index(self.mapper.currentIndex(), sm.TABLE_CODE))
         if QMessageBox.question(self,
                                 _tr('MessageDialog', "Question"),
-                                _tr('SeatMap', "Are you sure you want to delete table {} ?").format(table),
+                                _tr('SeatMap', "Are you sure you want to delete table {}?").format(table),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                 QMessageBox.StandardButton.No  # default botton
                                 ) == QMessageBox.StandardButton.No:
@@ -194,7 +194,7 @@ class SeatMapForm(FormManager[Ui_SeatMapWidget]):
             return
         if QMessageBox.question(self,
                                 _tr("MessageDialog", "Question"),
-                                _tr("SeatMap", "Are you sure you want to delete ALL tables ?"),
+                                _tr("SeatMap", "Are you sure you want to delete ALL tables?"),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                                 QMessageBox.StandardButton.No
                                 ) == QMessageBox.StandardButton.Yes:

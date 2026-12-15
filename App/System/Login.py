@@ -123,7 +123,7 @@ class LoginDialog(QDialog):
         "Clean QSettings in case of messy values"
         if QMessageBox.question(self,
                                 _tr('MessageDialog', "Question"),
-                                _tr('Login', "Clear all local settings ?"),
+                                _tr('Login', "Clear all local settings?"),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                 QMessageBox.StandardButton.No  # default botton
                                 ) == QMessageBox.StandardButton.No:
@@ -209,7 +209,7 @@ class LoginDialog(QDialog):
                 QMessageBox.warning(self,
                                     _tr('MessageDialog', "Warning"),
                                     _tr('Login', "There is no company "
-                                        "you can log on"))
+                                        "you can log in to"))
                 return
         # get current event
         logger.info("Setting current event if any")
@@ -247,7 +247,7 @@ class ChangeCompanyDialog(QDialog):
         with gui_exception_context(self, _tr('ChangeCompany', 'Getting companies list')):
             companies = get_companies_list(session['user'])
         if not companies:
-            self.ui.labelMessage.setText(_tr('ChangeCompany', "There are no other companies you can login"))
+            self.ui.labelMessage.setText(_tr('ChangeCompany', "There are no other companies you can log in to"))
             self.ui.buttonBox.button(QDialogButtonBox.StandardButton.Ok).setDisabled(True)
         else:
             self.ui.labelMessage.setText(_tr('ChangeCompany', "Select a company from the list below"))

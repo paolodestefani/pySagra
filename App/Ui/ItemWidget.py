@@ -467,6 +467,6 @@ class Ui_ItemWidget(object):
         self.pushButtonAddPri.setText("")
         self.pushButtonRemovePri.setText("")
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tabPrices), QCoreApplication.translate("ItemWidget", u"Prices", None))
-        self.pushButtonCopyVariants.setText(QCoreApplication.translate("ItemWidget", u"Copy variants from ...", None))
+        self.pushButtonCopyVariants.setText(QCoreApplication.translate("ItemWidget", u"Copy variants from...", None))
     # retranslateUi
 

@@ -118,7 +118,7 @@ class Ui_EventToolDialog(object):
     def retranslateUi(self, EventToolDialog):
         EventToolDialog.setWindowTitle(QCoreApplication.translate("EventToolDialog", u"Event tool", None))
         self.labelIcon.setText(QCoreApplication.translate("EventToolDialog", u"Icon", None))
-        self.groupBoxUtility.setTitle(QCoreApplication.translate("EventToolDialog", u"Utiity", None))
+        self.groupBoxUtility.setTitle(QCoreApplication.translate("EventToolDialog", u"Utility", None))
         self.groupBoxWarning.setTitle(QCoreApplication.translate("EventToolDialog", u"Warning", None))
         self.labelWarning.setText(QCoreApplication.translate("EventToolDialog", u"Utility text", None))
         self.groupBoxEvent.setTitle(QCoreApplication.translate("EventToolDialog", u"Event", None))

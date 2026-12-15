@@ -447,7 +447,7 @@ def createActionDictionary(mw) -> None:
         QAction.MenuRole.AboutQtRole)
 
     actionDefinition['about_system_info'] = (
-        _tr("Action", 'System informations'),
+        _tr("Action", 'System information'),
         systemInfo,
         False,
         'help_system_info',
@@ -476,14 +476,14 @@ def createActionDictionary(mw) -> None:
         QAction.MenuRole.NoRole)
 
     actionDefinition['app_file_escpos_printer'] = (
-        _tr("Action", 'ESC/POS Printers'),
+        _tr("Action", 'ESC/POS printers'),
         escposPrinter,
         False,
         'file_escpos',
         None,
-        _tr("Action", 'ESC/POS Printers'),
-        _tr("Action", 'Manage ESC/POS Printers names and parameters'),
-        _tr("Action", 'ESC/POS Printers'),
+        _tr("Action", 'ESC/POS printers'),
+        _tr("Action", 'Manage ESC/POS printer names and parameters'),
+        _tr("Action", 'ESC/POS printers'),
         QAction.MenuRole.NoRole)
     
     actionDefinition['app_file_department'] = (

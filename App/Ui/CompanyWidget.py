@@ -222,8 +222,8 @@ class Ui_CompanyWidget(object):
         self.pushButtonRemove.setText("")
         self.groupBoxImage.setTitle(QCoreApplication.translate("CompanyWidget", u"Company image", None))
         self.labelCompanyImage.setText(QCoreApplication.translate("CompanyWidget", u"NO IMAGE", None))
-        self.pushButtonUpload.setText(QCoreApplication.translate("CompanyWidget", u"Upload ...", None))
-        self.pushButtonDownload.setText(QCoreApplication.translate("CompanyWidget", u"Download ...", None))
+        self.pushButtonUpload.setText(QCoreApplication.translate("CompanyWidget", u"Upload...", None))
+        self.pushButtonDownload.setText(QCoreApplication.translate("CompanyWidget", u"Download...", None))
         self.pushButtonDelete.setText(QCoreApplication.translate("CompanyWidget", u"Delete", None))
     # retranslateUi
 

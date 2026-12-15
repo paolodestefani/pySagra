@@ -166,7 +166,7 @@ class OrderPrintSettingsForm(FormViewManager[Ui_OrderPrintSettingsWidget]):
                                 _tr('MessageDialog', "Warning"),
                                 _tr('OrderPrintSettings', 'Choose the computer to copy from and a different new computer name'))
             return
-        msg = _tr('OrderPrintSettings', 'Copy ALL settings from {} to {} ?').format(from_host, to_host)
+        msg = _tr('OrderPrintSettings', 'Copy ALL settings from {} to {}?').format(from_host, to_host)
         if QMessageBox.question(self,
                                 _tr('MessageDialog', "Question"),
                                 msg,

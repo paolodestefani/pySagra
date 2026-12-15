@@ -262,9 +262,9 @@ class Ui_ReportWidget(object):
         self.label_5.setText(QCoreApplication.translate("ReportWidget", u"Font", None))
         self.pushButtonInsertImage.setText(QCoreApplication.translate("ReportWidget", u"Image to clipboard", None))
         self.pushButtonDeleteAll.setText(QCoreApplication.translate("ReportWidget", u"Delete All", None))
-        self.pushButtonDownload.setText(QCoreApplication.translate("ReportWidget", u"Download ...", None))
-        self.pushButtonUpload.setText(QCoreApplication.translate("ReportWidget", u"Upload ...", None))
-        self.pushButtonDownloadAll.setText(QCoreApplication.translate("ReportWidget", u"Download all ...", None))
-        self.pushButtonUploadAll.setText(QCoreApplication.translate("ReportWidget", u"Upload all ...", None))
+        self.pushButtonDownload.setText(QCoreApplication.translate("ReportWidget", u"Download...", None))
+        self.pushButtonUpload.setText(QCoreApplication.translate("ReportWidget", u"Upload...", None))
+        self.pushButtonDownloadAll.setText(QCoreApplication.translate("ReportWidget", u"Download all...", None))
+        self.pushButtonUploadAll.setText(QCoreApplication.translate("ReportWidget", u"Upload all...", None))
     # retranslateUi
 

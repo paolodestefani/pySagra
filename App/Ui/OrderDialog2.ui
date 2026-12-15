@@ -56,7 +56,7 @@
           <item>
            <widget class="QRadioButton" name="radioButtonTakeAway">
             <property name="text">
-             <string>Take-away</string>
+             <string>Takeaway</string>
             </property>
            </widget>
           </item>
@@ -212,7 +212,7 @@
         <enum>Qt::FocusPolicy::StrongFocus</enum>
        </property>
        <property name="toolTip">
-        <string>Checked if this order was imported from an web order QRC or number</string>
+        <string>Checked if this order was imported from a web order QRC or number</string>
        </property>
        <property name="layoutDirection">
         <enum>Qt::LayoutDirection::LeftToRight</enum>

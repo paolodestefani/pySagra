@@ -172,7 +172,7 @@ class PriceListForm(FormIndexManager):
         "Delete and update current price list"
         if not self.canDelete():   # no question for a delete that can not happen
             return
-        msg = _tr('PriceList', "Are you sure you want to delete this price list ?")
+        msg = _tr('PriceList', "Are you sure you want to delete this price list?")
         text = f"{msg}\n{self.ui.lineEditDescription.text()}"
         # the events keep no price list: their order entry shows price 0
         priceList = self.model.index(self.mapper.currentIndex(), pls.ID).data()

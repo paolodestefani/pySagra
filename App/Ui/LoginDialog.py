@@ -327,6 +327,6 @@ class Ui_LoginDialog(object):
         self.labelServer.setText(QCoreApplication.translate("LoginDialog", u"Server", None))
         self.labelPort.setText(QCoreApplication.translate("LoginDialog", u"Port", None))
         self.labelVersion.setText(QCoreApplication.translate("LoginDialog", u"Current App Version", None))
-        self.pushButtonClearSettings.setText(QCoreApplication.translate("LoginDialog", u"Clear local stored settings", None))
+        self.pushButtonClearSettings.setText(QCoreApplication.translate("LoginDialog", u"Clear locally stored settings", None))
     # retranslateUi
 

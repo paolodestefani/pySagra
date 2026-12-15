@@ -24,7 +24,7 @@
 """Report Engine - generate reports from XML string definition and list of
 items/tuples or SQL query for ESC/POS printers
 
-This module is a pure python simple report engine for printing to Esc/Pos printers.
+This module is a pure python simple report engine for printing to ESC/POS printers.
 The report definition is an XML document string. The dataset are a python list or
 tuple or the result set of an SQL query.
 

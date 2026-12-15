@@ -120,8 +120,8 @@ def orderEntry(action: QAction, checked: bool = False) -> None:
     if not session['event_id']:
         QMessageBox.warning(mw,
                             _tr('MessageDialog', "Warning"),
-                            _tr('OrderEntry', 'No event available, for order entry '
-                                'is necessary to setup an event for the current date'))
+                            _tr('OrderEntry', 'No event available: for order entry '
+                                'it is necessary to set up an event for the current date'))
         return
     setting = Settings()
     Ui_OrderDialog: Callable
@@ -407,9 +407,9 @@ class BaseOrderDialog(QDialog):
     def resetAdvice(self) -> None:
         "Reset dialog advice from idle timer"
         self.idleTimer.stop()
-        message = _tr("OrderEntry", "Warning: No order inserted since {} seconds.\n"
-                      "It is recommended to update the window data, "
-                      "Update it now ?").format(self.setting['inactivity_time'])
+        message = _tr("OrderEntry", "Warning: no order inserted for {} seconds.\n"
+                      "It is recommended to update the window data. "
+                      "Update it now?").format(self.setting['inactivity_time'])
         if QMessageBox.question(self,
                                 _tr("OrderEntry", "Question"),
                                 message,
@@ -469,7 +469,7 @@ class BaseOrderDialog(QDialog):
             QMessageBox.warning(session['mainwin'],
                                 _tr('MessageDialog', 'Warning'),
                                 _tr('OrderEntry', 'No event available. For order entry '
-                                    'it is necessary to setup an event for the current date.'))
+                                    'it is necessary to set up an event for the current date.'))
             st = QSettings()
             st.setValue("OrderEntry/Geometry", self.saveGeometry())
             QDialog.reject(self)
@@ -479,7 +479,7 @@ class BaseOrderDialog(QDialog):
             if QMessageBox.question(self,
                                     _tr("MessageDialog", "Question"),
                                     _tr('OrderEntry', "There are items already entered, "
-                                        "the item list will be cleared. Proceed anyway ?"),
+                                        "the item list will be cleared. Proceed anyway?"),
                                     QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                                     QMessageBox.StandardButton.No) == QMessageBox.StandardButton.No:
                 return
@@ -619,7 +619,7 @@ class BaseOrderDialog(QDialog):
                     # instantiate custom ButtonItem with native parameters for salable items
                     if is_salable:
                         if not row_pos or not col_pos:
-                            message = _tr('OrderEntry', "Item '{}' lacks layout position settings, will not be created.").format(item_desc)
+                            message = _tr('OrderEntry', "Item '{}' lacks layout position settings, it will not be created.").format(item_desc)
                             with no_wait_cursor_context():   # in the middle of the loading
                                 QMessageBox.information(self, _tr('OrderEntry', "Warning"), message)
                             continue
@@ -779,7 +779,7 @@ class BaseOrderDialog(QDialog):
         recalculate inventory"""
         btn = cast(ButtonItem, button) # cast directly to our optimized custom class
         if not btn.id:
-            raise TypeError(_tr('OrderEntry', "Any button must have an ID"))
+            raise TypeError(_tr('OrderEntry', "Every button must have an ID"))
         # HANDLE ITEM VARIANTS
         iqty = 0
         if btn.hasVariants and not web: # orders from web already have variants and prices and sum of this values is already in the order_lines
@@ -1036,7 +1036,7 @@ class BaseOrderDialog(QDialog):
                     if raw_button is None:
                         QMessageBox.critical(self,
                                             _tr("MessageDialog", "Critical"),
-                                            _tr('OrderEntry', "Item NOT available in buttons' grid, web order skipped."))
+                                            _tr('OrderEntry', "Item NOT available in the button grid, web order skipped."))
                         self.resetDialog()
                         return 
                     # cast to Any to prevent mypy exceptions on custom attributes
@@ -1133,7 +1133,7 @@ class BaseOrderDialog(QDialog):
             self.setting['use_table_list'] and 
             self.ui.radioButtonTable.isChecked()):
             if not table_exists(self.ui.lineEditTable.text().strip()):
-                msg = _tr("OrderEntry", "The table number does not exist, use it anyway ?")
+                msg = _tr("OrderEntry", "The table number does not exist, use it anyway?")
                 if QMessageBox.question(self,
                                         _tr("MessageDialog", "Question"),
                                         msg,
@@ -1146,7 +1146,7 @@ class BaseOrderDialog(QDialog):
         if (self.setting['mandatory_name_for_takeaway'] and
             self.ui.radioButtonTakeAway.isChecked() and 
             not self.ui.lineEditCustomerName.text().strip()):
-            msg = _tr("OrderEntry", "Customer's name is missing! proced anyway?")
+            msg = _tr("OrderEntry", "Customer's name is missing! Proceed anyway?")
             if QMessageBox.question(self,
                                     _tr("MessageDialog", "Question"),
                                     msg,
@@ -1178,8 +1178,8 @@ class BaseOrderDialog(QDialog):
                 if not is_for_takeaway(item_id):
                     nogood.append(get_item_desc(item_id))
             if nogood:
-                msg = _tr('OrderEntry', "Warning: the following items are not available for take away:\n"
-                                        "- {}\n\nDo i proceed anyway ?").format("\n- ".join(nogood))
+                msg = _tr('OrderEntry', "Warning: the following items are not available for takeaway:\n"
+                                        "- {}\n\nProceed anyway?").format("\n- ".join(nogood))
                 if QMessageBox.question(self,
                                         _tr("MessageDialog", "Question"),
                                         msg,
@@ -1234,7 +1234,7 @@ class BaseOrderDialog(QDialog):
             items = [str(item) for item in ofsi]
             msg = (_tr('OrderEntry', "Warning: these items are unavailable "
                                     "for the current order:\n\n"
-                                    "- {0}\n\nDo i proceed anyway ?").format("\n- ".join(items)))
+                                    "- {0}\n\nProceed anyway?").format("\n- ".join(items)))
             if QMessageBox.question(self,
                                     _tr('MessageDialog', "Question"),
                                     msg,

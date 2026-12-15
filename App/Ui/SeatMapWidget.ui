@@ -242,7 +242,7 @@
                 <item>
                  <widget class="QPushButton" name="pushButtonChooseBackground">
                   <property name="text">
-                   <string>Background color ...</string>
+                   <string>Background color...</string>
                   </property>
                  </widget>
                 </item>
@@ -274,7 +274,7 @@
                 <item>
                  <widget class="QPushButton" name="pushButtonChooseText">
                   <property name="text">
-                   <string>Text color ...</string>
+                   <string>Text color...</string>
                   </property>
                  </widget>
                 </item>
@@ -283,7 +283,7 @@
               <item>
                <widget class="QCheckBox" name="checkBoxChangeBackgroundColor">
                 <property name="text">
-                 <string>Change background color on change row/column</string>
+                 <string>Change background color when the row/column changes</string>
                 </property>
                </widget>
               </item>

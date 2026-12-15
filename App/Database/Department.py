@@ -125,7 +125,7 @@ WHERE
 
 
 def department_takeaway_list()-> list[str]:
-    "Returns a list of departments enabled for take away"
+    "Returns a list of departments enabled for takeaway"
     script = """
 SELECT description 
 FROM department 

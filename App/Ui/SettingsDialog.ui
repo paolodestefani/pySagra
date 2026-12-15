@@ -1418,7 +1418,7 @@
                 <item>
                  <widget class="QLabel" name="label_26">
                   <property name="text">
-                   <string>Order number will restart from 1 on change Event/Day/Day part</string>
+                   <string>Order number will restart from 1 when the Event/Day/Day part changes</string>
                   </property>
                   <property name="wordWrap">
                    <bool>true</bool>
@@ -1480,7 +1480,7 @@
            <item>
             <widget class="QGroupBox" name="groupBox_13">
              <property name="title">
-              <string>Other parmeters</string>
+              <string>Other parameters</string>
              </property>
              <layout class="QVBoxLayout" name="verticalLayout_23">
               <item>

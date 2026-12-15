@@ -184,7 +184,7 @@ class pc(StrEnum):
 
 def deliveryType():
     return [('T', _tr('OrderArchive', 'Table')),
-            ('A', _tr('OrderArchive', 'Take Away'))]
+            ('A', _tr('OrderArchive', 'Takeaway'))]
     
 def dayPartMapping():
     return [('L', _tr('OrderArchive', 'Lunch')),
@@ -451,7 +451,7 @@ class OrderForm(FormIndexManager):
             return
         if QMessageBox.question(self,
                                 _tr('MessageDialog', "Question"),
-                                _tr('OrderArchive', "Delete current order ?"),
+                                _tr('OrderArchive', "Delete current order?"),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                 QMessageBox.StandardButton.No  # default botton
                                 ) == QMessageBox.StandardButton.No:
@@ -491,7 +491,7 @@ class OrderForm(FormIndexManager):
             if self.ui.spinBoxCovers.value() == 0:
                 QMessageBox.information(self,
                                         _tr('MessageDialog', "Information"),
-                                        _tr('OrderArchive', "No covers, not print required"))
+                                        _tr('OrderArchive', "No covers, no print required"))
             else:
                 with report_exception_context(self):
                     printOrderReport(pc.COVER, None, ti)

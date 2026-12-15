@@ -137,7 +137,7 @@ class ConnectionForm(FormViewManager):
             QMessageBox.warning(
                 self,
                 _tr('MessageDialog', 'Warning'),
-                _tr('Connection', "Cant't kill current connection"),
+                _tr('Connection', "Can't kill the current connection"),
                 QMessageBox.StandardButton.NoButton
             )
             return
@@ -145,7 +145,7 @@ class ConnectionForm(FormViewManager):
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),
-            f"{msg}: {pid} ?",
+            f"{msg}: {pid}?",
             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
             ) == QMessageBox.StandardButton.Yes:
@@ -216,7 +216,7 @@ class ConnectionHistoryForm(FormViewManager):
         if outcome.ok:
             QMessageBox.information(
                 self,
-                _tr('MessageDialog', 'information'),
+                _tr('MessageDialog', 'Information'),
                 _tr('Connection', 'Older records deletion completed')
             )
 
@@ -225,7 +225,7 @@ class ConnectionHistoryForm(FormViewManager):
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),
-            _tr('Connection', "Are you sure you want to delete ALL records ?"),
+            _tr('Connection', "Are you sure you want to delete ALL records?"),
             QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
             QMessageBox.StandardButton.No  # default botton
             ) == QMessageBox.StandardButton.No:
@@ -236,7 +236,7 @@ class ConnectionHistoryForm(FormViewManager):
         if outcome.ok:
             QMessageBox.information(
                 self,
-                _tr('MessageDialog', 'information'),
+                _tr('MessageDialog', 'Information'),
                 _tr('Connection', 'Log records deletion completed')
             )
 

@@ -252,7 +252,7 @@ class LayoutViewMixin(_ViewBase):
             self.cm_delete.triggered.connect(self.deleteViewLayout)
             self.cm_class_default = QAction(_tr("View", "Set current layout as class default"), self)
             self.cm_class_default.triggered.connect(self.setClassDefaultLayout)
-            self.cm_save_layout = QAction(_tr("View", "Save current layout as ..."), self)
+            self.cm_save_layout = QAction(_tr("View", "Save current layout as..."), self)
             self.cm_save_layout.triggered.connect(self.saveViewLayoutAs)
             self.cm_hide = QAction(_tr("View", "Hide current column"), self)
             self.cm_hide.triggered.connect(self.hideCurrentColumn)
@@ -659,7 +659,7 @@ class EnhancedTableView(LayoutViewMixin, QTableView):
         if QMessageBox.question(
             self,
             _tr("MessageDialog", "Question"),
-            _tr("View", "delete the selected row?"),
+            _tr("View", "Delete the selected row?"),
             QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
             QMessageBox.StandardButton.No
         ) == QMessageBox.StandardButton.No:

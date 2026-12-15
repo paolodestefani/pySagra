@@ -143,7 +143,7 @@ referenceList = {'eventList': event_lookup,
 
 # print methods
 METHOD = {'D': _tr('PrintDialog', 'Driver'),
-          'E': _tr('PrintDialog', 'Esc/Pos')}
+          'E': _tr('PrintDialog', 'ESC/POS')}
 
 
 class SelectImageDialog(QDialog):
@@ -465,7 +465,7 @@ class SortFilterDialog(QDialog):
             return
         if QMessageBox.question(self,
                                 _tr("MessageDialog", "Question"),
-                                _tr("View", "Are you sure to delete the current adaptation?"),
+                                _tr("View", "Are you sure you want to delete the current adaptation?"),
                                 QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No) == QMessageBox.StandardButton.No:
             return
         with gui_exception_context(self, _tr('SortFilterDialog', 'Delete current adaptation')) as outcome:
@@ -862,7 +862,7 @@ class PrintDialog(QDialog):
             return
         if QMessageBox.question(self,
                                 _tr("MessageDialog", "Question"),
-                                _tr("View", "Are you sure to delete the current adaptation ?"),
+                                _tr("View", "Are you sure you want to delete the current adaptation?"),
                                 QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No) == QMessageBox.StandardButton.No:
             return
         with gui_exception_context(self, _tr('ReportDialog', 'Delete adaptation')) as outcome:
@@ -1137,7 +1137,7 @@ class PrintDialog(QDialog):
             reply = QMessageBox.question(
                 self,
                 _tr('MessageDialog', 'Question'),
-                _tr('Dialog', "File {} exists, overwrite ?").format(file_info.fileName()),
+                _tr('Dialog', "File {} exists, overwrite?").format(file_info.fileName()),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
             )
             if reply == QMessageBox.StandardButton.No:

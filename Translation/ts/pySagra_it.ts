@@ -482,10 +482,6 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/System/Action.py" line="450"/>
-        <source>System informations</source>
-        <translation>Informazioni di sistema</translation>
-    </message>
-    <message>
         <location filename="../../App/System/Action.py" line="455"/>
         <location filename="../../App/System/Action.py" line="456"/>
         <location filename="../../App/System/Action.py" line="457"/>
@@ -561,13 +557,13 @@ insieme a questo programma. In caso contrario, consulta
         <location filename="../../App/System/Action.py" line="479"/>
         <location filename="../../App/System/Action.py" line="484"/>
         <location filename="../../App/System/Action.py" line="486"/>
-        <source>ESC/POS Printers</source>
+        <source>ESC/POS printers</source>
         <translation>Stampanti ESC/POS</translation>
     </message>
     <message>
         <location filename="../../App/System/Action.py" line="485"/>
-        <source>Manage ESC/POS Printers names and parameters</source>
-        <translation>Gestione dei nomi e delle impostazionie delle stampanti ESC/POS</translation>
+        <source>Manage ESC/POS printer names and parameters</source>
+        <translation>Gestione dei nomi e delle impostazioni delle stampanti ESC/POS</translation>
     </message>
     <message>
         <location filename="../../App/System/Action.py" line="507"/>
@@ -739,8 +735,8 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/System/Adaptation.py" line="140"/>
-        <source>File {0} already exists, overwrite ?</source>
-        <translation>Il file {0} esiste già, sovrascrivo ?</translation>
+        <source>File {0} already exists, overwrite?</source>
+        <translation>Il file {0} esiste già, sovrascrivo?</translation>
     </message>
     <message>
         <location filename="../../App/System/Adaptation.py" line="165"/>
@@ -764,8 +760,8 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/System/Adaptation.py" line="217"/>
-        <source>Adaptations will be cleared, continue ?</source>
-        <translation>La personalizzazione verrà cancellata, continuo ?</translation>
+        <source>Adaptations will be cleared, continue?</source>
+        <translation>La personalizzazione verrà cancellata, continuo?</translation>
     </message>
     <message>
         <location filename="../../App/System/Adaptation.py" line="223"/>
@@ -867,7 +863,7 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/System/Login.py" line="250"/>
-        <source>There are no other companies you can login</source>
+        <source>There are no other companies you can log in to</source>
         <translation>Non ci sono altre aziende disponibili</translation>
     </message>
     <message>
@@ -942,23 +938,19 @@ insieme a questo programma. In caso contrario, consulta
 <context>
     <name>ChangePassword</name>
     <message>
-        <location filename="../../App/System/User.py" line="468"/>
-        <source>Insert a valid password on both the line edit</source>
-        <translation>Inserire una apssword valida in entrambe le caselle</translation>
-    </message>
-    <message>
         <location filename="../../App/System/User.py" line="444"/>
         <source>Password changed successfully</source>
         <translation>Password modificata correttamente</translation>
     </message>
     <message>
         <location filename="../../App/System/User.py" line="423"/>
-        <source>Insert a valid password on both the line edit boxes</source>
+        <location filename="../../App/System/User.py" line="468"/>
+        <source>Insert a valid password in both boxes</source>
         <translation>Inserire una password valida in entrambe le caselle</translation>
     </message>
     <message>
         <location filename="../../App/System/User.py" line="431"/>
-        <source>The Inserted password in the &apos;New password&apos; does not match that of the &apos;Confirm password&apos;</source>
+        <source>The password inserted in &apos;New password&apos; does not match the one in &apos;Confirm password&apos;</source>
         <translation>La password inserita in &apos;Nuova password&apos; non corrisponde a quella inserita in &apos;Conferma password&apos;</translation>
     </message>
     <message>
@@ -968,7 +960,7 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/System/User.py" line="475"/>
-        <source>New password and confirmed password does not match</source>
+        <source>New password and confirmed password do not match</source>
         <translation>La nuova poassword non corrisponde alla conferma password</translation>
     </message>
     <message>
@@ -996,7 +988,7 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/Ui/ChangePasswordDialog.ui" line="58"/>
-        <source>Shows the user who require the password change</source>
+        <source>Shows the user who requires the password change</source>
         <translation>Mostra l&apos;utente che necessita della modifica della password</translation>
     </message>
     <message>
@@ -1016,7 +1008,7 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/Ui/ChangePasswordDialog.ui" line="92"/>
-        <source>Retype the password, must match the previous typed password</source>
+        <source>Retype the password, it must match the previously typed password</source>
         <translation>Reinserisci la password; deve corrispondere alla password inserita in precedenza</translation>
     </message>
 </context>
@@ -1037,7 +1029,7 @@ insieme a questo programma. In caso contrario, consulta
     <name>ChooseVariantsDialog</name>
     <message>
         <location filename="../../App/Ui/ChooseVariantsDialog.ui" line="14"/>
-        <source>Varianti</source>
+        <source>Variants</source>
         <translation>Varianti</translation>
     </message>
     <message>
@@ -1225,25 +1217,25 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/System/Company.py" line="262"/>
-        <source>Is not possible to delete a system company</source>
+        <source>It is not possible to delete a system company</source>
         <translation>Non è possibile eliminare un&apos;azienda di sistema</translation>
     </message>
     <message>
         <location filename="../../App/System/Company.py" line="269"/>
-        <source>Is not possible to delete this company because it is currently in use</source>
+        <source>It is not possible to delete this company because it is currently in use</source>
         <translation>Non è possibile eliminare questa azienda perché è attualmente in uso</translation>
     </message>
     <message>
         <location filename="../../App/System/Company.py" line="272"/>
-        <source>Delete this company ?</source>
-        <translation>Eliminare questa azienda ?</translation>
+        <source>Delete this company?</source>
+        <translation>Eliminare questa azienda?</translation>
     </message>
     <message>
         <location filename="../../App/System/Company.py" line="284"/>
         <source>It is possible to restore the company only if you have a valid copy of the database
-Proceed anyway ?</source>
+Proceed anyway?</source>
         <translation>E&apos; possibile ripristinare l&apos;azienda solo se si dispone di una copia valida del database
-Proseguire ugualmente ?</translation>
+Proseguire ugualmente?</translation>
     </message>
     <message>
         <location filename="../../App/System/Company.py" line="291"/>
@@ -1267,8 +1259,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/System/Company.py" line="371"/>
-        <source>Create the new company ?</source>
-        <translation>Creare la nuova azienda ?</translation>
+        <source>Create the new company?</source>
+        <translation>Creare la nuova azienda?</translation>
     </message>
     <message>
         <location filename="../../App/System/Company.py" line="391"/>
@@ -1277,7 +1269,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/System/Company.py" line="407"/>
-        <source>Company created succesfully</source>
+        <source>Company created successfully</source>
         <translation>Azienda creata correttamente</translation>
     </message>
 </context>
@@ -1320,13 +1312,13 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/CompanyWidget.ui" line="212"/>
-        <source>Upload ...</source>
-        <translation>Carica ...</translation>
+        <source>Upload...</source>
+        <translation>Carica...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/CompanyWidget.ui" line="219"/>
-        <source>Download ...</source>
-        <translation>Scarica ...</translation>
+        <source>Download...</source>
+        <translation>Scarica...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/CompanyWidget.ui" line="239"/>
@@ -1343,7 +1335,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/System/Connection.py" line="140"/>
-        <source>Cant&apos;t kill current connection</source>
+        <source>Can&apos;t kill the current connection</source>
         <translation>Non è possibile terminare la connesione corrente</translation>
     </message>
     <message>
@@ -1369,8 +1361,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/System/Connection.py" line="228"/>
-        <source>Are you sure you want to delete ALL records ?</source>
-        <translation>Sei sicuro di voler cancellare TUTTI i record ?</translation>
+        <source>Are you sure you want to delete ALL records?</source>
+        <translation>Sei sicuro di voler cancellare TUTTI i record?</translation>
     </message>
     <message>
         <location filename="../../App/System/Connection.py" line="233"/>
@@ -1664,12 +1656,12 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Department.py" line="106"/>
-        <source>The department has items, it can not be deleted</source>
+        <source>The department has items, it cannot be deleted</source>
         <translation>Il reparto ha articoli associati, non può essere cancellato</translation>
     </message>
     <message>
         <location filename="../../App/Department.py" line="107"/>
-        <source>The department is used in orders, it can not be deleted</source>
+        <source>The department is used in orders, it cannot be deleted</source>
         <translation>Il reparto è usato negli ordini, non può essere cancellato</translation>
     </message>
     <message>
@@ -1734,8 +1726,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Widget/Dialog.py" line="1140"/>
-        <source>File {} exists, overwrite ?</source>
-        <translation>IL file {} è già presente, sovrascrivo ?</translation>
+        <source>File {} exists, overwrite?</source>
+        <translation>Il file {} è già presente, sovrascrivo?</translation>
     </message>
     <message>
         <location filename="../../App/Widget/Dialog.py" line="1165"/>
@@ -1853,7 +1845,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/DuplicateDialog.ui" line="34"/>
-        <source>New dscription</source>
+        <source>New description</source>
         <translation>Nuova descrizione</translation>
     </message>
 </context>
@@ -1898,7 +1890,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Event.py" line="134"/>
-        <source>The end date can not be before the start date</source>
+        <source>The end date cannot be before the start date</source>
         <translation>La data di fine non può essere inferiore alla data di inizio</translation>
     </message>
     <message>
@@ -1944,8 +1936,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Event.py" line="274"/>
-        <source>Delete the event anyway ?</source>
-        <translation>Cancello comunque l&apos;evento ?</translation>
+        <source>Delete the event anyway?</source>
+        <translation>Cancello comunque l&apos;evento?</translation>
     </message>
     <message>
         <location filename="../../App/Event.py" line="194"/>
@@ -1969,8 +1961,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Event.py" line="257"/>
-        <source>Are you sure you want to delete this event ?</source>
-        <translation>Sei sicuro di voler cancellare questo evento ?</translation>
+        <source>Are you sure you want to delete this event?</source>
+        <translation>Sei sicuro di voler cancellare questo evento?</translation>
     </message>
 </context>
 <context>
@@ -2020,7 +2012,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/EventToolDialog.ui" line="48"/>
-        <source>Utiity</source>
+        <source>Utility</source>
         <translation>Utility</translation>
     </message>
     <message>
@@ -2101,8 +2093,8 @@ Proseguire ugualmente ?</translation>
     <name>Form</name>
     <message>
         <location filename="../../App/Widget/Form.py" line="306"/>
-        <source>The data has been modified, save ?</source>
-        <translation>I dati sono stati modificati, vuoi salvare ?</translation>
+        <source>The data has been modified, save?</source>
+        <translation>I dati sono stati modificati, vuoi salvare?</translation>
     </message>
     <message>
         <location filename="../../App/Widget/Form.py" line="385"/>
@@ -2149,8 +2141,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/System/MainWindow.py" line="513"/>
-        <source>Undo changes and reload data ?</source>
-        <translation>Annullare le modifiche e ricaricare i dati ?</translation>
+        <source>Undo changes and reload data?</source>
+        <translation>Annullare le modifiche e ricaricare i dati?</translation>
     </message>
 </context>
 <context>
@@ -2362,17 +2354,17 @@ Proseguire ugualmente ?</translation>
     <message>
         <location filename="../../App/Item.py" line="315"/>
         <location filename="../../App/Item.py" line="316"/>
-        <source>The item is used in orders, it can not be deleted</source>
+        <source>The item is used in orders, it cannot be deleted</source>
         <translation>L&apos;articolo è usato negli ordini, non può essere cancellato</translation>
     </message>
     <message>
         <location filename="../../App/Item.py" line="317"/>
-        <source>The item has stock movements, it can not be deleted</source>
+        <source>The item has stock movements, it cannot be deleted</source>
         <translation>L&apos;articolo è presente in inventario, non può essere cancellato</translation>
     </message>
     <message>
         <location filename="../../App/Item.py" line="318"/>
-        <source>The item is a component of a kit or menu, it can not be deleted</source>
+        <source>The item is a component of a kit or menu, it cannot be deleted</source>
         <translation>L&apos;articolo è componente di un kit o menu, non può essere cancellato</translation>
     </message>
     <message>
@@ -2412,8 +2404,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Item.py" line="466"/>
-        <source>Delete this item ?</source>
-        <translation>Cancello questo articolo ?</translation>
+        <source>Delete this item?</source>
+        <translation>Cancello questo articolo?</translation>
     </message>
 </context>
 <context>
@@ -2530,7 +2522,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ItemWidget.ui" line="490"/>
-        <source>Copy variants from ...</source>
+        <source>Copy variants from...</source>
         <translation>Copia varianti da...</translation>
     </message>
 </context>
@@ -2548,8 +2540,8 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/System/Login.py" line="126"/>
-        <source>Clear all local settings ?</source>
-        <translation>Cancello tutte le impostazioni locali ?</translation>
+        <source>Clear all local settings?</source>
+        <translation>Cancello tutte le impostazioni locali?</translation>
     </message>
     <message>
         <location filename="../../App/System/Login.py" line="149"/>
@@ -2563,7 +2555,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/System/Login.py" line="211"/>
-        <source>There is no company you can log on</source>
+        <source>There is no company you can log in to</source>
         <translation>Non ci sono aziende disponibili</translation>
     </message>
     <message>
@@ -2679,7 +2671,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/LoginDialog.ui" line="590"/>
-        <source>Clear local stored settings</source>
+        <source>Clear locally stored settings</source>
         <translation>Cancella le impostazioni locali</translation>
     </message>
 </context>
@@ -2734,8 +2726,8 @@ Proseguire ugualmente ?</translation>
     <message>
         <location filename="../../App/System/MainWindow.py" line="588"/>
         <location filename="../../App/System/Preferences.py" line="150"/>
-        <source>Warning: open tabs will be closed, continue anyway ?</source>
-        <translation>Avviso: le schede aperte verranno chiuse, procedo comunque ?</translation>
+        <source>Warning: open tabs will be closed, continue anyway?</source>
+        <translation>Avviso: le schede aperte verranno chiuse, procedo comunque?</translation>
     </message>
     <message>
         <location filename="../../App/System/MainWindow.py" line="608"/>
@@ -2798,18 +2790,18 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/System/Menu.py" line="226"/>
-        <source>This submenu is also used by a system menu, it can not be changed</source>
+        <source>This submenu is also used by a system menu, it cannot be changed</source>
         <translation>Questo submenu è utilizzato anche in un menu di sistema, non può essere modificato</translation>
     </message>
     <message>
         <location filename="../../App/System/Menu.py" line="248"/>
-        <source>Is not possible to delete a system menu</source>
+        <source>It is not possible to delete a system menu</source>
         <translation>Non è possibile cancellare un menu di sistema</translation>
     </message>
     <message>
         <location filename="../../App/System/Menu.py" line="253"/>
-        <source>Are you sure you want to delete this menu ?</source>
-        <translation>Sei sicuro di voler cancellare questo menu ?</translation>
+        <source>Are you sure you want to delete this menu?</source>
+        <translation>Sei sicuro di voler cancellare questo menu?</translation>
     </message>
     <message>
         <location filename="../../App/Widget/View.py" line="302"/>
@@ -3121,24 +3113,6 @@ Proseguire ugualmente ?</translation>
         <location filename="../../App/Widget/View.py" line="736"/>
         <source>Question</source>
         <translation>Richiesta</translation>
-    </message>
-    <message>
-        <location filename="../../App/System/Connection.py" line="219"/>
-        <location filename="../../App/System/Connection.py" line="239"/>
-        <location filename="../../App/System/Report.py" line="394"/>
-        <location filename="../../App/System/Report.py" line="447"/>
-        <location filename="../../App/System/Scripting.py" line="296"/>
-        <location filename="../../App/System/Scripting.py" line="454"/>
-        <location filename="../../App/System/Scripting.py" line="516"/>
-        <source>information</source>
-        <translation>Informazione</translation>
-    </message>
-    <message>
-        <location filename="../../App/System/Report.py" line="441"/>
-        <location filename="../../App/System/Scripting.py" line="510"/>
-        <location filename="../../App/System/Scripting.py" line="522"/>
-        <source>warning</source>
-        <translation>avviso</translation>
     </message>
     <message>
         <location filename="../../App/Ui/MessageDialog.ui" line="17"/>
@@ -3695,6 +3669,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="855"/>
+        <location filename="../../App/Database/Models.py" line="1581"/>
         <source>Takeaway</source>
         <translation>Asporto</translation>
     </message>
@@ -3705,13 +3680,13 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="888"/>
-        <source>Esc/Pos report</source>
-        <translation>Report Esc/Pos</translation>
+        <source>ESC/POS report</source>
+        <translation>Report ESC/POS</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="889"/>
-        <source>Esc/Pos printer</source>
-        <translation>Stampante Esc/Pos</translation>
+        <source>ESC/POS printer</source>
+        <translation>Stampante ESC/POS</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="1237"/>
@@ -4345,18 +4320,13 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="1579"/>
-        <source>Take away L</source>
+        <source>Takeaway L</source>
         <translation>Asporto P</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="1580"/>
-        <source>Take away D</source>
+        <source>Takeaway D</source>
         <translation>Asporto C</translation>
-    </message>
-    <message>
-        <location filename="../../App/Database/Models.py" line="1581"/>
-        <source>Take away</source>
-        <translation>Asporto</translation>
     </message>
     <message>
         <location filename="../../App/Database/Models.py" line="1582"/>
@@ -4736,12 +4706,12 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/OrderArchive.py" line="454"/>
-        <source>Delete current order ?</source>
-        <translation>Cancellare l&apos;ordine corrente ?</translation>
+        <source>Delete current order?</source>
+        <translation>Cancellare l&apos;ordine corrente?</translation>
     </message>
     <message>
         <location filename="../../App/OrderArchive.py" line="494"/>
-        <source>No covers, not print required</source>
+        <source>No covers, no print required</source>
         <translation>Non ci sono coperti, stampa non necessaria</translation>
     </message>
     <message>
@@ -4756,7 +4726,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/OrderArchive.py" line="187"/>
-        <source>Take Away</source>
+        <source>Takeaway</source>
         <translation>Asporto</translation>
     </message>
     <message>
@@ -4811,7 +4781,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/OrderDialog0.ui" line="64"/>
-        <source>Take-away</source>
+        <source>Takeaway</source>
         <translation>Asporto</translation>
     </message>
     <message>
@@ -4846,7 +4816,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/OrderDialog0.ui" line="235"/>
-        <source>Checked if this order was imported from an web order QRC or number</source>
+        <source>Checked if this order was imported from a web order QRC or number</source>
         <translation>Spuntato se questo ordine è stato importato da un ordine web QRC o numero</translation>
     </message>
     <message>
@@ -4959,7 +4929,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/OrderDialog1.ui" line="59"/>
-        <source>Take-away</source>
+        <source>Takeaway</source>
         <translation>Asporto</translation>
     </message>
     <message>
@@ -4994,7 +4964,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/OrderDialog1.ui" line="215"/>
-        <source>Checked if this order was imported from an web order QRC or number</source>
+        <source>Checked if this order was imported from a web order QRC or number</source>
         <translation>Spuntato se questo ordine è stato importato da un ordine web QRC o numero</translation>
     </message>
     <message>
@@ -5102,7 +5072,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/OrderDialog2.ui" line="59"/>
-        <source>Take-away</source>
+        <source>Takeaway</source>
         <translation>Asporto</translation>
     </message>
     <message>
@@ -5137,7 +5107,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/OrderDialog2.ui" line="215"/>
-        <source>Checked if this order was imported from an web order QRC or number</source>
+        <source>Checked if this order was imported from a web order QRC or number</source>
         <translation>Spuntato se questo ordine è stato importato da un ordine web QRC o numero</translation>
     </message>
     <message>
@@ -5235,7 +5205,7 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="123"/>
-        <source>No event available, for order entry is necessary to setup an event for the current date</source>
+        <source>No event available: for order entry it is necessary to set up an event for the current date</source>
         <translation>Nessun evento disponibile, per inserire ordini è necessario impostare un evento per la data corrente</translation>
     </message>
     <message>
@@ -5290,10 +5260,10 @@ Proseguire ugualmente ?</translation>
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="410"/>
-        <source>Warning: No order inserted since {} seconds.
-It is recommended to update the window data, Update it now ?</source>
+        <source>Warning: no order inserted for {} seconds.
+It is recommended to update the window data. Update it now?</source>
         <translation>Attenzione: non è stato inserito nessun ordine da {} secondi
-Si consiglia di aggiornare i dati della finestra. Aggiorno adesso ?</translation>
+Si consiglia di aggiornare i dati della finestra. Aggiorno adesso?</translation>
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="414"/>
@@ -5327,12 +5297,12 @@ Si consiglia di aggiornare i dati della finestra. Aggiorno adesso ?</translation
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="471"/>
-        <source>No event available. For order entry it is necessary to setup an event for the current date.</source>
+        <source>No event available. For order entry it is necessary to set up an event for the current date.</source>
         <translation>Nessun evento disponibile. Per inserire un ordine è necessario impostare un evento per la data odierna.</translation>
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="481"/>
-        <source>There are items already entered, the item list will be cleared. Proceed anyway ?</source>
+        <source>There are items already entered, the item list will be cleared. Proceed anyway?</source>
         <translation>Sono già presenti degli articoli, l&apos;elenco verrà cancellato. Procedere comunque?</translation>
     </message>
     <message>
@@ -5347,7 +5317,7 @@ Si consiglia di aggiornare i dati della finestra. Aggiorno adesso ?</translation
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="622"/>
-        <source>Item &apos;{}&apos; lacks layout position settings, will not be created.</source>
+        <source>Item &apos;{}&apos; lacks layout position settings, it will not be created.</source>
         <translation>l&apos;articolo &apos;{}&apos; manca dell&apos;impostazione della posizione, non verrà creato.</translation>
     </message>
     <message>
@@ -5358,7 +5328,7 @@ Si consiglia di aggiornare i dati della finestra. Aggiorno adesso ?</translation
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="782"/>
-        <source>Any button must have an ID</source>
+        <source>Every button must have an ID</source>
         <translation>Tutti i pulsanti devono avere un ID</translation>
     </message>
     <message>
@@ -5418,7 +5388,7 @@ Si consiglia di aggiornare i dati della finestra. Aggiorno adesso ?</translation
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="1039"/>
-        <source>Item NOT available in buttons&apos; grid, web order skipped.</source>
+        <source>Item NOT available in the button grid, web order skipped.</source>
         <translation>Articolo NON disponibile nella griglia dei pulsanti, ordine web saltato.</translation>
     </message>
     <message>
@@ -5440,31 +5410,31 @@ Si consiglia di aggiornare i dati della finestra. Aggiorno adesso ?</translation
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="1136"/>
-        <source>The table number does not exist, use it anyway ?</source>
+        <source>The table number does not exist, use it anyway?</source>
         <translation>Il numero del tavolo non esiste, lo uso lo stesso?</translation>
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="1149"/>
-        <source>Customer&apos;s name is missing! proced anyway?</source>
-        <translation>Il nome del cliente non è presente! Procedo comunque ?</translation>
+        <source>Customer&apos;s name is missing! Proceed anyway?</source>
+        <translation>Il nome del cliente non è presente! Procedo comunque?</translation>
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="1160"/>
         <source>Warning: there are no covers even though delivery to the table has been indicated,
 do you want to correct it?</source>
         <translation>Attenzione: non sono presenti coperti nonostante sia stata indicata la consegna al tavolo
-Vuoi correggere ?</translation>
+Vuoi correggere?</translation>
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="1181"/>
-        <source>Warning: the following items are not available for take away:
+        <source>Warning: the following items are not available for takeaway:
 - {}
 
-Do i proceed anyway ?</source>
+Proceed anyway?</source>
         <translation>Attenzione: gli articoli seguenti non sono disponibili per l&apos;asporto:
 - {}
 
-Procedo comunque ?</translation>
+Procedo comunque?</translation>
     </message>
     <message>
         <location filename="../../App/OrderEntry.py" line="1192"/>
@@ -5482,7 +5452,7 @@ Procedo comunque ?</translation>
 
 - {0}
 
-Do i proceed anyway ?</source>
+Proceed anyway?</source>
         <translation>Attenzione: questi articoli non sono disponibili per l&apos;ordine corrente:
 
 - {0}
@@ -5497,7 +5467,7 @@ Devo procedere comunque?</translation>
     <message>
         <location filename="../../App/OrderEntry.py" line="1280"/>
         <source>Do you want to exit the order entry?</source>
-        <translation>Vuoi uscire dall&apos;inserimento ordini ?</translation>
+        <translation>Vuoi uscire dall&apos;inserimento ordini?</translation>
     </message>
 </context>
 <context>
@@ -5567,8 +5537,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/OrderPrintSettings.py" line="169"/>
-        <source>Copy ALL settings from {} to {} ?</source>
-        <translation>Copio TUTTE le impostazione da {} a {} ?</translation>
+        <source>Copy ALL settings from {} to {}?</source>
+        <translation>Copio TUTTE le impostazioni da {} a {}?</translation>
     </message>
     <message>
         <location filename="../../App/OrderPrintSettings.py" line="177"/>
@@ -5608,7 +5578,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="144"/>
-        <source>No event available, for order progress is necessary to setup an event for the current date</source>
+        <source>No event available: for order progress it is necessary to set up an event for the current date</source>
         <translation>Nessun evento disponibile, per l&apos;avanzamento degli ordini è necessario impostare un evento per la data corrente</translation>
     </message>
     <message>
@@ -5649,7 +5619,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="117"/>
-        <source>Take Away</source>
+        <source>Takeaway</source>
         <translation>Asporto</translation>
     </message>
     <message>
@@ -5714,8 +5684,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="297"/>
-        <source>Order already processed, process again ?</source>
-        <translation>Ordine già elaborato, lo elaboro ancora ?</translation>
+        <source>Order already processed, process again?</source>
+        <translation>Ordine già elaborato, lo elaboro ancora?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="307"/>
@@ -5725,13 +5695,13 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="360"/>
-        <source>Set current selected order as unprocessed ?</source>
-        <translation>Imposto l&apos;ordine selezionato come non elaborato ?</translation>
+        <source>Set current selected order as unprocessed?</source>
+        <translation>Imposto l&apos;ordine selezionato come non elaborato?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="384"/>
-        <source>Mark the selected order as Processed ?</source>
-        <translation>Imposto l&apos;ordine selezionato come Evaso ?</translation>
+        <source>Mark the selected order as Processed?</source>
+        <translation>Imposto l&apos;ordine selezionato come Evaso?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="391"/>
@@ -5740,8 +5710,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="402"/>
-        <source>Mark the selected order as Unprocessed ?</source>
-        <translation>Imposto l&apos;ordine selezionato come Non evaso ?</translation>
+        <source>Mark the selected order as Unprocessed?</source>
+        <translation>Imposto l&apos;ordine selezionato come Non evaso?</translation>
     </message>
     <message>
         <location filename="../../App/OrderProgress.py" line="409"/>
@@ -6063,7 +6033,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Common/ExceptionHandler.py" line="70"/>
-        <source>Can not kill current connection (kill client)</source>
+        <source>Cannot kill current connection (kill client)</source>
         <translation>Impossibile terminare la connessione corrente (kill client)</translation>
     </message>
     <message>
@@ -6283,8 +6253,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/PriceList.py" line="175"/>
-        <source>Are you sure you want to delete this price list ?</source>
-        <translation>Sei sicuro di voler cancellare questo listino ?</translation>
+        <source>Are you sure you want to delete this price list?</source>
+        <translation>Sei sicuro di voler cancellare questo listino?</translation>
     </message>
     <message>
         <location filename="../../App/PriceList.py" line="181"/>
@@ -6399,8 +6369,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/PrintDialog.ui" line="433"/>
-        <source>Select ...</source>
-        <translation>Seleziona ...</translation>
+        <source>Select...</source>
+        <translation>Seleziona...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/PrintDialog.ui" line="440"/>
@@ -6511,8 +6481,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Widget/Dialog.py" line="146"/>
-        <source>Esc/Pos</source>
-        <translation>Esc/Pos</translation>
+        <source>ESC/POS</source>
+        <translation>ESC/POS</translation>
     </message>
 </context>
 <context>
@@ -6539,8 +6509,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/System/Profile.py" line="213"/>
-        <source>Are you sure you want to delete this profile ?</source>
-        <translation>Sei sicuro di voler eliminare questo profilo ?</translation>
+        <source>Are you sure you want to delete this profile?</source>
+        <translation>Sei sicuro di voler eliminare questo profilo?</translation>
     </message>
     <message>
         <location filename="../../App/System/Profile.py" line="109"/>
@@ -6654,8 +6624,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/System/Report.py" line="227"/>
-        <source>Delete current report ?</source>
-        <translation>Cancello il report corrente ?</translation>
+        <source>Delete current report?</source>
+        <translation>Cancello il report corrente?</translation>
     </message>
     <message>
         <location filename="../../App/System/Report.py" line="91"/>
@@ -6674,8 +6644,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/System/Report.py" line="279"/>
-        <source>Delete ALL reports ?</source>
-        <translation>Cancellare TUTTI i report ?</translation>
+        <source>Delete ALL reports?</source>
+        <translation>Cancellare TUTTI i report?</translation>
     </message>
     <message>
         <location filename="../../App/System/Report.py" line="339"/>
@@ -6805,7 +6775,7 @@ Devo procedere comunque?</translation>
     <name>ReportException</name>
     <message>
         <location filename="../../App/Common/ExceptionHandler.py" line="192"/>
-        <source>Not enought print parameters available</source>
+        <source>Not enough print parameters available</source>
         <translation>I parametri di stampa disponibili non sono sufficienti</translation>
     </message>
     <message>
@@ -6878,13 +6848,13 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ReportWidget.ui" line="260"/>
-        <source>Download all ...</source>
-        <translation>Scarica tutto ...</translation>
+        <source>Download all...</source>
+        <translation>Scarica tutto...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ReportWidget.ui" line="267"/>
-        <source>Upload all ...</source>
-        <translation>Carica tutto ...</translation>
+        <source>Upload all...</source>
+        <translation>Carica tutto...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ReportWidget.ui" line="239"/>
@@ -6893,13 +6863,13 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ReportWidget.ui" line="246"/>
-        <source>Download ...</source>
-        <translation>Scarica ...</translation>
+        <source>Download...</source>
+        <translation>Scarica...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ReportWidget.ui" line="253"/>
-        <source>Upload ...</source>
-        <translation>Carica ...</translation>
+        <source>Upload...</source>
+        <translation>Carica...</translation>
     </message>
 </context>
 <context>
@@ -6937,8 +6907,8 @@ Devo procedere comunque?</translation>
     <name>Scripting</name>
     <message>
         <location filename="../../App/System/Scripting.py" line="302"/>
-        <source>Delete current script ?</source>
-        <translation>Cancello lo script corrente ?</translation>
+        <source>Delete current script?</source>
+        <translation>Cancello lo script corrente?</translation>
     </message>
     <message>
         <location filename="../../App/System/Scripting.py" line="339"/>
@@ -6954,13 +6924,13 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/System/Scripting.py" line="254"/>
-        <source>Activate current script ?</source>
-        <translation>Attivo lo script corrente ?</translation>
+        <source>Activate current script?</source>
+        <translation>Attivo lo script corrente?</translation>
     </message>
     <message>
         <location filename="../../App/System/Scripting.py" line="256"/>
-        <source>Deactivate current script ?</source>
-        <translation>Disattivo lo script corrente ?</translation>
+        <source>Deactivate current script?</source>
+        <translation>Disattivo lo script corrente?</translation>
     </message>
     <message>
         <location filename="../../App/System/Scripting.py" line="266"/>
@@ -7011,7 +6981,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/System/Scripting.py" line="408"/>
-        <source>Download all script</source>
+        <source>Download all scripts</source>
         <translation>Scarica tutti gli script</translation>
     </message>
     <message>
@@ -7094,13 +7064,13 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ScriptingWidget.ui" line="228"/>
-        <source>Download ...</source>
-        <translation>Scarica ...</translation>
+        <source>Download...</source>
+        <translation>Scarica...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ScriptingWidget.ui" line="235"/>
-        <source>Upload ...</source>
-        <translation>Carica ...</translation>
+        <source>Upload...</source>
+        <translation>Carica...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ScriptingWidget.ui" line="242"/>
@@ -7109,8 +7079,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/ScriptingWidget.ui" line="249"/>
-        <source>Upload all scripts ...</source>
-        <translation>Carica tutti gli script ...</translation>
+        <source>Upload all scripts...</source>
+        <translation>Carica tutti gli script...</translation>
     </message>
 </context>
 <context>
@@ -7140,13 +7110,13 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/SeatMap.py" line="183"/>
-        <source>Are you sure you want to delete table {} ?</source>
-        <translation>Sei sicuro di cancellare il tavolo {} ?</translation>
+        <source>Are you sure you want to delete table {}?</source>
+        <translation>Sei sicuro di voler cancellare il tavolo {}?</translation>
     </message>
     <message>
         <location filename="../../App/SeatMap.py" line="197"/>
-        <source>Are you sure you want to delete ALL tables ?</source>
-        <translation>Sei sicuro di voler cancellare TUTTI i tavoli ?</translation>
+        <source>Are you sure you want to delete ALL tables?</source>
+        <translation>Sei sicuro di voler cancellare TUTTI i tavoli?</translation>
     </message>
     <message>
         <location filename="../../App/SeatMap.py" line="201"/>
@@ -7240,8 +7210,8 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/SeatMapWidget.ui" line="245"/>
-        <source>Background color ...</source>
-        <translation>Colore di sfondo ...</translation>
+        <source>Background color...</source>
+        <translation>Colore di sfondo...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/SeatMapWidget.ui" line="270"/>
@@ -7250,12 +7220,12 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/SeatMapWidget.ui" line="277"/>
-        <source>Text color ...</source>
-        <translation>Colore del testo ...</translation>
+        <source>Text color...</source>
+        <translation>Colore del testo...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/SeatMapWidget.ui" line="286"/>
-        <source>Change background color on change row/column</source>
+        <source>Change background color when the row/column changes</source>
         <translation>Cambia il colore di sfondo al cambio di riga/colonna</translation>
     </message>
     <message>
@@ -7714,7 +7684,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/SettingsDialog.ui" line="1421"/>
-        <source>Order number will restart from 1 on change Event/Day/Day part</source>
+        <source>Order number will restart from 1 when the Event/Day/Day part changes</source>
         <translation>Il numero dell&apos;ordine riparte da 1 al cambio di Evento/Giorno/Parte del giorno</translation>
     </message>
     <message>
@@ -7724,7 +7694,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Ui/SettingsDialog.ui" line="1483"/>
-        <source>Other parmeters</source>
+        <source>Other parameters</source>
         <translation>Altri parametri</translation>
     </message>
     <message>
@@ -8275,8 +8245,8 @@ Devo procedere comunque?</translation>
     <message>
         <location filename="../../App/Ui/StatisticsExportDialog.ui" line="61"/>
         <location filename="../../App/Ui/StatisticsExportDialog.ui" line="78"/>
-        <source>Select ...</source>
-        <translation>Seleziona ...</translation>
+        <source>Select...</source>
+        <translation>Seleziona...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/StatisticsExportDialog.ui" line="68"/>
@@ -8420,18 +8390,18 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/System/Toolbar.py" line="215"/>
-        <source>This submenu is also used by a system toolbar, it can not be changed</source>
+        <source>This submenu is also used by a system toolbar, it cannot be changed</source>
         <translation>Questo submenu è usato anche in una toolbar di sistema, non può essere modificato</translation>
     </message>
     <message>
         <location filename="../../App/System/Toolbar.py" line="238"/>
-        <source>Is not possible to delete a system toolbar</source>
+        <source>It is not possible to delete a system toolbar</source>
         <translation>Non è possibile eliminare una toolbar di sistema</translation>
     </message>
     <message>
         <location filename="../../App/System/Toolbar.py" line="243"/>
-        <source>Are you sure you want to delete this toolbar ?</source>
-        <translation>Sei sicuro di cancellare questa toolbar ?</translation>
+        <source>Are you sure you want to delete this toolbar?</source>
+        <translation>Sei sicuro di voler cancellare questa toolbar?</translation>
     </message>
 </context>
 <context>
@@ -8473,7 +8443,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="149"/>
-        <source>Delete Orders</source>
+        <source>Delete orders</source>
         <translation>Cancellazione ordini</translation>
     </message>
     <message>
@@ -8488,12 +8458,12 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="152"/>
-        <source>Numbering Rebuild</source>
+        <source>Numbering rebuild</source>
         <translation>Ricostruzione delle numerazioni</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="153"/>
-        <source>Mark Orders as Processed</source>
+        <source>Mark orders as processed</source>
         <translation>Imposta gli ordini come evasi</translation>
     </message>
     <message>
@@ -8504,7 +8474,7 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="166"/>
-        <source>This tool function delete ALL orders of the selected event. It&apos;s not possible to undo this operation.</source>
+        <source>This tool deletes ALL the orders of the selected event. It&apos;s not possible to undo this operation.</source>
         <translation>Questa utility cancella TUTTI gli ordini dell&apos;evento selezionato. Non è possibile ripristinare questa operazione.</translation>
     </message>
     <message>
@@ -8517,56 +8487,56 @@ Devo procedere comunque?</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="170"/>
-        <source>This tool function rebuild stock unload from orders of the selected event. Use this when changed item state/flags or when manually altered orders.</source>
+        <source>This tool rebuilds the stock unload from the orders of the selected event. Use it after changing item states/flags or after manually editing orders.</source>
         <translation>Questa funzione ricalcola lo scarico di magazzino a partire dagli ordini dell&apos;evento selezionato. Da utilizzare in caso di modifica dello stato o dei flag di un articolo, oppure in seguito a una modifica manuale degli ordini.</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="175"/>
-        <source>This tool function rebuild the ordered and delivered quantities from orders of the selected event.</source>
-        <translation>Questa strumento ricostruisce le quantità ordinate e consegnate a partire dagli ordini dell&apos;evento selezionato.</translation>
+        <source>This tool rebuilds the ordered and delivered quantities from the orders of the selected event.</source>
+        <translation>Questo strumento ricostruisce le quantità ordinate e consegnate a partire dagli ordini dell&apos;evento selezionato.</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="178"/>
-        <source>This utility function rebuild numbering from orders of the selected event.</source>
+        <source>This tool rebuilds the numbering from the orders of the selected event.</source>
         <translation>Questa funzione di utilità ricostruisce la numerazione a partire dagli ordini dell&apos;evento selezionato.</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="181"/>
-        <source>This utility function mark all orders as processed at the order date</source>
-        <translation>Questa funzione di utilità contrassegna tutti gli ordini come evasi alla data dell&apos;ordine</translation>
+        <source>This tool marks all the orders as processed at the order date.</source>
+        <translation>Questa funzione di utilità contrassegna tutti gli ordini come evasi alla data dell&apos;ordine.</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="195"/>
         <source>Are you sure you want to delete all orders of event
-&apos;{}&apos; ?</source>
+&apos;{}&apos;?</source>
         <translation>Sei sicuro di voler cancellare tutti gli ordini dell&apos;evento
-&apos;{}&apos; ?</translation>
+&apos;{}&apos;?</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="198"/>
-        <source>Are you sure you want to procede with inventory rebuild for event
-&apos;{}&apos; ?</source>
+        <source>Are you sure you want to proceed with the inventory rebuild for event
+&apos;{}&apos;?</source>
         <translation>Sei sicuro di voler procedere con la ricostruzione dell&apos;inventario per l&apos;evento
 &apos;{}&apos;?</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="201"/>
-        <source>Are you sure you want to procede with ordered delivered rebuild for event
-&apos;{}&apos; ?</source>
+        <source>Are you sure you want to proceed with the ordered delivered rebuild for event
+&apos;{}&apos;?</source>
         <translation>Sei sicuro di voler procedere con la ricostruzione dell&apos;ordinato consegnato per l&apos;evento
 &apos;{}&apos;?</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="204"/>
-        <source>Are you sure you want to procede with rebuild number sequence for event
-&apos;{}&apos; ?</source>
+        <source>Are you sure you want to proceed with the numbering rebuild for event
+&apos;{}&apos;?</source>
         <translation>Sei sicuro di voler procedere con la ricostruzione della sequenza numerica per l&apos;evento
 &apos;{}&apos;?</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="207"/>
         <source>Are you sure you want to mark all orders as processed for event
-&apos;{}&apos; ?</source>
+&apos;{}&apos;?</source>
         <translation>Sei sicuro di voler contrassegnare tutti gli ordini come evasi per l&apos;evento
 &apos;{}&apos;?</translation>
     </message>
@@ -8596,7 +8566,7 @@ You can recover data only from a backup copy of the database.</source>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="263"/>
-        <source>Are you sure you want to delete all the records of the selected objects from the current company ?</source>
+        <source>Are you sure you want to delete all the records of the selected objects from the current company?</source>
         <translation>Sei sicuro di voler eliminare tutti i record degli oggetti selezionati dall&apos;azienda corrente?</translation>
     </message>
     <message>
@@ -8606,7 +8576,7 @@ You can recover data only from a backup copy of the database.</source>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="298"/>
-        <source>This utility append ALL the records from the selected objects of the selected company to the current company. It&apos;s not possible to undo this operation. Use with caution!
+        <source>This utility appends ALL the records from the selected objects of the selected company to the current company. It&apos;s not possible to undo this operation. Use with caution!
 You can recover data only from a backup copy of the database.</source>
         <translation>Questa utility aggiunge TUTTI i record degli oggetti selezionati dell&apos;azienda selezionata all&apos;azienda corrente. Non è possibile annullare questa operazione. Usare con cautela!
 È possibile recuperare i dati solo da una copia di backup del database.</translation>
@@ -8618,7 +8588,7 @@ You can recover data only from a backup copy of the database.</source>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="327"/>
-        <source>Are you sure you want to copy all the records of the selected objects of the selected company to the current company ?</source>
+        <source>Are you sure you want to copy all the records of the selected objects of the selected company to the current company?</source>
         <translation>Sei sicuro di voler copiare tutti i record degli oggetti selezionati dell&apos;azienda selezionata nell&apos;azienda corrente?</translation>
     </message>
     <message>
@@ -8773,8 +8743,8 @@ You can recover data only from a backup copy of the database.</source>
     </message>
     <message>
         <location filename="../../App/System/User.py" line="284"/>
-        <source>Are you sure you want to delete this user ?</source>
-        <translation>Sei sicuro di voler eliminare questo utente ?</translation>
+        <source>Are you sure you want to delete this user?</source>
+        <translation>Sei sicuro di voler eliminare questo utente?</translation>
     </message>
 </context>
 <context>
@@ -8841,13 +8811,13 @@ You can recover data only from a backup copy of the database.</source>
     </message>
     <message>
         <location filename="../../App/Ui/UserWidget.ui" line="244"/>
-        <source>Upload ...</source>
-        <translation>Carica ...</translation>
+        <source>Upload...</source>
+        <translation>Carica...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/UserWidget.ui" line="251"/>
-        <source>Download ...</source>
-        <translation>Scarica ...</translation>
+        <source>Download...</source>
+        <translation>Scarica...</translation>
     </message>
     <message>
         <location filename="../../App/Ui/UserWidget.ui" line="271"/>
@@ -8889,7 +8859,7 @@ You can recover data only from a backup copy of the database.</source>
     <name>Utility</name>
     <message>
         <location filename="../../App/Tools.py" line="194"/>
-        <source>Delete Orders</source>
+        <source>Delete orders</source>
         <translation>Cancellazione ordini</translation>
     </message>
     <message>
@@ -8899,17 +8869,17 @@ You can recover data only from a backup copy of the database.</source>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="203"/>
-        <source>Numbering Rebuild</source>
+        <source>Numbering rebuild</source>
         <translation>Ricostruzione delle numerazioni</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="206"/>
-        <source>Mark Orders as Processed</source>
+        <source>Mark orders as processed</source>
         <translation>Imposta gli ordini come evasi</translation>
     </message>
     <message>
         <location filename="../../App/Tools.py" line="197"/>
-        <source>Inventory Rebuild</source>
+        <source>Inventory rebuild</source>
         <translation>Ricostruzione inventario</translation>
     </message>
 </context>
@@ -8997,8 +8967,8 @@ You can recover data only from a backup copy of the database.</source>
     </message>
     <message>
         <location filename="../../App/Widget/View.py" line="255"/>
-        <source>Save current layout as ...</source>
-        <translation>Salva il payout come ...</translation>
+        <source>Save current layout as...</source>
+        <translation>Salva il payout come...</translation>
     </message>
     <message>
         <location filename="../../App/Widget/View.py" line="257"/>
@@ -9027,8 +8997,8 @@ You can recover data only from a backup copy of the database.</source>
     </message>
     <message>
         <location filename="../../App/Widget/View.py" line="662"/>
-        <source>delete the selected row?</source>
-        <translation>Cancello la riga selezionata ?</translation>
+        <source>Delete the selected row?</source>
+        <translation>Cancello la riga selezionata?</translation>
     </message>
     <message>
         <location filename="../../App/Widget/View.py" line="671"/>
@@ -9072,7 +9042,7 @@ Error: {}</source>
         <source>Export data completed.
 Open the generated file?</source>
         <translation>Esportazione dei dati completata.
-Apro il file generato ?</translation>
+Apro il file generato?</translation>
     </message>
     <message>
         <location filename="../../App/Widget/View.py" line="456"/>
@@ -9097,7 +9067,7 @@ Apro il file generato ?</translation>
     <message>
         <location filename="../../App/Widget/View.py" line="510"/>
         <source>Are you sure you want to delete the current layout?</source>
-        <translation>Sei sicuro di voler camcellare il layout corrente ?</translation>
+        <translation>Sei sicuro di voler camcellare il layout corrente?</translation>
     </message>
     <message>
         <location filename="../../App/Widget/View.py" line="524"/>
@@ -9124,17 +9094,13 @@ Apro il file generato ?</translation>
         <location filename="../../App/Widget/Dialog.py" line="464"/>
         <location filename="../../App/Widget/Dialog.py" line="861"/>
         <source>System adaptation cannot be deleted</source>
-        <translation>Le personalizzazioni di sistema non possono esere cancellate</translation>
+        <translation>Le personalizzazioni di sistema non possono essere cancellate</translation>
     </message>
     <message>
         <location filename="../../App/Widget/Dialog.py" line="468"/>
-        <source>Are you sure to delete the current adaptation?</source>
-        <translation>Sei sicuro di voler cancellare la personalizzazione corrente?</translation>
-    </message>
-    <message>
         <location filename="../../App/Widget/Dialog.py" line="865"/>
-        <source>Are you sure to delete the current adaptation ?</source>
-        <translation>Sei sicuro di voler cancellare la personalizzazione corrente ?</translation>
+        <source>Are you sure you want to delete the current adaptation?</source>
+        <translation>Sei sicuro di voler cancellare la personalizzazione corrente?</translation>
     </message>
 </context>
 <context>

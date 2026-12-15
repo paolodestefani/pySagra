@@ -58,7 +58,7 @@
          <item row="0" column="2">
           <widget class="QPushButton" name="pushButtonSelectHeaders">
            <property name="text">
-            <string>Select ...</string>
+            <string>Select...</string>
            </property>
           </widget>
          </item>
@@ -75,7 +75,7 @@
          <item row="1" column="2">
           <widget class="QPushButton" name="pushButtonSelectDetails">
            <property name="text">
-            <string>Select ...</string>
+            <string>Select...</string>
            </property>
           </widget>
          </item>

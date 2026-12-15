@@ -79,6 +79,6 @@ class Ui_DuplicateDialog(object):
     def retranslateUi(self, DuplicateDialog):
         DuplicateDialog.setWindowTitle(QCoreApplication.translate("DuplicateDialog", u"Dialog", None))
         self.groupBox.setTitle(QCoreApplication.translate("DuplicateDialog", u"New code", None))
-        self.groupBox_2.setTitle(QCoreApplication.translate("DuplicateDialog", u"New dscription", None))
+        self.groupBox_2.setTitle(QCoreApplication.translate("DuplicateDialog", u"New description", None))
     # retranslateUi
 

@@ -224,7 +224,7 @@ class ReportForm(FormIndexManager):
                     "delete a system report")
             )
             return
-        msg = _tr('Report', 'Delete current report ?')
+        msg = _tr('Report', 'Delete current report?')
         if QMessageBox.question(
             self,
             _tr('MessageDialog', 'Question'),
@@ -276,7 +276,7 @@ class ReportForm(FormIndexManager):
         
     def deleteAll(self) -> None:
         "Delete all reports"
-        msg = _tr('Report', 'Delete ALL reports ?')
+        msg = _tr('Report', 'Delete ALL reports?')
         if QMessageBox.question(
             self,
             _tr('MessageDialog', 'Question'),
@@ -391,7 +391,7 @@ class ReportForm(FormIndexManager):
         self.reload()
         QMessageBox.information(
             self,
-            _tr('MessageDialog', "information"),
+            _tr('MessageDialog', "Information"),
             _tr('Report', "Report file imported to database")
         )
 
@@ -438,13 +438,13 @@ class ReportForm(FormIndexManager):
         if failed_count:
             QMessageBox.warning(
                 self,
-                _tr("MessageDialog", "warning"),
+                _tr("MessageDialog", "Warning"),
                 _tr('Report', "{0} reports imported, {1} not imported").format(imported_count, failed_count)
             )
         else:
             QMessageBox.information(
                 self,
-                _tr("MessageDialog", "information"),
+                _tr("MessageDialog", "Information"),
                 _tr('Report', "All reports imported to database")
             )
 

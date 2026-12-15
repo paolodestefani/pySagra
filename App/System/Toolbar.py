@@ -212,7 +212,7 @@ class ToolbarForm(FormIndexManager):
         QMessageBox.information(
             self,
             _tr('MessageDialog', "Information"),
-            _tr('Toolbar', "This submenu is also used by a system toolbar, it can not be changed")
+            _tr('Toolbar', "This submenu is also used by a system toolbar, it cannot be changed")
         )
 
     def mapperIndexChanged(self, row: int) -> None:
@@ -235,12 +235,12 @@ class ToolbarForm(FormIndexManager):
             QMessageBox.information(
                 self,
                 _tr('MessageDialog', "Information"),
-                _tr('Toolbar', "Is not possible to delete a system toolbar")
+                _tr('Toolbar', "It is not possible to delete a system toolbar")
             )
             return
         scheme = self.ui.lineEditCode.text()
         description = self.ui.lineEditDescription.text()
-        msg = _tr('Toolbar', "Are you sure you want to delete this toolbar ?")
+        msg = _tr('Toolbar', "Are you sure you want to delete this toolbar?")
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),

@@ -45,7 +45,7 @@
        <item>
         <widget class="QGroupBox" name="groupBoxUtility">
          <property name="title">
-          <string>Utiity</string>
+          <string>Utility</string>
          </property>
          <layout class="QVBoxLayout" name="verticalLayout_2">
           <item>

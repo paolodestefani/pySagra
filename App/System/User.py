@@ -281,7 +281,7 @@ class UsersForm(FormIndexManager[Ui_UserWidget]):
                 _tr('User', "It is not possible to delete a system user")
             )
             return
-        msg = _tr('User', "Are you sure you want to delete this user ?")
+        msg = _tr('User', "Are you sure you want to delete this user?")
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),
@@ -421,16 +421,16 @@ class ChangePasswordDialog(QDialog):
                 self,
                 _tr('MessageDialog', "Critical"),
                 _tr('ChangePassword', "Insert a valid password "
-                    "on both the line edit boxes")
+                    "in both boxes")
             )
             return
         if self.ui.lineEditNewPassword.text() != self.ui.lineEditConfirmPassword.text():
             QMessageBox.critical(
                 self,
                 _tr('MessageDialog', "Critical"),
-                _tr('ChangePassword', "The Inserted password "
-                    "in the 'New password' does not match "
-                    "that of the 'Confirm password'")
+                _tr('ChangePassword', "The password inserted "
+                    "in 'New password' does not match "
+                    "the one in 'Confirm password'")
             )
             return
         with gui_exception_context(self, _tr('ChangePassword', 'Change password')) as outcome:
@@ -465,14 +465,14 @@ class SetPasswordDialog(ChangePasswordDialog):
             QMessageBox.critical(
                 self,
                 _tr('MessageDialog', "Critical"),
-                _tr('ChangePassword', "Insert a valid password on both the line edit")
+                _tr('ChangePassword', "Insert a valid password in both boxes")
             )
             return
         if self.ui.lineEditNewPassword.text() != self.ui.lineEditConfirmPassword.text():
             QMessageBox.critical(
                 self, 
                 _tr('MessageDialog', "Critical"),
-                _tr('ChangePassword', "New password and confirmed password does not match")
+                _tr('ChangePassword', "New password and confirmed password do not match")
             )
             return
         # return encrypted password to model

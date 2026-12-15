@@ -148,7 +148,7 @@ class PreferencesDialog(QDialog):
                 self,
                 _tr('MessageDialog', "Question"),
                 _tr('MainWindow', "Warning: open tabs will "
-                    "be closed, continue anyway ?"),
+                    "be closed, continue anyway?"),
                 QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
                 QMessageBox.StandardButton.No  # default botton
                 ) == QMessageBox.StandardButton.No:

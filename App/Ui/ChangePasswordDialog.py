@@ -109,7 +109,7 @@ class Ui_ChangePasswordDialog(object):
         self.labelIcon.setText(QCoreApplication.translate("ChangePasswordDialog", u"icon", None))
         self.label.setText(QCoreApplication.translate("ChangePasswordDialog", u"User", None))
 #if QT_CONFIG(whatsthis)
-        self.lineEditUser.setWhatsThis(QCoreApplication.translate("ChangePasswordDialog", u"Shows the user who require the password change", None))
+        self.lineEditUser.setWhatsThis(QCoreApplication.translate("ChangePasswordDialog", u"Shows the user who requires the password change", None))
 #endif // QT_CONFIG(whatsthis)
         self.label_2.setText(QCoreApplication.translate("ChangePasswordDialog", u"New password", None))
 #if QT_CONFIG(whatsthis)
@@ -117,7 +117,7 @@ class Ui_ChangePasswordDialog(object):
 #endif // QT_CONFIG(whatsthis)
         self.label_3.setText(QCoreApplication.translate("ChangePasswordDialog", u"Confirm password", None))
 #if QT_CONFIG(whatsthis)
-        self.lineEditConfirmPassword.setWhatsThis(QCoreApplication.translate("ChangePasswordDialog", u"Retype the password, must match the previous typed password", None))
+        self.lineEditConfirmPassword.setWhatsThis(QCoreApplication.translate("ChangePasswordDialog", u"Retype the password, it must match the previously typed password", None))
 #endif // QT_CONFIG(whatsthis)
     # retranslateUi
 

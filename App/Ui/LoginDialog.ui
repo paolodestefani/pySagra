@@ -587,7 +587,7 @@
         <item>
          <widget class="QPushButton" name="pushButtonClearSettings">
           <property name="text">
-           <string>Clear local stored settings</string>
+           <string>Clear locally stored settings</string>
           </property>
          </widget>
         </item>

@@ -251,9 +251,9 @@ class ScriptingForm(FormIndexManager):
     def activateScript(self, checked: bool) -> None:
         "Activate/Deactivate script"
         if checked:
-            msg = _tr('Scripting', 'Activate current script ?')
+            msg = _tr('Scripting', 'Activate current script?')
         else:
-            msg = _tr('Scripting', 'Deactivate current script ?')
+            msg = _tr('Scripting', 'Deactivate current script?')
         if QMessageBox.question(
             self,
             _tr('MessageDialog', 'Question'),
@@ -293,13 +293,13 @@ class ScriptingForm(FormIndexManager):
                       "method will be executed only if trigger is set to 'after'")
             QMessageBox.warning(
                 self,
-                _tr('MessageDialog', 'information'),
+                _tr('MessageDialog', 'Information'),
                 msg
             )
 
     def delete(self) -> None:
         "Delete current script"
-        msg = _tr('Scripting', 'Delete current script ?')
+        msg = _tr('Scripting', 'Delete current script?')
         if QMessageBox.question(
             self,
             _tr('MessageDialog', 'Question'),
@@ -405,7 +405,7 @@ class ScriptingForm(FormIndexManager):
             msg = _tr('Scripting', "All scripts saved to directory:")
             QMessageBox.information(
                 self,
-                _tr('Scripting', "Download all script"),
+                _tr('Scripting', "Download all scripts"),
                 f"<p>{msg}</p><p><b>{directory}</b></p>"
             )
             # update settings
@@ -451,7 +451,7 @@ class ScriptingForm(FormIndexManager):
         if outcome.ok:
             QMessageBox.information(
                 self,
-                _tr('MessageDialog', "information"),
+                _tr('MessageDialog', "Information"),
                 _tr('Scripting', "Script file imported to database")
             )
 
@@ -507,19 +507,19 @@ class ScriptingForm(FormIndexManager):
         if failed_count:
             QMessageBox.warning(
                 self,
-                _tr("MessageDialog", "warning"),
+                _tr("MessageDialog", "Warning"),
                 _tr('Scripting', "{0} files imported, {1} not imported").format(imported_count, failed_count)
             )
         elif imported_count:
             QMessageBox.information(
                 self,
-                _tr("MessageDialog", "information"),
+                _tr("MessageDialog", "Information"),
                 _tr('Scripting', "All files imported successfully")
             )
         else:
             QMessageBox.warning(
                 self,
-                _tr("MessageDialog", "warning"),
+                _tr("MessageDialog", "Warning"),
                 _tr('Scripting', "No valid .scp.zip files found")
             )
         #

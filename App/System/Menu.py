@@ -223,7 +223,7 @@ class MenusForm(FormIndexManager):
         QMessageBox.information(
             self,
             _tr('MessageDialog', "Information"),
-            _tr('Menu', "This submenu is also used by a system menu, it can not be changed")
+            _tr('Menu', "This submenu is also used by a system menu, it cannot be changed")
         )
 
     def mapperIndexChanged(self, row: int) -> None:
@@ -245,12 +245,12 @@ class MenusForm(FormIndexManager):
             QMessageBox.information(
                 self,
                 _tr('MessageDialog', "Information"),
-                _tr('Menu', "Is not possible to delete a system menu")
+                _tr('Menu', "It is not possible to delete a system menu")
             )
             return
         scheme = self.ui.lineEditCode.text()
         description = self.ui.lineEditDescription.text()
-        msg = _tr('Menu', "Are you sure you want to delete this menu ?")
+        msg = _tr('Menu', "Are you sure you want to delete this menu?")
         if QMessageBox.question(
             self,
             _tr('MessageDialog', "Question"),

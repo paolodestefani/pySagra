@@ -114,7 +114,7 @@ class ordp(IntEnum):
 
 def deliveryType():
     return [('T', _tr('OrderProgress', 'Table')),
-            ('A', _tr('OrderProgress', 'Take Away'))]
+            ('A', _tr('OrderProgress', 'Takeaway'))]
     
 def dayPartMapping():
     return [('L', _tr('OrderProgress', 'Lunch')),
@@ -141,8 +141,8 @@ def orderProgress(action: QAction, checked: bool = False) -> None:
     if not session['event_id']:
         QMessageBox.warning(mw,
                             _tr('MessageDialog', "Warning"),
-                            _tr('OrderProgress', 'No event available, for order progress '
-                                'is necessary to setup an event for the current date'))
+                            _tr('OrderProgress', 'No event available: for order progress '
+                                'it is necessary to set up an event for the current date'))
         return
     # without the order progress the orders are processed when they are saved: nothing to follow here
     with gui_exception_context(mw, _tr('OrderProgress', 'Reading the settings')) as outcome:
@@ -294,7 +294,7 @@ class OrderProgressForm(FormViewManager[Ui_OrderProgressWidget]):
         if ofulfillmentdate:  
             if QMessageBox.question(self,
                                     _tr('MessageDialog', 'Question'),
-                                    _tr('OrderProgress', 'Order already processed, process again ?'),
+                                    _tr('OrderProgress', 'Order already processed, process again?'),
                                     QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                     QMessageBox.StandardButton.No  # default botton
                                     ) == QMessageBox.StandardButton.No:
@@ -357,7 +357,7 @@ class OrderProgressForm(FormViewManager[Ui_OrderProgressWidget]):
             return
         if QMessageBox.question(self,
                                 _tr('MessageDialog', 'Question'),
-                                _tr('OrderProgress', 'Set current selected order as unprocessed ?'),
+                                _tr('OrderProgress', 'Set current selected order as unprocessed?'),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                 QMessageBox.StandardButton.No  # default botton
                                 ) == QMessageBox.StandardButton.No:
@@ -381,7 +381,7 @@ class OrderProgressForm(FormViewManager[Ui_OrderProgressWidget]):
             return
         if QMessageBox.question(self,
                                 _tr('MessageDialog', "Question"),
-                                _tr('OrderProgress', 'Mark the selected order as Processed ?'),
+                                _tr('OrderProgress', 'Mark the selected order as Processed?'),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                 QMessageBox.StandardButton.No  # default botton
                                 ) == QMessageBox.StandardButton.No:
@@ -399,7 +399,7 @@ class OrderProgressForm(FormViewManager[Ui_OrderProgressWidget]):
             return
         if QMessageBox.question(self,
                                 _tr('MessageDialog', "Question"),
-                                _tr('OrderProgress', 'Mark the selected order as Unprocessed ?'),
+                                _tr('OrderProgress', 'Mark the selected order as Unprocessed?'),
                                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,  # butons
                                 QMessageBox.StandardButton.No  # default botton
                                 ) == QMessageBox.StandardButton.No:
