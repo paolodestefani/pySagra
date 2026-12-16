@@ -2893,7 +2893,6 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/OrderEntry.py" line="1021"/>
         <location filename="../../App/OrderEntry.py" line="1028"/>
         <location filename="../../App/OrderEntry.py" line="1038"/>
-        <location filename="../../App/StatisticalAnalysis.py" line="433"/>
         <location filename="../../App/System/Company.py" line="231"/>
         <location filename="../../App/System/MainWindow.py" line="575"/>
         <location filename="../../App/System/User.py" line="379"/>
@@ -2961,7 +2960,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/SalesSummary.py" line="168"/>
         <location filename="../../App/SeatMap.py" line="98"/>
         <location filename="../../App/Settings.py" line="70"/>
-        <location filename="../../App/StatisticalAnalysis.py" line="275"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="274"/>
         <location filename="../../App/Statistics.py" line="143"/>
         <location filename="../../App/Statistics.py" line="161"/>
         <location filename="../../App/Statistics.py" line="224"/>
@@ -3081,7 +3080,7 @@ Proseguire ugualmente?</translation>
         <translation>Informazione</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="222"/>
+        <location filename="../../App/Common/Xlsx.py" line="224"/>
         <location filename="../../App/Event.py" line="259"/>
         <location filename="../../App/Event.py" line="276"/>
         <location filename="../../App/Item.py" line="474"/>
@@ -3102,7 +3101,6 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/PriceList.py" line="189"/>
         <location filename="../../App/SeatMap.py" line="187"/>
         <location filename="../../App/SeatMap.py" line="201"/>
-        <location filename="../../App/StatisticalAnalysis.py" line="438"/>
         <location filename="../../App/Statistics.py" line="238"/>
         <location filename="../../App/System/Adaptation.py" line="139"/>
         <location filename="../../App/System/Adaptation.py" line="216"/>
@@ -8016,82 +8014,82 @@ Devo procedere comunque?</translation>
 <context>
     <name>StatisticalAnalysis</name>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="124"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="123"/>
         <source>Event</source>
         <translation>Evento</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="125"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="124"/>
         <source>Day</source>
         <translation>Giorno</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="126"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="125"/>
         <source>Lunch/Dinner</source>
         <translation>Pranzo/Cena</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="127"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="126"/>
         <source>Department</source>
         <translation>Reparto</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="128"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="127"/>
         <source>Item</source>
         <translation>Articolo</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="142"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="141"/>
         <source>Description</source>
         <translation>Descrizione</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="143"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="142"/>
         <source>Quantity</source>
         <translation>Quantità</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="144"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="143"/>
         <source>Amount</source>
         <translation>Importo</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="145"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="144"/>
         <source>% of group</source>
         <translation>% sul gruppo</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="163"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="162"/>
         <source>Lunch</source>
         <translation>Pranzo</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="163"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="162"/>
         <source>Dinner</source>
         <translation>Cena</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="276"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="275"/>
         <source>No access right to this feature</source>
         <translation>Nessun diritto di accesso a questa funzionalità</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="307"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="306"/>
         <source>Sales</source>
         <translation>Vendite</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="308"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="307"/>
         <source>Consumption</source>
         <translation>Consumi</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="321"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="320"/>
         <source>All events</source>
         <translation>Tutti gli eventi</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="383"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="382"/>
         <source>Statistical analysis</source>
         <translation>Analisi statistiche</translation>
     </message>
@@ -9108,14 +9106,12 @@ You can recover data only from a backup copy of the database.</source>
         <translation>Errore nel cancellare la riga</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="209"/>
-        <location filename="../../App/StatisticalAnalysis.py" line="398"/>
+        <location filename="../../App/Common/Xlsx.py" line="211"/>
         <location filename="../../App/Widget/View.py" line="686"/>
         <source>Select file name and path</source>
         <translation>Seleziona il nome del file ed il percorso</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="400"/>
         <location filename="../../App/Widget/View.py" line="688"/>
         <source>Comma separated values (*.csv);;All files (*.*)</source>
         <translation>Valori separati da virgole (*.csv);; Tutti i file (*.*)</translation>
@@ -9126,7 +9122,6 @@ You can recover data only from a backup copy of the database.</source>
         <translation>TESTO NASCOSTO</translation>
     </message>
     <message>
-        <location filename="../../App/StatisticalAnalysis.py" line="434"/>
         <location filename="../../App/Widget/View.py" line="729"/>
         <source>Unable to write to filename: {}
 Error: {}</source>
@@ -9138,8 +9133,7 @@ Error: {}</source>
         <translation>DATI BINARY</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="223"/>
-        <location filename="../../App/StatisticalAnalysis.py" line="439"/>
+        <location filename="../../App/Common/Xlsx.py" line="225"/>
         <location filename="../../App/Widget/View.py" line="738"/>
         <source>Export data completed.
 Open the generated file?</source>
@@ -9221,7 +9215,7 @@ Apro il file generato?</translation>
 <context>
     <name>Xlsx</name>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="210"/>
+        <location filename="../../App/Common/Xlsx.py" line="212"/>
         <source>Excel workbook (*.xlsx);;All files (*.*)</source>
         <translation>Cartella di lavoro Excel (*.xlsx);;Tutti i file (*.*)</translation>
     </message>
@@ -9233,6 +9227,7 @@ Apro il file generato?</translation>
         <location filename="../../App/PriceList.py" line="257"/>
         <location filename="../../App/SalesSummary.py" line="191"/>
         <location filename="../../App/SeatMap.py" line="288"/>
+        <location filename="../../App/StatisticalAnalysis.py" line="417"/>
         <location filename="../../App/System/Connection.py" line="163"/>
         <location filename="../../App/System/Connection.py" line="274"/>
         <location filename="../../App/System/User.py" line="402"/>

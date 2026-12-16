@@ -30,8 +30,6 @@ quantity and amount for every group
 """
 
 # standard library
-import csv
-import os
 from decimal import Decimal
 from enum import IntEnum
 from enum import StrEnum
@@ -44,18 +42,16 @@ from typing import cast
 from PySide6.QtCore import Qt
 from PySide6.QtCore import QObject
 from PySide6.QtCore import QSettings
-from PySide6.QtCore import QUrl
 from PySide6.QtCore import QLocale
 from PySide6.QtCore import QAbstractItemModel
 from PySide6.QtCore import QSortFilterProxyModel
 from PySide6.QtCore import QModelIndex
+from PySide6.QtCore import QDate
 from PySide6.QtCore import QPersistentModelIndex
 from PySide6.QtGui import QAction
 from PySide6.QtGui import QFont
-from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QWidget
 from PySide6.QtWidgets import QMessageBox
-from PySide6.QtWidgets import QFileDialog
 from PySide6.QtWidgets import QLineEdit
 
 # application modules
@@ -63,6 +59,10 @@ from App import session
 from App.Common.L10n import _tr
 from App.Common.L10n import formatNumber
 from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 from App.Database.Settings import Settings
 from App.Database.Lookup import event_lookup
 from App.Database.Statistics import load_sales_analysis_data
@@ -73,7 +73,6 @@ from App.Widget.Delegate import GenericDelegate
 from App.Widget.Delegate import QuantityDelegate
 from App.Widget.Delegate import AmountDelegate
 from App.Widget.Delegate import DecimalDelegate
-from App.Widget.View import EnhancedTableView
 
 
 # logger
@@ -391,52 +390,36 @@ class StatisticalAnalysisForm(QWidget):
         self.showTotals()
 
     def export(self) -> None:
-        """Every node in a CSV row: the description of its level and of the levels above, quantity,
-        amount (sales only) and percent"""
-        st = QSettings()
-        file_name, _ = QFileDialog.getSaveFileName(self,
-                                                   _tr("View", "Select file name and path"),
-                                                   str(st.value("EnhancedTableView/ExportPath", os.getcwd())),
-                                                   _tr("View", "Comma separated values (*.csv);;All files (*.*)"))
+        """Every node in an xlsx row: the description of its level and of the levels above, quantity,
+        amount (sales only) and percent, in the order shown by the view"""
+        file_name = xlsxFileName(self, self.tabName)
         if not file_name:
             return
         names = dict(levelNames())
         levels = self.model.levels
         columns = [c for c in (sam.QUANTITY, sam.AMOUNT, sam.PERCENT)
                    if c != sam.AMOUNT or self.model.analysis == ant.SALES]
-        # the decimals of the settings, as shown by the view
-        setting = Settings()
-        places = {sam.QUANTITY: setting['quantity_decimal_places'],
-                  sam.AMOUNT: setting['amount_decimal_places'],
-                  sam.PERCENT: 1}
-        rows: list[list] = []
+        kinds = {sam.QUANTITY: ct.QUANTITY, sam.AMOUNT: ct.AMOUNT, sam.PERCENT: ct.PERCENT}
+        rows: list[tuple] = []
 
         def walk(parent: QModelIndex, path: list) -> None:
             # the nodes in the order shown by the view
             for r in range(self.proxy.rowCount(parent)):
                 idx = self.proxy.index(r, 0, parent)
-                values = [self.proxy.index(r, c, parent).data() for c in columns]
-                values = [None if v is None else round(v, places[c]) for v, c in zip(values, columns)]
-                here = path + [idx.data()]
-                rows.append(here + [None] * (len(levels) - len(here)) + values)
+                # the day as a date, from its sort key: the description has the week day too
+                level = levels[len(path)]
+                here = path + [QDate.fromJulianDay(idx.data(Qt.ItemDataRole.EditRole)) if level == lvl.DAY
+                               else idx.data()]
+                rows.append(tuple(here + [None] * (len(levels) - len(here)) +
+                                  [self.proxy.index(r, c, parent).data(Qt.ItemDataRole.EditRole) for c in columns]))
                 walk(idx, here)
         walk(QModelIndex(), [])
-        try:
-            # with the BOM Excel reads the file as UTF-8, without it the accented letters go wrong
-            with open(file_name, 'w', encoding="utf-8-sig", newline='') as f:
-                writer = csv.writer(f, delimiter=';', quotechar='"', quoting=csv.QUOTE_MINIMAL)
-                writer.writerow([names[i] for i in levels] + [self.model.columns[c] for c in columns])
-                for row in rows:
-                    writer.writerow([EnhancedTableView._csvValue(v) for v in row])
-        except Exception as err:
-            QMessageBox.critical(self,
-                                 _tr('MessageDialog', "Critical"),
-                                 _tr('View', "Unable to write to filename: {}\nError: {}").format(file_name, err))
-            return
-        st.setValue("EnhancedTableView/ExportPath", os.path.dirname(file_name))
-        if QMessageBox.question(self,
-                                _tr('MessageDialog', "Question"),
-                                _tr('View', "Export data completed.\nOpen the generated file?"),
-                                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
-                                ) == QMessageBox.StandardButton.Yes:
-            QDesktopServices.openUrl(QUrl.fromLocalFile(file_name))
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            book = XlsxFile(file_name)
+            book.table(self.tabName,
+                       [(names[level], ct.DATE if level == lvl.DAY else ct.TEXT) for level in levels] +
+                       [(self.model.columns[c], kinds[c]) for c in columns],
+                       rows)
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)

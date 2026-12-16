@@ -68,6 +68,7 @@ class ct(StrEnum):
     QUANTITY    = 'Q'   # decimals of the settings
     PRICE       = 'P'   # decimals of the settings
     AMOUNT      = 'A'   # decimals of the settings
+    PERCENT     = '%'   # 0-100 with one decimal, as the views show it
     DATE        = 'D'
     TIME        = 'H'
     DATETIME    = 'S'
@@ -76,7 +77,7 @@ class ct(StrEnum):
 
 
 # column widths in characters, the text ones follow their content
-WIDTH: dict[str, int] = {ct.INT: 8, ct.QUANTITY: 10, ct.PRICE: 10, ct.AMOUNT: 12, ct.DATE: 11,
+WIDTH: dict[str, int] = {ct.INT: 8, ct.QUANTITY: 10, ct.PRICE: 10, ct.AMOUNT: 12, ct.PERCENT: 8, ct.DATE: 11,
          ct.TIME: 8, ct.DATETIME: 17, ct.BOOL: 6, ct.COLOR: 10}
 MAX_TEXT_WIDTH = 60
 # the rows of a sheet, header included: the rows past them go on another sheet
@@ -103,6 +104,7 @@ class XlsxFile:
             ct.QUANTITY: self.book.add_format({'num_format': decimals(setting['quantity_decimal_places'])}),
             ct.PRICE: self.book.add_format({'num_format': decimals(setting['price_decimal_places'])}),
             ct.AMOUNT: self.book.add_format({'num_format': decimals(setting['amount_decimal_places'])}),
+            ct.PERCENT: self.book.add_format({'num_format': decimals(1)}),
             ct.DATE: self.book.add_format({'num_format': 14, 'align': 'left'}),
             ct.TIME: self.book.add_format({'num_format': 20, 'align': 'left'}),
             ct.DATETIME: self.book.add_format({'num_format': 22, 'align': 'left'}),
