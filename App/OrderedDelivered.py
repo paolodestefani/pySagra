@@ -42,6 +42,7 @@ from PySide6.QtWidgets import QMessageBox
 # application modules
 from App import session
 from App.Common.Scripting import scriptInit
+from App.Common.Scripting import scriptMethod
 from App.Database.Models import ItemsOrderedDeliveredModel
 from App.Database.Lookup import event_lookup
 from App.Widget.Delegate import QuantityDelegate
@@ -51,6 +52,11 @@ from App.Widget.Dialog import PrintDialog
 from App.Widget.Dialog import EventFilterDialog
 from App.Ui.OrderedDeliveredWidget import Ui_OrderedDeliveredWidget
 from App.Common.L10n import _tr
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
+from App.Common.ExceptionHandler import gui_exception_context
 
 
 # logger
@@ -184,3 +190,33 @@ class OrderedDeliveredForm(FormViewManager[Ui_OrderedDeliveredWidget]):
             dialog.ui.layoutFilters.itemAtPosition(2, 2).widget().setCurrentIndex(1)
             dialog.ui.layoutFilters.itemAtPosition(2, 3).widget().setText(dayPart)
         dialog.show()
+
+    @scriptMethod
+    def export(self) -> None:
+        "The rows shown in an xlsx file, without the ones hidden by Only ordered"
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        events, day_part = dict(event_lookup()), dict(dayPartMapping())
+        rows = []
+        for r in range(self.model.rowCount()):
+            if self.ui.tableView.isRowHidden(r):
+                continue
+            row = [self.model.data(self.model.index(r, c), Qt.ItemDataRole.EditRole) for c in odv]
+            rows.append((events.get(row[odv.EVENT], row[odv.EVENT]), row[odv.DATE],
+                         day_part.get(row[odv.DAY_PART], row[odv.DAY_PART]), row[odv.ITEM_DESC],
+                         row[odv.ORDERED], row[odv.DELIVERED], row[odv.TOTAL]))
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            book = XlsxFile(file_name)
+            book.table(self.tabName,
+                       [(_tr('Models', 'Event'), ct.TEXT),
+                        (_tr('Models', 'Event date'), ct.DATE),
+                        (_tr('Models', 'Lunch/Dinner'), ct.TEXT),
+                        (_tr('Models', 'Item description'), ct.TEXT),
+                        (_tr('Models', 'Ordered'), ct.QUANTITY),
+                        (_tr('Models', 'Delivered'), ct.QUANTITY),
+                        (_tr('Models', 'Total'), ct.QUANTITY)],
+                       rows)
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)

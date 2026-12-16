@@ -45,6 +45,12 @@ from App import session
 from App.Database.Models import SalesSummaryModel
 from App.Ui.SalesSummaryWidget import Ui_SalesSummaryWidget
 from App.Common.L10n import _tr
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
+from App.Common.ExceptionHandler import gui_exception_context
+from App.Database.AbstractModels.TableModel import cla
 from App.Widget.Delegate import GenericDelegate
 from App.Widget.Form import FormViewManager
 from App.Widget.Dialog import PrintDialog
@@ -169,3 +175,26 @@ class SalesSummaryForm(FormViewManager[Ui_SalesSummaryWidget]):
         dialog.ui.layoutFilters.itemAtPosition(0, 2).widget().setCurrentIndex(1)
         dialog.ui.layoutFilters.itemAtPosition(0, 3).widget().setValue(event)
         dialog.show()
+
+    def export(self) -> None:
+        """The days of the event in an xlsx file, with the lunch and dinner columns when
+        the details are shown, and the total row at the bottom as in the grid"""
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        columns = [c for c in ss if c != ss.EVENT and not self.ui.tableView.isColumnHidden(c)]
+        rows = [tuple(r[c] for c in columns) for r in self.model.dataSet]
+        # the total row: the sums of the numbers, as the last row of the grid
+        total = tuple(_tr('Models', 'TOTAL') if c == ss.EVENT_DESC else
+                      None if c == ss.DATE else sum(r[c] or 0 for r in self.model.dataSet)
+                      for c in columns)
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            book = XlsxFile(file_name)
+            book.table(self.tabName,
+                       [(self.model.columns[c][cla.DESCRIPTION],
+                         {'str': ct.TEXT, 'date': ct.DATE, 'int': ct.INT}.get(self.model.columns[c][cla.TYPE], ct.AMOUNT))
+                        for c in columns],
+                       rows + [total])
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)

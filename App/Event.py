@@ -109,7 +109,7 @@ class EventForm(FormIndexManager):
         # NEW, SAVE, DELETE, RELOAD, FIRST, PREVIOUS, NEXT, LAST
         # FILTER, CHANGE, REPORT, EXPORT
         self.availableStatus = (True, True, True, True, True, True, True, True,
-                                True, True, True, True)
+                                True, True, True, False)
         self.ui = Ui_EventWidget()
         self.ui.setupUi(self)
         self.setIndexView(self.ui.tableView)
