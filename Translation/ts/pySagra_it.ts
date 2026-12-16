@@ -2284,25 +2284,35 @@ Proseguire ugualmente?</translation>
 <context>
     <name>Inventory</name>
     <message>
-        <location filename="../../App/Inventory.py" line="91"/>
+        <location filename="../../App/Inventory.py" line="97"/>
         <location filename="../../App/Item.py" line="190"/>
         <source>No access right to this archive</source>
         <translation>Nessun diritto di accesso a questo archivio</translation>
     </message>
     <message>
-        <location filename="../../App/Inventory.py" line="133"/>
+        <location filename="../../App/Inventory.py" line="139"/>
         <source>The item is already in the inventory of this event</source>
         <translation>L&apos;articolo è già presente nell&apos;inventario di questo evento</translation>
     </message>
     <message>
-        <location filename="../../App/Inventory.py" line="169"/>
+        <location filename="../../App/Inventory.py" line="175"/>
         <source>Inventory rebuild</source>
         <translation>Ricostruzione dell&apos;inventario</translation>
     </message>
     <message>
-        <location filename="../../App/Inventory.py" line="185"/>
+        <location filename="../../App/Inventory.py" line="191"/>
         <source>Select an event first</source>
         <translation>Prima selezionare un evento</translation>
+    </message>
+    <message>
+        <location filename="../../App/Inventory.py" line="230"/>
+        <source>Kits</source>
+        <translation>Kit</translation>
+    </message>
+    <message>
+        <location filename="../../App/Inventory.py" line="231"/>
+        <source>Menus</source>
+        <translation>Menu</translation>
     </message>
 </context>
 <context>
@@ -2916,8 +2926,8 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/Event.py" line="169"/>
         <location filename="../../App/Event.py" line="175"/>
         <location filename="../../App/Event.py" line="245"/>
-        <location filename="../../App/Inventory.py" line="90"/>
-        <location filename="../../App/Inventory.py" line="184"/>
+        <location filename="../../App/Inventory.py" line="96"/>
+        <location filename="../../App/Inventory.py" line="190"/>
         <location filename="../../App/Item.py" line="189"/>
         <location filename="../../App/Item.py" line="457"/>
         <location filename="../../App/Item.py" line="462"/>
@@ -9216,6 +9226,7 @@ Apro il file generato?</translation>
         <translation>Cartella di lavoro Excel (*.xlsx);;Tutti i file (*.*)</translation>
     </message>
     <message>
+        <location filename="../../App/Inventory.py" line="223"/>
         <location filename="../../App/Item.py" line="500"/>
         <location filename="../../App/OrderArchive.py" line="497"/>
         <location filename="../../App/OrderedDelivered.py" line="209"/>

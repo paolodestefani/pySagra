@@ -34,6 +34,7 @@ import logging
 # PySide6
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QWidget
+from PySide6.QtCore import Qt
 from PySide6.QtCore import QSettings
 from PySide6.QtCore import QDateTime
 from PySide6.QtGui import QCloseEvent
@@ -53,10 +54,15 @@ from App.Widget.Delegate import StockLevelDelegate
 from App.Widget.Form import FormViewManager
 from App.Widget.Form import ev
 from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 from App.Widget.Dialog import EventFilterDialog
 from App.Widget.Dialog import PrintDialog
 from App.Database.Lookup import item_with_stock_control_lookup
 from App.Database.Models import InventoryModel
+from App.Database.AbstractModels.TableModel import cla
 from App.Database.Models import KitAvailabilityModel
 from App.Database.Models import MenuAvailabilityModel
 from App.Database.Tool import inventory_rebuild
@@ -108,7 +114,7 @@ class InventoryForm(FormViewManager[Ui_InventoryWidget]):
         # NEW, SAVE, DELETE, RELOAD, FIRST, PREVIOUS, NEXT, LAST
         # FILTER, CHANGE, REPORT, EXPORT
         self.availableStatus = (True, True, True, True, False, False, False, False,
-                                True, False, True, False)
+                                True, False, True, True)
         self.ui = Ui_InventoryWidget()
         self.ui.setupUi(self)
         self.setView(self.ui.tableViewItem)  # required for formviewmanager
@@ -200,6 +206,36 @@ class InventoryForm(FormViewManager[Ui_InventoryWidget]):
         "Items report"
         dialog = PrintDialog(self, 'INVENTORY')
         dialog.show()
+
+    @scriptMethod
+    def export(self) -> None:
+        "The stock of the items, the kit and menu availability in an xlsx file"
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        events, items = dict(event_lookup()), dict(item_with_stock_control_lookup())
+        quantities = (inv.LOADED, inv.UNLOADED, inv.STOCK, inv.ORDERED, inv.AVAILABLE)
+        rows = []
+        for r in range(self.model.rowCount()):
+            row = [self.model.data(self.model.index(r, c), Qt.ItemDataRole.EditRole) for c in inv]
+            rows.append((events.get(row[inv.EVENT], row[inv.EVENT]), items.get(row[inv.ITEM], row[inv.ITEM]),
+                         *(row[c] for c in quantities)))
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            book = XlsxFile(file_name)
+            book.table(self.tabName,
+                       [(self.model.columns[c][cla.DESCRIPTION], ct.TEXT) for c in (inv.EVENT, inv.ITEM)] +
+                       [(self.model.columns[c][cla.DESCRIPTION], ct.QUANTITY) for c in quantities],
+                       rows)
+            # kit and menu: description and availability
+            for name, model in ((_tr('Inventory', 'Kits'), self.kitModel),
+                                (_tr('Inventory', 'Menus'), self.menuModel)):
+                book.table(name,
+                           [(model.columns[1][cla.DESCRIPTION], ct.TEXT),
+                            (model.columns[2][cla.DESCRIPTION], ct.QUANTITY)],
+                           ((r[1], r[2]) for r in model.dataSet))
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)
 
     def updateFilterConditions(self, 
                                event: int,
