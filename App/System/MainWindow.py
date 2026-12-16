@@ -183,7 +183,8 @@ def createToolBar(mainWindow: QMainWindow) -> None:
                     if action2 in currentAction:
                         a = currentAction[action2]
                         sc = a.shortcut()
-                        if sc:
+                        # an empty QKeySequence is still true in python
+                        if not sc.isEmpty():
                             t = a.toolTip()
                             s = sc.toString()
                             a.setToolTip(t + f" [{s}]")
