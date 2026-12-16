@@ -833,13 +833,13 @@ insieme a questo programma. In caso contrario, consulta
         <location filename="../../App/CashDesk.py" line="75"/>
         <location filename="../../App/EscposPrinter.py" line="95"/>
         <location filename="../../App/System/Company.py" line="109"/>
-        <location filename="../../App/System/Connection.py" line="70"/>
-        <location filename="../../App/System/Connection.py" line="89"/>
+        <location filename="../../App/System/Connection.py" line="73"/>
+        <location filename="../../App/System/Connection.py" line="92"/>
         <location filename="../../App/System/Menu.py" line="96"/>
         <location filename="../../App/System/Profile.py" line="93"/>
         <location filename="../../App/System/Scripting.py" line="177"/>
         <location filename="../../App/System/Toolbar.py" line="105"/>
-        <location filename="../../App/System/User.py" line="142"/>
+        <location filename="../../App/System/User.py" line="147"/>
         <source>No access right to this archive</source>
         <translation>Nessun diritto di accesso a questo archivio</translation>
     </message>
@@ -938,33 +938,33 @@ insieme a questo programma. In caso contrario, consulta
 <context>
     <name>ChangePassword</name>
     <message>
-        <location filename="../../App/System/User.py" line="444"/>
+        <location filename="../../App/System/User.py" line="466"/>
         <source>Password changed successfully</source>
         <translation>Password modificata correttamente</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="423"/>
-        <location filename="../../App/System/User.py" line="468"/>
+        <location filename="../../App/System/User.py" line="445"/>
+        <location filename="../../App/System/User.py" line="490"/>
         <source>Insert a valid password in both boxes</source>
         <translation>Inserire una password valida in entrambe le caselle</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="431"/>
+        <location filename="../../App/System/User.py" line="453"/>
         <source>The password inserted in &apos;New password&apos; does not match the one in &apos;Confirm password&apos;</source>
         <translation>La password inserita in &apos;Nuova password&apos; non corrisponde a quella inserita in &apos;Conferma password&apos;</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="436"/>
+        <location filename="../../App/System/User.py" line="458"/>
         <source>Change password</source>
         <translation>Modifica password</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="475"/>
+        <location filename="../../App/System/User.py" line="497"/>
         <source>New password and confirmed password do not match</source>
         <translation>La nuova poassword non corrisponde alla conferma password</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="479"/>
+        <location filename="../../App/System/User.py" line="501"/>
         <source>Set password</source>
         <translation>Imposta la password</translation>
     </message>
@@ -1329,63 +1329,63 @@ Proseguire ugualmente?</translation>
 <context>
     <name>Connection</name>
     <message>
-        <location filename="../../App/System/Connection.py" line="132"/>
+        <location filename="../../App/System/Connection.py" line="135"/>
         <source>You must select a connection record first</source>
         <translation>E&apos; necessario selezionare un record della lista delle connessioni</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="140"/>
+        <location filename="../../App/System/Connection.py" line="143"/>
         <source>Can&apos;t kill the current connection</source>
         <translation>Non è possibile terminare la connesione corrente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="152"/>
+        <location filename="../../App/System/Connection.py" line="155"/>
         <source>Kill client</source>
         <translation>Termina il client</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="204"/>
-        <location filename="../../App/System/Connection.py" line="213"/>
+        <location filename="../../App/System/Connection.py" line="215"/>
+        <location filename="../../App/System/Connection.py" line="224"/>
         <source>Delete older records</source>
         <translation>Cancella record più vecchi</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="205"/>
+        <location filename="../../App/System/Connection.py" line="216"/>
         <source>Number of days for deletion</source>
         <translation>Numero di giorni oper cancellare</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="220"/>
+        <location filename="../../App/System/Connection.py" line="231"/>
         <source>Older records deletion completed</source>
         <translation>Cenzellazione dei record più vecchi completata</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="228"/>
+        <location filename="../../App/System/Connection.py" line="239"/>
         <source>Are you sure you want to delete ALL records?</source>
         <translation>Sei sicuro di voler cancellare TUTTI i record?</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="233"/>
+        <location filename="../../App/System/Connection.py" line="244"/>
         <source>Delete all records</source>
         <translation>Cancella tutti i record</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="240"/>
+        <location filename="../../App/System/Connection.py" line="251"/>
         <source>Log records deletion completed</source>
         <translation>Cancellazione record storico completata</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="248"/>
+        <location filename="../../App/System/Connection.py" line="259"/>
         <source>Set automatic deletion settings</source>
         <translation>Impostazione della cancellazione automatica</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="255"/>
+        <location filename="../../App/System/Connection.py" line="266"/>
         <source>Configuration updated</source>
         <translation>Configurazione aggiornata</translation>
     </message>
     <message>
-        <location filename="../../App/System/Connection.py" line="144"/>
+        <location filename="../../App/System/Connection.py" line="147"/>
         <source>Are you sure you want to kill PID</source>
         <translation>Sei sicuro di voler terminare il PID</translation>
     </message>
@@ -2886,11 +2886,11 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/StatisticalAnalysis.py" line="433"/>
         <location filename="../../App/System/Company.py" line="231"/>
         <location filename="../../App/System/MainWindow.py" line="575"/>
-        <location filename="../../App/System/User.py" line="374"/>
-        <location filename="../../App/System/User.py" line="422"/>
-        <location filename="../../App/System/User.py" line="430"/>
-        <location filename="../../App/System/User.py" line="467"/>
-        <location filename="../../App/System/User.py" line="474"/>
+        <location filename="../../App/System/User.py" line="379"/>
+        <location filename="../../App/System/User.py" line="444"/>
+        <location filename="../../App/System/User.py" line="452"/>
+        <location filename="../../App/System/User.py" line="489"/>
+        <location filename="../../App/System/User.py" line="496"/>
         <location filename="../../App/Widget/Form.py" line="384"/>
         <location filename="../../App/Widget/Form.py" line="397"/>
         <location filename="../../App/Widget/Form.py" line="686"/>
@@ -2952,10 +2952,10 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/SeatMap.py" line="98"/>
         <location filename="../../App/Settings.py" line="70"/>
         <location filename="../../App/StatisticalAnalysis.py" line="275"/>
-        <location filename="../../App/Statistics.py" line="146"/>
-        <location filename="../../App/Statistics.py" line="164"/>
-        <location filename="../../App/Statistics.py" line="250"/>
-        <location filename="../../App/Statistics.py" line="259"/>
+        <location filename="../../App/Statistics.py" line="143"/>
+        <location filename="../../App/Statistics.py" line="161"/>
+        <location filename="../../App/Statistics.py" line="227"/>
+        <location filename="../../App/Statistics.py" line="235"/>
         <location filename="../../App/System/About.py" line="89"/>
         <location filename="../../App/System/Adaptation.py" line="77"/>
         <location filename="../../App/System/Adaptation.py" line="117"/>
@@ -2964,10 +2964,10 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/System/Company.py" line="195"/>
         <location filename="../../App/System/Company.py" line="344"/>
         <location filename="../../App/System/Company.py" line="364"/>
-        <location filename="../../App/System/Connection.py" line="69"/>
-        <location filename="../../App/System/Connection.py" line="88"/>
-        <location filename="../../App/System/Connection.py" line="131"/>
-        <location filename="../../App/System/Connection.py" line="139"/>
+        <location filename="../../App/System/Connection.py" line="72"/>
+        <location filename="../../App/System/Connection.py" line="91"/>
+        <location filename="../../App/System/Connection.py" line="134"/>
+        <location filename="../../App/System/Connection.py" line="142"/>
         <location filename="../../App/System/Login.py" line="210"/>
         <location filename="../../App/System/Menu.py" line="95"/>
         <location filename="../../App/System/Preferences.py" line="78"/>
@@ -2978,10 +2978,10 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/System/Scripting.py" line="510"/>
         <location filename="../../App/System/Scripting.py" line="522"/>
         <location filename="../../App/System/Toolbar.py" line="104"/>
-        <location filename="../../App/System/User.py" line="141"/>
-        <location filename="../../App/System/User.py" line="248"/>
-        <location filename="../../App/System/User.py" line="255"/>
-        <location filename="../../App/System/User.py" line="341"/>
+        <location filename="../../App/System/User.py" line="146"/>
+        <location filename="../../App/System/User.py" line="253"/>
+        <location filename="../../App/System/User.py" line="260"/>
+        <location filename="../../App/System/User.py" line="346"/>
         <location filename="../../App/Tools.py" line="89"/>
         <location filename="../../App/Tools.py" line="112"/>
         <location filename="../../App/Tools.py" line="130"/>
@@ -3013,7 +3013,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/Event.py" line="202"/>
         <location filename="../../App/OrderArchive.py" line="566"/>
         <location filename="../../App/OrderArchive.py" line="584"/>
-        <location filename="../../App/Statistics.py" line="293"/>
+        <location filename="../../App/Statistics.py" line="257"/>
         <location filename="../../App/System/Adaptation.py" line="164"/>
         <location filename="../../App/System/Adaptation.py" line="194"/>
         <location filename="../../App/System/Adaptation.py" line="229"/>
@@ -3022,9 +3022,9 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/System/Company.py" line="268"/>
         <location filename="../../App/System/Company.py" line="298"/>
         <location filename="../../App/System/Company.py" line="406"/>
-        <location filename="../../App/System/Connection.py" line="219"/>
-        <location filename="../../App/System/Connection.py" line="239"/>
-        <location filename="../../App/System/Connection.py" line="254"/>
+        <location filename="../../App/System/Connection.py" line="230"/>
+        <location filename="../../App/System/Connection.py" line="250"/>
+        <location filename="../../App/System/Connection.py" line="265"/>
         <location filename="../../App/System/Login.py" line="223"/>
         <location filename="../../App/System/Menu.py" line="126"/>
         <location filename="../../App/System/Menu.py" line="225"/>
@@ -3039,9 +3039,9 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/System/Scripting.py" line="516"/>
         <location filename="../../App/System/Toolbar.py" line="214"/>
         <location filename="../../App/System/Toolbar.py" line="237"/>
-        <location filename="../../App/System/User.py" line="280"/>
-        <location filename="../../App/System/User.py" line="368"/>
-        <location filename="../../App/System/User.py" line="443"/>
+        <location filename="../../App/System/User.py" line="285"/>
+        <location filename="../../App/System/User.py" line="373"/>
+        <location filename="../../App/System/User.py" line="465"/>
         <location filename="../../App/Tools.py" line="94"/>
         <location filename="../../App/Tools.py" line="220"/>
         <location filename="../../App/Tools.py" line="258"/>
@@ -3072,7 +3072,7 @@ Proseguire ugualmente?</translation>
         <translation>Informazione</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="174"/>
+        <location filename="../../App/Common/Xlsx.py" line="217"/>
         <location filename="../../App/Event.py" line="259"/>
         <location filename="../../App/Event.py" line="276"/>
         <location filename="../../App/Item.py" line="474"/>
@@ -3094,13 +3094,14 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/SeatMap.py" line="187"/>
         <location filename="../../App/SeatMap.py" line="201"/>
         <location filename="../../App/StatisticalAnalysis.py" line="438"/>
+        <location filename="../../App/Statistics.py" line="241"/>
         <location filename="../../App/System/Adaptation.py" line="139"/>
         <location filename="../../App/System/Adaptation.py" line="216"/>
         <location filename="../../App/System/Company.py" line="275"/>
         <location filename="../../App/System/Company.py" line="283"/>
         <location filename="../../App/System/Company.py" line="370"/>
-        <location filename="../../App/System/Connection.py" line="147"/>
-        <location filename="../../App/System/Connection.py" line="227"/>
+        <location filename="../../App/System/Connection.py" line="150"/>
+        <location filename="../../App/System/Connection.py" line="238"/>
         <location filename="../../App/System/Login.py" line="125"/>
         <location filename="../../App/System/MainWindow.py" line="513"/>
         <location filename="../../App/System/MainWindow.py" line="588"/>
@@ -3113,7 +3114,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/System/Scripting.py" line="259"/>
         <location filename="../../App/System/Scripting.py" line="305"/>
         <location filename="../../App/System/Toolbar.py" line="246"/>
-        <location filename="../../App/System/User.py" line="287"/>
+        <location filename="../../App/System/User.py" line="292"/>
         <location filename="../../App/Tools.py" line="262"/>
         <location filename="../../App/Tools.py" line="326"/>
         <location filename="../../App/Widget/Dialog.py" line="467"/>
@@ -3162,6 +3163,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/Database/Models.py" line="854"/>
         <location filename="../../App/Database/Models.py" line="1103"/>
         <location filename="../../App/Item.py" line="530"/>
+        <location filename="../../App/System/User.py" line="410"/>
         <source>Menu</source>
         <translation>Menu</translation>
     </message>
@@ -3442,6 +3444,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/Database/Models.py" line="361"/>
         <location filename="../../App/Database/Models.py" line="699"/>
         <location filename="../../App/Database/Models.py" line="727"/>
+        <location filename="../../App/System/User.py" line="408"/>
         <source>Company</source>
         <translation>Azienda</translation>
     </message>
@@ -3458,6 +3461,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/Database/Models.py" line="414"/>
         <location filename="../../App/Database/Models.py" line="434"/>
         <location filename="../../App/Database/Models.py" line="466"/>
+        <location filename="../../App/System/User.py" line="409"/>
         <source>Profile</source>
         <translation>Profilo</translation>
     </message>
@@ -3510,6 +3514,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/Database/Models.py" line="296"/>
         <location filename="../../App/Database/Models.py" line="324"/>
         <location filename="../../App/Database/Models.py" line="362"/>
+        <location filename="../../App/System/User.py" line="407"/>
         <source>User</source>
         <translation>Utente</translation>
     </message>
@@ -3562,6 +3567,7 @@ Proseguire ugualmente?</translation>
     <message>
         <location filename="../../App/Database/Models.py" line="365"/>
         <location filename="../../App/Database/Models.py" line="558"/>
+        <location filename="../../App/System/User.py" line="411"/>
         <source>Toolbar</source>
         <translation>Toolbar</translation>
     </message>
@@ -8124,38 +8130,33 @@ Devo procedere comunque?</translation>
 <context>
     <name>Statistics</name>
     <message>
-        <location filename="../../App/Statistics.py" line="147"/>
-        <location filename="../../App/Statistics.py" line="165"/>
+        <location filename="../../App/Statistics.py" line="144"/>
+        <location filename="../../App/Statistics.py" line="162"/>
         <source>No access right to this function</source>
         <translation>Nessun diritto di accesso a questa funzione</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="232"/>
-        <source>Select file name and path</source>
-        <translation>Selezionare il nome del file ed il percorso</translation>
-    </message>
-    <message>
-        <location filename="../../App/Statistics.py" line="234"/>
-        <source>Comma separated values (*.csv);;All files (*.*)</source>
-        <translation>Valori separati da virgola (*.csv);;Tutti i file (*.*)</translation>
-    </message>
-    <message>
-        <location filename="../../App/Statistics.py" line="251"/>
+        <location filename="../../App/Statistics.py" line="228"/>
         <source>Select the events to export</source>
         <translation>Selezionare l&apos;evento da esportare</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="260"/>
-        <source>Select the headers and the details file names</source>
-        <translation>Selezionare il nome file per le testate e le righe</translation>
+        <location filename="../../App/Statistics.py" line="236"/>
+        <source>Select the file name</source>
+        <translation>Selezionare il nome del file</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="265"/>
+        <location filename="../../App/Statistics.py" line="242"/>
+        <source>The file {} already exists: replace it?</source>
+        <translation>Il file {} esiste già: sostituirlo?</translation>
+    </message>
+    <message>
+        <location filename="../../App/Statistics.py" line="247"/>
         <source>Statistics export</source>
         <translation>Esporta dati statistici</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="294"/>
+        <location filename="../../App/Statistics.py" line="258"/>
         <source>Operation completed successfully</source>
         <translation>Operazione completata correttamente</translation>
     </message>
@@ -8163,159 +8164,159 @@ Devo procedere comunque?</translation>
 <context>
     <name>Statistics Export</name>
     <message>
-        <location filename="../../App/Statistics.py" line="75"/>
-        <location filename="../../App/Statistics.py" line="100"/>
+        <location filename="../../App/Statistics.py" line="72"/>
+        <location filename="../../App/Statistics.py" line="98"/>
         <source>Company ID</source>
         <translation>ID azienda</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="76"/>
-        <location filename="../../App/Statistics.py" line="101"/>
+        <location filename="../../App/Statistics.py" line="73"/>
+        <location filename="../../App/Statistics.py" line="99"/>
         <source>Event ID</source>
         <translation>ID evento</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="77"/>
-        <location filename="../../App/Statistics.py" line="102"/>
+        <location filename="../../App/Statistics.py" line="74"/>
+        <location filename="../../App/Statistics.py" line="100"/>
         <source>Event description</source>
         <translation>Descrizione evento</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="78"/>
-        <location filename="../../App/Statistics.py" line="103"/>
+        <location filename="../../App/Statistics.py" line="75"/>
+        <location filename="../../App/Statistics.py" line="101"/>
         <source>Order number</source>
         <translation>Numero ordine</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="79"/>
-        <location filename="../../App/Statistics.py" line="104"/>
+        <location filename="../../App/Statistics.py" line="76"/>
+        <location filename="../../App/Statistics.py" line="102"/>
         <source>Order date</source>
         <translation>Data ordine</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="80"/>
-        <location filename="../../App/Statistics.py" line="105"/>
+        <location filename="../../App/Statistics.py" line="77"/>
+        <location filename="../../App/Statistics.py" line="103"/>
         <source>Order time</source>
         <translation>Ora ordine</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="81"/>
+        <location filename="../../App/Statistics.py" line="78"/>
         <source>Order date time</source>
         <translation>Data e ora Ordine</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="82"/>
+        <location filename="../../App/Statistics.py" line="79"/>
         <source>Fulfillment date</source>
         <translation>Data evasione</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="83"/>
-        <location filename="../../App/Statistics.py" line="106"/>
+        <location filename="../../App/Statistics.py" line="80"/>
+        <location filename="../../App/Statistics.py" line="104"/>
         <source>Stat order date</source>
         <translation>Data statistica dell&apos;ordine</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="84"/>
-        <location filename="../../App/Statistics.py" line="107"/>
+        <location filename="../../App/Statistics.py" line="81"/>
+        <location filename="../../App/Statistics.py" line="105"/>
         <source>Stat L/D</source>
         <translation>P/C stat</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="85"/>
+        <location filename="../../App/Statistics.py" line="82"/>
         <source>Cash desk</source>
         <translation>Cassa</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="86"/>
-        <location filename="../../App/Statistics.py" line="108"/>
+        <location filename="../../App/Statistics.py" line="83"/>
+        <location filename="../../App/Statistics.py" line="106"/>
         <source>Delivery</source>
         <translation>Consegna</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="87"/>
-        <location filename="../../App/Statistics.py" line="109"/>
+        <location filename="../../App/Statistics.py" line="84"/>
+        <location filename="../../App/Statistics.py" line="107"/>
         <source>Payment</source>
         <translation>Pagamento</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="88"/>
+        <location filename="../../App/Statistics.py" line="85"/>
         <source>WO</source>
         <translation>OW</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="89"/>
-        <location filename="../../App/Statistics.py" line="110"/>
+        <location filename="../../App/Statistics.py" line="86"/>
+        <location filename="../../App/Statistics.py" line="108"/>
         <source>Table number</source>
         <translation>Numero del tavolo</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="90"/>
-        <location filename="../../App/Statistics.py" line="111"/>
+        <location filename="../../App/Statistics.py" line="87"/>
+        <location filename="../../App/Statistics.py" line="109"/>
         <source>Customer name</source>
         <translation>Nome cliente</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="91"/>
+        <location filename="../../App/Statistics.py" line="88"/>
         <source>Customer contact</source>
         <translation>Contatto</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="92"/>
+        <location filename="../../App/Statistics.py" line="89"/>
         <source>Covers</source>
         <translation>Coperti</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="93"/>
+        <location filename="../../App/Statistics.py" line="90"/>
         <source>Total Amount</source>
         <translation>Importo totale</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="94"/>
+        <location filename="../../App/Statistics.py" line="91"/>
         <source>Discount</source>
         <translation>Sconto</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="95"/>
+        <location filename="../../App/Statistics.py" line="92"/>
         <source>Cash</source>
         <translation>Contanti</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="112"/>
+        <location filename="../../App/Statistics.py" line="110"/>
         <source>Department</source>
         <translation>Reparto</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="113"/>
+        <location filename="../../App/Statistics.py" line="111"/>
         <source>I/T</source>
         <translation>T/A</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="114"/>
+        <location filename="../../App/Statistics.py" line="112"/>
         <source>Item</source>
         <translation>Articolo</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="115"/>
+        <location filename="../../App/Statistics.py" line="113"/>
         <source>Variants</source>
         <translation>Varianti</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="116"/>
+        <location filename="../../App/Statistics.py" line="114"/>
         <source>Item with variants</source>
         <translation>Articolo con varianti</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="117"/>
+        <location filename="../../App/Statistics.py" line="115"/>
         <source>Quantity</source>
         <translation>Quantità</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="118"/>
+        <location filename="../../App/Statistics.py" line="116"/>
         <source>Price</source>
         <translation>Prezzo</translation>
     </message>
     <message>
-        <location filename="../../App/Statistics.py" line="119"/>
+        <location filename="../../App/Statistics.py" line="117"/>
         <source>Amount</source>
         <translation>Importo</translation>
     </message>
@@ -8333,33 +8334,27 @@ Devo procedere comunque?</translation>
         <translation>Icona</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="51"/>
-        <source>Headers file</source>
-        <translation>Testata del file</translation>
-    </message>
-    <message>
         <location filename="../../App/Ui/StatisticsExportDialog.ui" line="61"/>
-        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="78"/>
         <source>Select...</source>
         <translation>Seleziona...</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="68"/>
-        <source>Details file</source>
-        <translation>Dettaglio del file</translation>
+        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="51"/>
+        <source>File</source>
+        <translation>File</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="87"/>
+        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="70"/>
         <source>Include ALL events</source>
         <translation>Includi TUTTI gli eventi</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="96"/>
+        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="79"/>
         <source>From event</source>
         <translation>Dall&apos;evento</translation>
     </message>
     <message>
-        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="108"/>
+        <location filename="../../App/Ui/StatisticsExportDialog.ui" line="91"/>
         <source>To event</source>
         <translation>All&apos;evento</translation>
     </message>
@@ -8776,68 +8771,68 @@ You can recover data only from a backup copy of the database.</source>
 <context>
     <name>User</name>
     <message>
-        <location filename="../../App/System/User.py" line="249"/>
+        <location filename="../../App/System/User.py" line="254"/>
         <source>The user code is required</source>
         <translation>E&apos; necessario un codice utente</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="256"/>
+        <location filename="../../App/System/User.py" line="261"/>
         <source>The user description is required</source>
         <translation>E&apos; necessaria una descrizione dell&apos;utente</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="281"/>
+        <location filename="../../App/System/User.py" line="286"/>
         <source>It is not possible to delete a system user</source>
         <translation>Non è possibile eliminare un utente di sistema</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="329"/>
+        <location filename="../../App/System/User.py" line="334"/>
         <source>Select the image to upload</source>
         <translation>Selezionare l&apos;immagine da caricare</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="331"/>
-        <location filename="../../App/System/User.py" line="361"/>
+        <location filename="../../App/System/User.py" line="336"/>
+        <location filename="../../App/System/User.py" line="366"/>
         <source>Portable Network Graphics (*.png);;All files (*.*)</source>
         <translation>Portable Network Graphics (*.png);;Tutti i file (*.*)</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="342"/>
+        <location filename="../../App/System/User.py" line="347"/>
         <source>The selected image is too big, it was automatically resized to the max allowed size of 640x480 pixels</source>
         <translation>L&apos;immagine selezionata è troppo grande, è stata automaticamente ridimensionata alla massima dimensione consentita di 640x480 pixel</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="359"/>
+        <location filename="../../App/System/User.py" line="364"/>
         <source>Select the destination file name</source>
         <translation>Selezionare il nome del file di destinazione</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="369"/>
+        <location filename="../../App/System/User.py" line="374"/>
         <source>Image file saved</source>
         <translation>Immagine salvata</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="375"/>
+        <location filename="../../App/System/User.py" line="380"/>
         <source>Error on saving image file</source>
         <translation>Errore in salvataggio dell&apos;immagine</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="381"/>
+        <location filename="../../App/System/User.py" line="386"/>
         <source>NO IMAGE</source>
         <translation>NESSUNA IMMAGINE</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="405"/>
+        <location filename="../../App/System/User.py" line="427"/>
         <source>Change password</source>
         <translation>Modifica password</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="460"/>
+        <location filename="../../App/System/User.py" line="482"/>
         <source>Set temporary password dialog</source>
         <translation>Imposta una password temporanea</translation>
     </message>
     <message>
-        <location filename="../../App/System/User.py" line="284"/>
+        <location filename="../../App/System/User.py" line="289"/>
         <source>Are you sure you want to delete this user?</source>
         <translation>Sei sicuro di voler eliminare questo utente?</translation>
     </message>
@@ -9101,16 +9096,15 @@ You can recover data only from a backup copy of the database.</source>
         <translation>Errore nel cancellare la riga</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="164"/>
+        <location filename="../../App/Common/Xlsx.py" line="207"/>
         <location filename="../../App/StatisticalAnalysis.py" line="398"/>
-        <location filename="../../App/Statistics.py" line="216"/>
+        <location filename="../../App/Statistics.py" line="210"/>
         <location filename="../../App/Widget/View.py" line="686"/>
         <source>Select file name and path</source>
         <translation>Seleziona il nome del file ed il percorso</translation>
     </message>
     <message>
         <location filename="../../App/StatisticalAnalysis.py" line="400"/>
-        <location filename="../../App/Statistics.py" line="218"/>
         <location filename="../../App/Widget/View.py" line="688"/>
         <source>Comma separated values (*.csv);;All files (*.*)</source>
         <translation>Valori separati da virgole (*.csv);; Tutti i file (*.*)</translation>
@@ -9133,7 +9127,7 @@ Error: {}</source>
         <translation>DATI BINARY</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="175"/>
+        <location filename="../../App/Common/Xlsx.py" line="218"/>
         <location filename="../../App/StatisticalAnalysis.py" line="439"/>
         <location filename="../../App/Widget/View.py" line="738"/>
         <source>Export data completed.
@@ -9216,7 +9210,8 @@ Apro il file generato?</translation>
 <context>
     <name>Xlsx</name>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="166"/>
+        <location filename="../../App/Common/Xlsx.py" line="209"/>
+        <location filename="../../App/Statistics.py" line="212"/>
         <source>Excel workbook (*.xlsx);;All files (*.*)</source>
         <translation>Cartella di lavoro Excel (*.xlsx);;Tutti i file (*.*)</translation>
     </message>
@@ -9225,6 +9220,9 @@ Apro il file generato?</translation>
         <location filename="../../App/OrderArchive.py" line="497"/>
         <location filename="../../App/PriceList.py" line="257"/>
         <location filename="../../App/SeatMap.py" line="288"/>
+        <location filename="../../App/System/Connection.py" line="163"/>
+        <location filename="../../App/System/Connection.py" line="274"/>
+        <location filename="../../App/System/User.py" line="402"/>
         <source>Export</source>
         <translation>Esporta</translation>
     </message>
@@ -9256,11 +9254,13 @@ Apro il file generato?</translation>
     </message>
     <message>
         <location filename="../../App/OrderArchive.py" line="500"/>
+        <location filename="../../App/Statistics.py" line="249"/>
         <source>Orders</source>
         <translation>Ordini</translation>
     </message>
     <message>
         <location filename="../../App/OrderArchive.py" line="526"/>
+        <location filename="../../App/Statistics.py" line="251"/>
         <source>Order lines</source>
         <translation>Righe ordine</translation>
     </message>
@@ -9278,6 +9278,16 @@ Apro il file generato?</translation>
         <location filename="../../App/SeatMap.py" line="301"/>
         <source>Map</source>
         <translation>Mappa</translation>
+    </message>
+    <message>
+        <location filename="../../App/System/User.py" line="405"/>
+        <source>Users</source>
+        <translation>Utenti</translation>
+    </message>
+    <message>
+        <location filename="../../App/System/User.py" line="406"/>
+        <source>Companies</source>
+        <translation>Aziende</translation>
     </message>
 </context>
 <context>

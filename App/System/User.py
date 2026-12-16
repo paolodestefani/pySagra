@@ -62,6 +62,7 @@ from App.Database.Models import UserModel
 from App.Database.Models import UserIndexModel
 from App.Database.Models import UserCompanyModelReferenceUser
 from App.Database.User import encrypt_password
+from App.Database.User import user_company_export
 from App.Widget.Dialog import PrintDialog
 from App.Widget.Form import FormIndexManager
 from App.Widget.Delegate import ImageDelegate
@@ -72,6 +73,10 @@ from App.Ui.UserWidget import Ui_UserWidget
 from App.Ui.ChangePasswordDialog import Ui_ChangePasswordDialog
 from App.Common.L10n import _tr
 from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 from App.Common.L10n import langCountry
 from App.Common.L10n import langCountryFlags
 
@@ -389,8 +394,25 @@ class UsersForm(FormIndexManager[Ui_UserWidget]):
         dialog.show()
 
     def export(self) -> None:
-        "Export current users list to file"
-        self.ui.tableView.exportView()
+        "The users of the list in an xlsx file, with their companies"
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        codes = [r[uin.CODE] for r in self.indexModel.dataSet]
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            companies = user_company_export(codes)
+            book = XlsxFile(file_name)
+            book.model(_tr('Xlsx', 'Users'), self.indexModel)
+            book.table(_tr('Xlsx', 'Companies'),
+                       [(_tr('Models', 'User'), ct.TEXT),
+                        (_tr('Models', 'Company'), ct.TEXT),
+                        (_tr('Models', 'Profile'), ct.TEXT),
+                        (_tr('Models', 'Menu'), ct.TEXT),
+                        (_tr('Models', 'Toolbar'), ct.TEXT)],
+                       companies)
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)
 
 
 class ChangePasswordDialog(QDialog):

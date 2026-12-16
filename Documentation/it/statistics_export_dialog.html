@@ -4,19 +4,23 @@
   </head>
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Esporta dati statistici</h1>
-    <p>Questa maschera permette di esportare i dati statistici su due file CSV, testata e dettaglio, da aprire con un foglio di calcolo:</p>
+    <p>Questa maschera permette di esportare i dati statistici in un file Excel (<i>.xlsx</i>), da aprire con un foglio di
+    calcolo come Excel, LibreOffice o Numbers:</p>
     <p><img src="img/statistics_export.png" /></p>
     <h2>Parametri</h2>
     <ul>
-      <li><i>Testata del file</i>: nome e percorso del file con una riga per ogni ordine (data, ora, turno, cassa, consegna, tavolo,
-      cliente, coperti, importi).</li>
-      <li><i>Dettaglio del file</i>: nome e percorso del file con una riga per ogni articolo ordinato (reparto, articolo, varianti,
-      quantit&agrave;, prezzo, importo).</li>
+      <li><i>File</i>: nome e percorso del file. Contiene due fogli: <i>Ordini</i>, con una riga per ogni ordine (data, ora, turno,
+      cassa, consegna, tavolo, cliente, coperti, importi), e <i>Righe ordine</i>, con una riga per ogni articolo ordinato
+      (reparto, articolo, varianti, quantit&agrave;, prezzo, importo).</li>
       <li><i>Dall'evento</i> e <i>All'evento</i>: selezionare gli eventi da esportare, oppure <i>Includi TUTTI gli eventi</i> 
         per considerarli tutti in blocco.</li>
     </ul>
-    <p>I campi sono separati dal punto e virgola e i numeri usano il separatore decimale della lingua dell'utente.
-    In caso di errore, per esempio un file che non si pu&ograve; scrivere, la finestra resta aperta per correggere e riprovare.</p>
+    <p>Numeri e date sono valori veri, con i decimali delle <i>Impostazioni</i>, e restano tali qualunque sia la lingua del programma
+    che apre il file; ogni foglio ha la prima riga bloccata e il filtro automatico. Un foglio di Excel contiene al massimo
+    1.048.576 righe: se le righe sono di pi&ugrave; continuano su altri fogli, per esempio <i>Righe ordine (2)</i>.
+    Se il file esiste gi&agrave; il programma chiede se sostituirlo, e alla fine se aprire il file creato.
+    In caso di errore, per esempio un file che non si pu&ograve; scrivere perch&eacute; &egrave; aperto in Excel, la finestra resta
+    aperta per correggere e riprovare.</p>
     <br/>
     <table cellpadding="5">
     <tr>

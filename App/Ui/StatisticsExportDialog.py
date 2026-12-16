@@ -52,30 +52,15 @@ class Ui_StatisticsExportDialog(object):
 
         self.gridLayout.addWidget(self.label, 0, 0, 1, 1)
 
-        self.lineEditHeadersFileName = QLineEdit(StatisticsExportDialog)
-        self.lineEditHeadersFileName.setObjectName(u"lineEditHeadersFileName")
+        self.lineEditFileName = QLineEdit(StatisticsExportDialog)
+        self.lineEditFileName.setObjectName(u"lineEditFileName")
 
-        self.gridLayout.addWidget(self.lineEditHeadersFileName, 0, 1, 1, 1)
+        self.gridLayout.addWidget(self.lineEditFileName, 0, 1, 1, 1)
 
-        self.pushButtonSelectHeaders = QPushButton(StatisticsExportDialog)
-        self.pushButtonSelectHeaders.setObjectName(u"pushButtonSelectHeaders")
+        self.pushButtonSelect = QPushButton(StatisticsExportDialog)
+        self.pushButtonSelect.setObjectName(u"pushButtonSelect")
 
-        self.gridLayout.addWidget(self.pushButtonSelectHeaders, 0, 2, 1, 1)
-
-        self.label_4 = QLabel(StatisticsExportDialog)
-        self.label_4.setObjectName(u"label_4")
-
-        self.gridLayout.addWidget(self.label_4, 1, 0, 1, 1)
-
-        self.lineEditDetailsFileName = QLineEdit(StatisticsExportDialog)
-        self.lineEditDetailsFileName.setObjectName(u"lineEditDetailsFileName")
-
-        self.gridLayout.addWidget(self.lineEditDetailsFileName, 1, 1, 1, 1)
-
-        self.pushButtonSelectDetails = QPushButton(StatisticsExportDialog)
-        self.pushButtonSelectDetails.setObjectName(u"pushButtonSelectDetails")
-
-        self.gridLayout.addWidget(self.pushButtonSelectDetails, 1, 2, 1, 1)
+        self.gridLayout.addWidget(self.pushButtonSelect, 0, 2, 1, 1)
 
 
         self.verticalLayout.addLayout(self.gridLayout)
@@ -132,10 +117,8 @@ class Ui_StatisticsExportDialog(object):
 
         self.verticalLayout_3.addWidget(self.buttonBox)
 
-        QWidget.setTabOrder(self.lineEditHeadersFileName, self.pushButtonSelectHeaders)
-        QWidget.setTabOrder(self.pushButtonSelectHeaders, self.lineEditDetailsFileName)
-        QWidget.setTabOrder(self.lineEditDetailsFileName, self.pushButtonSelectDetails)
-        QWidget.setTabOrder(self.pushButtonSelectDetails, self.checkBoxIncludeAll)
+        QWidget.setTabOrder(self.lineEditFileName, self.pushButtonSelect)
+        QWidget.setTabOrder(self.pushButtonSelect, self.checkBoxIncludeAll)
         QWidget.setTabOrder(self.checkBoxIncludeAll, self.comboBoxFromEvent)
         QWidget.setTabOrder(self.comboBoxFromEvent, self.comboBoxToEvent)
 
@@ -149,10 +132,8 @@ class Ui_StatisticsExportDialog(object):
     def retranslateUi(self, StatisticsExportDialog):
         StatisticsExportDialog.setWindowTitle(QCoreApplication.translate("StatisticsExportDialog", u"Statistics export", None))
         self.labelIcon.setText(QCoreApplication.translate("StatisticsExportDialog", u"Icon", None))
-        self.label.setText(QCoreApplication.translate("StatisticsExportDialog", u"Headers file", None))
-        self.pushButtonSelectHeaders.setText(QCoreApplication.translate("StatisticsExportDialog", u"Select...", None))
-        self.label_4.setText(QCoreApplication.translate("StatisticsExportDialog", u"Details file", None))
-        self.pushButtonSelectDetails.setText(QCoreApplication.translate("StatisticsExportDialog", u"Select...", None))
+        self.label.setText(QCoreApplication.translate("StatisticsExportDialog", u"File", None))
+        self.pushButtonSelect.setText(QCoreApplication.translate("StatisticsExportDialog", u"Select...", None))
         self.checkBoxIncludeAll.setText(QCoreApplication.translate("StatisticsExportDialog", u"Include ALL events", None))
         self.groupBoxFromEvent.setTitle(QCoreApplication.translate("StatisticsExportDialog", u"From event", None))
         self.groupBoxToEvent.setTitle(QCoreApplication.translate("StatisticsExportDialog", u"To event", None))

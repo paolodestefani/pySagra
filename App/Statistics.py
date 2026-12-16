@@ -30,24 +30,16 @@ This module provide a print statistic launcher
 
 # standard library
 import logging
-import csv
-import decimal
+import os
 
 # pandas
 #import pandas as pd
 
 # PySide6
 from PySide6.QtCore import QSettings
-from PySide6.QtCore import QDir
-from PySide6.QtCore import QByteArray
-from PySide6.QtCore import QDate
-from PySide6.QtCore import QDateTime
-from PySide6.QtCore import QTime
-from PySide6.QtCore import QLocale
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QDialog
 from PySide6.QtWidgets import QMessageBox
-from PySide6.QtWidgets import QFileDialog
 from PySide6.QtWidgets import QDialogButtonBox
 
 # application modules
@@ -63,6 +55,10 @@ from App.Widget.Dialog import PrintDialog
 from App.Database.Statistics import load_statistic_bi_data
 from App.Common.L10n import _tr
 from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 from App.System.Help import addHelpAction
 
 
@@ -70,54 +66,55 @@ from App.System.Help import addHelpAction
 logger = logging.getLogger(__name__)
 
 
-def csv_header():
+def header_columns() -> list[tuple[str, ct]]:
+    "Columns of the bi_order_header view"
     return [
-        _tr('Statistics Export', 'Company ID'),
-        _tr('Statistics Export', 'Event ID'),
-        _tr('Statistics Export', 'Event description'),
-        _tr('Statistics Export', 'Order number'),
-        _tr('Statistics Export', 'Order date'),
-        _tr('Statistics Export', 'Order time'),
-        _tr('Statistics Export', 'Order date time'),
-        _tr('Statistics Export', 'Fulfillment date'),
-        _tr('Statistics Export', 'Stat order date'),
-        _tr('Statistics Export', 'Stat L/D'),
-        _tr('Statistics Export', 'Cash desk'),
-        _tr('Statistics Export', 'Delivery'),
-        _tr('Statistics Export', 'Payment'),
-        _tr('Statistics Export', 'WO'),
-        _tr('Statistics Export', 'Table number'),
-        _tr('Statistics Export', 'Customer name'),
-        _tr('Statistics Export', 'Customer contact'), 
-        _tr('Statistics Export', 'Covers'), 
-        _tr('Statistics Export', 'Total Amount'), 
-        _tr('Statistics Export', 'Discount'),
-        _tr('Statistics Export', 'Cash')
-        ]
-    
-def csv_line():
+        (_tr('Statistics Export', 'Company ID'), ct.INT),
+        (_tr('Statistics Export', 'Event ID'), ct.INT),
+        (_tr('Statistics Export', 'Event description'), ct.TEXT),
+        (_tr('Statistics Export', 'Order number'), ct.INT),
+        (_tr('Statistics Export', 'Order date'), ct.DATE),
+        (_tr('Statistics Export', 'Order time'), ct.TIME),
+        (_tr('Statistics Export', 'Order date time'), ct.DATETIME),
+        (_tr('Statistics Export', 'Fulfillment date'), ct.DATETIME),
+        (_tr('Statistics Export', 'Stat order date'), ct.DATE),
+        (_tr('Statistics Export', 'Stat L/D'), ct.TEXT),
+        (_tr('Statistics Export', 'Cash desk'), ct.TEXT),
+        (_tr('Statistics Export', 'Delivery'), ct.TEXT),
+        (_tr('Statistics Export', 'Payment'), ct.TEXT),
+        (_tr('Statistics Export', 'WO'), ct.BOOL),
+        (_tr('Statistics Export', 'Table number'), ct.TEXT),
+        (_tr('Statistics Export', 'Customer name'), ct.TEXT),
+        (_tr('Statistics Export', 'Customer contact'), ct.TEXT),
+        (_tr('Statistics Export', 'Covers'), ct.INT),
+        (_tr('Statistics Export', 'Total Amount'), ct.AMOUNT),
+        (_tr('Statistics Export', 'Discount'), ct.AMOUNT),
+        (_tr('Statistics Export', 'Cash'), ct.AMOUNT)]
+
+
+def line_columns() -> list[tuple[str, ct]]:
+    "Columns of the bi_order_line view"
     return [
-        _tr('Statistics Export', 'Company ID'),
-        _tr('Statistics Export', 'Event ID'),
-        _tr('Statistics Export', 'Event description'),
-        _tr('Statistics Export', 'Order number'), 
-        _tr('Statistics Export', 'Order date'),
-        _tr('Statistics Export', 'Order time'),
-        _tr('Statistics Export', 'Stat order date'),
-        _tr('Statistics Export', 'Stat L/D'),
-        _tr('Statistics Export', 'Delivery'),
-        _tr('Statistics Export', 'Payment'),
-        _tr('Statistics Export', 'Table number'),
-        _tr('Statistics Export', 'Customer name'),
-        _tr('Statistics Export', 'Department'),
-        _tr('Statistics Export', 'I/T'),
-        _tr('Statistics Export', 'Item'),
-        _tr('Statistics Export', 'Variants'),
-        _tr('Statistics Export', 'Item with variants'),
-        _tr('Statistics Export', 'Quantity'),
-        _tr('Statistics Export', 'Price'),
-        _tr('Statistics Export', 'Amount')
-        ]
+        (_tr('Statistics Export', 'Company ID'), ct.INT),
+        (_tr('Statistics Export', 'Event ID'), ct.INT),
+        (_tr('Statistics Export', 'Event description'), ct.TEXT),
+        (_tr('Statistics Export', 'Order number'), ct.INT),
+        (_tr('Statistics Export', 'Order date'), ct.DATE),
+        (_tr('Statistics Export', 'Order time'), ct.TIME),
+        (_tr('Statistics Export', 'Stat order date'), ct.DATE),
+        (_tr('Statistics Export', 'Stat L/D'), ct.TEXT),
+        (_tr('Statistics Export', 'Delivery'), ct.TEXT),
+        (_tr('Statistics Export', 'Payment'), ct.TEXT),
+        (_tr('Statistics Export', 'Table number'), ct.TEXT),
+        (_tr('Statistics Export', 'Customer name'), ct.TEXT),
+        (_tr('Statistics Export', 'Department'), ct.TEXT),
+        (_tr('Statistics Export', 'I/T'), ct.TEXT),
+        (_tr('Statistics Export', 'Item'), ct.TEXT),
+        (_tr('Statistics Export', 'Variants'), ct.TEXT),
+        (_tr('Statistics Export', 'Item with variants'), ct.TEXT),
+        (_tr('Statistics Export', 'Quantity'), ct.QUANTITY),
+        (_tr('Statistics Export', 'Price'), ct.PRICE),
+        (_tr('Statistics Export', 'Amount'), ct.AMOUNT)]
 
 
 # def statisticsAnalysis(action: QAction, checked: bool = False) -> None:
@@ -187,15 +184,15 @@ class StatisticsExportDialog(QDialog):
         st = QSettings()
         if st.value("StatisticsExport/Geometry"):
             self.restoreGeometry(st.value("StatisticsExport/Geometry"))
-        self.ui.lineEditHeadersFileName.setText(st.value("StatisticsExport/HeadersFileName", ""))
-        self.ui.lineEditDetailsFileName.setText(st.value("StatisticsExport/DetailsFileName", ""))
+        self.ui.lineEditFileName.setText(str(st.value("StatisticsExport/FileName", "")))
+        # the file chosen with the save dialog, that already asked to replace it
+        self.confirmedFile = ''
         self.ui.checkBoxIncludeAll.setChecked(st.value("StatisticsExport/IncludeAll", 'false') == 'true')
         self.ui.comboBoxFromEvent.setCurrentIndex(int(str(st.value("StatisticsExport/FromEvent", '0')))) # int(str(obj)) for mypy
         self.ui.comboBoxToEvent.setCurrentIndex(int(str(st.value("StatisticsExport/ToEvent", '0')))) # int(str(obj)) for mypy
         # signal slot connections
         self.ui.checkBoxIncludeAll.toggled.connect(self.includeAllEvents)
-        self.ui.pushButtonSelectHeaders.clicked.connect(self.selectHeadersClicked)
-        self.ui.pushButtonSelectDetails.clicked.connect(self.selectDetailsClicked)
+        self.ui.pushButtonSelect.clicked.connect(self.selectClicked)
 
     def includeAllEvents(self, checked) -> None:
         if checked:
@@ -207,37 +204,14 @@ class StatisticsExportDialog(QDialog):
             self.ui.groupBoxFromEvent.setEnabled(True)
             self.ui.groupBoxToEvent.setEnabled(True)
 
-    def selectHeadersClicked(self) -> None:
-        if self.ui.lineEditHeadersFileName.text():
-            path = self.ui.lineEditHeadersFileName.text()
-        else:
-            path = QDir.currentPath()
-        fname, t = QFileDialog.getSaveFileName(self,
-                                               _tr("View", "Select file name and path"),
-                                               path,
-                                               _tr("View", "Comma separated values (*.csv);;All files (*.*)"))
+    def selectClicked(self) -> None:
+        "Choose the file, headers and lines are two sheets of it"
+        fname = xlsxFileName(self, self.ui.lineEditFileName.text().strip() or self.windowTitle())
         if not fname: # clicked cancel
             return
-        self.ui.lineEditHeadersFileName.setText(fname)
-        # save export path
-        st = QSettings()
-        st.setValue("StatisticsExport/HeadersFileName", fname)
-
-    def selectDetailsClicked(self) -> None:
-        if self.ui.lineEditDetailsFileName.text():
-            path = self.ui.lineEditDetailsFileName.text()
-        else:
-            path = QDir.currentPath()
-        fname, t = QFileDialog.getSaveFileName(self,
-                                               _tr("Statistics", "Select file name and path"),
-                                               path,
-                                               _tr("Statistics", "Comma separated values (*.csv);;All files (*.*)"))
-        if not fname: # clicked cancel
-            return
-        self.ui.lineEditDetailsFileName.setText(fname)
-        # save export path
-        st = QSettings()
-        st.setValue("StatisticsExport/DetailsFileName", fname)
+        self.ui.lineEditFileName.setText(fname)
+        self.confirmedFile = fname
+        QSettings().setValue("StatisticsExport/FileName", fname)
 
     def accept(self) -> None:
         "Proceed on export data"
@@ -252,51 +226,38 @@ class StatisticsExportDialog(QDialog):
                 return
             fromEvent = int(self.ui.comboBoxFromEvent.currentData())
             toEvent = int(self.ui.comboBoxToEvent.currentData())
-        fnameh = self.ui.lineEditHeadersFileName.text().strip()
-        fnamel = self.ui.lineEditDetailsFileName.text().strip()
-        if not fnameh or not fnamel:
+        fname = self.ui.lineEditFileName.text().strip()
+        if not fname:
             QMessageBox.warning(self,
                                 _tr('MessageDialog', 'Warning'),
-                                _tr('Statistics', 'Select the headers and the details file names'))
+                                _tr('Statistics', 'Select the file name'))
             return
-        # decimal numbers written with the decimal separator of the user locale
-        decimalPoint = session['qlocale'].decimalPoint()
+        # a file remembered from a previous export or written by hand is replaced only if the user says so
+        if os.path.exists(fname) and fname != self.confirmedFile and QMessageBox.question(
+                self,
+                _tr('MessageDialog', "Question"),
+                _tr('Statistics', "The file {} already exists: replace it?").format(fname),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No) == QMessageBox.StandardButton.No:
+            return
         # database and file errors: the dialog stays open, the user can fix and retry
         with gui_exception_context(self, _tr('Statistics', 'Statistics export')) as outcome:
-            for view, fn, hfunc in (('bi_order_header', fnameh, csv_header), ('bi_order_line', fnamel, csv_line)):
-                # write to csv file
-                # with the BOM Excel reads the file as UTF-8, without it the accented letters go wrong
-                with open(fn, 'w', encoding="utf-8-sig", newline='') as f:
-                    writer = csv.writer(f, delimiter=';', quotechar='"', quoting=csv.QUOTE_MINIMAL)
-                    writer.writerow(hfunc())
-                    for r in load_statistic_bi_data(view, fromEvent, toEvent):
-                        row = []
-                        for c in r:
-                            match c:
-                                case QByteArray():
-                                    data = 'BINARY DATA'
-                                case QDate() | QDateTime() | QTime():
-                                    data = session['qlocale'].toString(c, QLocale.FormatType.ShortFormat)
-                                case bool():
-                                    data = "I" if c else "O"
-                                case float() | decimal.Decimal():
-                                    data = str(c).replace(".", decimalPoint)
-                                case None:
-                                    data = ''
-                                case _:
-                                    data = str(c)
-                            row.append(data)
-                        writer.writerow(row)
+            book = XlsxFile(fname)
+            book.table(_tr('Xlsx', 'Orders'), header_columns(),
+                       load_statistic_bi_data('bi_order_header', fromEvent, toEvent))
+            book.table(_tr('Xlsx', 'Order lines'), line_columns(),
+                       load_statistic_bi_data('bi_order_line', fromEvent, toEvent))
+            book.close()
         if not outcome.ok:
             return
-        QMessageBox.information(self,
-                                _tr('MessageDialog', 'Information'),
-                                _tr('Statistics', 'Operation completed successfully'))
         # save settings
         st = QSettings()
+        st.setValue("StatisticsExport/FileName", fname)
         st.setValue("StatisticsExport/IncludeAll", self.ui.checkBoxIncludeAll.isChecked())
         st.setValue("StatisticsExport/FromEvent", self.ui.comboBoxFromEvent.currentIndex())
         st.setValue("StatisticsExport/ToEvent", self.ui.comboBoxToEvent.currentIndex())
+        # export completed: the user can open the file
+        xlsxDone(self, fname)
         super().accept()
 
 

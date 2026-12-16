@@ -4,19 +4,23 @@
   </head>
   <body style="font-family: Arial, Sans-Serif;">
     <h1>Export statistical data</h1>
-    <p>This form exports the statistical data to two CSV files, header and detail, to be opened with a spreadsheet:</p>
+    <p>This form exports the statistical data to an Excel workbook (<i>.xlsx</i>), to be opened with a spreadsheet such as
+    Excel, LibreOffice or Numbers:</p>
     <p><img src="img/statistics_export.png" /></p>
     <h2>Parameters</h2>
     <ul>
-      <li><i>Headers file</i>: name and path of the file with one row for each order (date, time, day part, cash desk, delivery, table,
-      customer, covers, amounts).</li>
-      <li><i>Details file</i>: name and path of the file with one row for each ordered item (department, item, variants,
-      quantity, price, amount).</li>
+      <li><i>File</i>: name and path of the file. It holds two sheets: <i>Orders</i>, with one row for each order (date, time,
+      day part, cash desk, delivery, table, customer, covers, amounts), and <i>Order lines</i>, with one row for each ordered
+      item (department, item, variants, quantity, price, amount).</li>
       <li><i>From event</i> and <i>To event</i>: choose the events to export, or <i>Include ALL events</i>
         to take all of them at once.</li>
     </ul>
-    <p>The fields are separated by a semicolon and the numbers use the decimal separator of the user's language.
-    If there is an error, for example a file that cannot be written, the window stays open to correct and try again.</p>
+    <p>Numbers and dates are real values, with the decimals of the <i>Settings</i>, whatever the language of the program that
+    opens the file; every sheet has the first row frozen and the autofilter. An Excel sheet holds 1,048,576 rows at most: more
+    rows go on other sheets, for example <i>Order lines (2)</i>.
+    When the file already exists the program asks whether to replace it, and at the end whether to open the new file.
+    If there is an error, for example a file that cannot be written because it is open in Excel, the window stays open to
+    correct and try again.</p>
     <br/>
     <table cellpadding="5">
     <tr>

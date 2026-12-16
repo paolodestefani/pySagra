@@ -66,3 +66,22 @@ WHERE user_code = {user};"""
     # Unified context managers in the recommended evaluation order
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
+
+
+def user_company_export(codes: list[str]) -> list[tuple]:
+    "The companies of the given users for the export: user, company, profile, menu and toolbar"
+    script = t"""
+SELECT
+    uc.app_user_code,
+    c.description,
+    uc.profile_code,
+    uc.menu_code,
+    uc.toolbar_code
+FROM system.app_user_company uc
+JOIN system.company c ON c.company_id = uc.company_id
+WHERE uc.app_user_code = ANY({codes}::text[])
+ORDER BY uc.app_user_code, c.description;"""
+    # Unified context managers in the recommended evaluation order
+    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+        cur.execute(script)
+        return cur.fetchall()

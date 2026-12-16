@@ -51,6 +51,9 @@ from App.Ui.ConnectionHistoryWidget import Ui_ConnectionHistoryWidget
 from App.Common.L10n import _tr
 from App.Widget.Form import FormViewManager
 from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 
 
 # logger
@@ -153,8 +156,16 @@ class ConnectionForm(FormViewManager):
                 kill_client(pid)
 
     def export(self) -> None:
-        "Export current connections list to file"
-        self.ui.tableView.exportView()
+        "The current connections in an xlsx file"
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            book = XlsxFile(file_name)
+            book.model(self.tabName, self.model)
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)
 
 
 class ConnectionHistoryForm(FormViewManager):
@@ -256,5 +267,13 @@ class ConnectionHistoryForm(FormViewManager):
             )
 
     def export(self) -> None:
-        "Export connections history list to file"
-        self.ui.tableView.exportView()
+        "The connections history in an xlsx file"
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            book = XlsxFile(file_name)
+            book.model(self.tabName, self.model)
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)
