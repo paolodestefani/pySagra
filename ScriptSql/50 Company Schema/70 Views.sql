@@ -99,7 +99,7 @@ SELECT
         SELECT 
             t.event		        AS event,
             i.item_id 	        AS item,
-            round(min(t.available/ik.quantity), 2) AS available -- quantity is the minimum of each component quantity, link quantity
+            floor(min(t.available/ik.quantity)) AS available -- the whole units the components allow: the minimum of each component available / link quantity
         FROM company.item i
         JOIN company.item_part ik ON ik.item_id = i.item_id
         JOIN (-- quantity for each child
@@ -122,7 +122,7 @@ SELECT
         SELECT 
             s.event 		    AS event,
             i.item_id		    AS item,
-            round(min(s.available/im.quantity), 2) AS available -- quantity is the minimum of each component quantity, link quantity
+            floor(min(s.available/im.quantity)) AS available -- the whole units the components allow: the minimum of each component available / link quantity
         FROM company.item i
         JOIN company.item_part im ON i.item_id = im.item_id
         JOIN (
@@ -140,7 +140,7 @@ SELECT
             SELECT 
                 t.event         AS event,
                 i.item_id       AS item,
-                round(min(t.available/ik.quantity), 2) AS available -- available is the minimum of each component quantity, link quantity
+                floor(min(t.available/ik.quantity)) AS available -- the whole units the components allow: the minimum of each component available / link quantity
             FROM company.item i
             JOIN company.item_part ik ON ik.item_id = i.item_id
             JOIN (-- quantity for each child

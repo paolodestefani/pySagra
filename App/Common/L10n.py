@@ -109,9 +109,12 @@ def toCurrency(val: decimal.Decimal | float | int) -> str:
 def formatNumber(val: decimal.Decimal | float | int, decimals: int) -> str:
     """Return a number with the separators of the current locale, thousands always grouped.
     QLocale follows the CLDR minimum grouping digits: Italian and Spanish numbers
-    get the group separator from 10.000 only, 1234,50 instead of 1.234,50"""
+    get the group separator from 10.000 only, 1234,50 instead of 1.234,50.
+    Halves are rounded up, as Excel and the reports do: format() alone rounds them
+    to the even digit, 54,5 would be 54 on screen and 55 in an exported file"""
     locale: QLocale = session['qlocale']
-    text = format(decimal.Decimal(str(val)), f",.{decimals}f")
+    value = decimal.Decimal(str(val)).quantize(decimal.Decimal(1).scaleb(-decimals), decimal.ROUND_HALF_UP)
+    text = format(value if value else abs(value), f",.{decimals}f")   # 0 and not -0 for -0,4
     separators: dict[str, str | int | None] = {',': locale.groupSeparator(), '.': locale.decimalPoint()}
     return text.translate(str.maketrans(separators))
 

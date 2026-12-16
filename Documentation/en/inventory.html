@@ -34,7 +34,7 @@
     <h2>Availability of kits and menus</h2>
     <p>The kits and the menus have no stock of their own: the <i>Kit availability</i> and <i>Menu availability</i> tables show how many can still be sold,
     computed from the components with inventory control.</p>
-    <p>The availability of a kit is the availability of its component with the lowest availability. The same goes for the menus.</p>
+    <p>The availability of a kit is the number of whole kits that can be made: for every component its availability is divided by its quantity in the kit and the lowest value is taken, without decimals. With 25 portions of a component that is in the kit with quantity 2, 12 kits can be sold. The same goes for the menus.</p>
     <h2>Export</h2>
     <p>The <i>Export</i> button writes the inventory of the event in a file with three sheets: the items with load, unload, stock, ordered and available, then <i>Kits</i> and <i>Menus</i> with their availability. The file is an Excel workbook (<i>.xlsx</i>) that LibreOffice and Numbers open too: the numbers are real values, with the decimals of the <i>Settings</i>. Every sheet has the first row frozen and the autofilter.</p>
     <br/>
