@@ -54,6 +54,7 @@ from App import session
 from App import currentIcon
 from App.Database.Settings import Settings
 from App.Database.Order import rebuild_order_departments
+from App.Database.Order import order_export
 from App.Database.PriceList import get_event_item_price
 from App.Database.Department import department_list
 from App.Database.Models import OrderHeaderIndexModel
@@ -77,6 +78,10 @@ from App.Common.Scripting import scriptInit
 from App.Common.Scripting import scriptMethod
 from App.Common.ExceptionHandler import report_exception_context
 from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 from App.Report.Order import printOrderReport
 
 
@@ -467,6 +472,74 @@ class OrderForm(FormIndexManager):
         "Print order list"
         dialog = PrintDialog(self, 'ORDER_LIST')
         dialog.show()
+
+    @scriptMethod
+    def export(self) -> None:
+        "The orders of the list in an xlsx file: headers, lines and department orders"
+        ids = [r[ordi.ID] for r in self.indexModel.dataSet]
+        limit = self.indexModel.limitCondition
+        if limit and len(ids) >= limit and QMessageBox.question(
+                self,
+                _tr('MessageDialog', "Question"),
+                _tr('OrderArchive', "The list holds only the first {} orders of the filter: "
+                    "export them anyway?").format(limit),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No) == QMessageBox.StandardButton.No:
+            return
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        day_part, delivery, status = dict(dayPartMapping()), dict(deliveryType()), dict(orderStatus())
+        order = [(_tr('Models', 'Event'), ct.TEXT),
+                 (_tr('Models', 'Number'), ct.INT),
+                 (_tr('Models', 'Stat. date'), ct.DATE),
+                 (_tr('Models', 'Lunch/Dinner'), ct.TEXT)]
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            headers, lines, departments = order_export(ids)
+            book = XlsxFile(file_name)
+            book.table(_tr('Xlsx', 'Orders'),
+                       [(_tr('Models', 'Event'), ct.TEXT),
+                        (_tr('Models', 'Number'), ct.INT),
+                        (_tr('Models', 'Date/time'), ct.DATETIME),
+                        (_tr('Models', 'Stat. date'), ct.DATE),
+                        (_tr('Models', 'Lunch/Dinner'), ct.TEXT),
+                        (_tr('Models', 'Cash desk'), ct.TEXT),
+                        (_tr('Models', 'Delivery'), ct.TEXT),
+                        (_tr('Models', 'EP'), ct.BOOL),
+                        (_tr('Models', 'WO'), ct.BOOL),
+                        (_tr('Models', 'Table'), ct.TEXT),
+                        (_tr('Models', 'Customer name'), ct.TEXT),
+                        (_tr('Models', 'Customer contact'), ct.TEXT),
+                        (_tr('Models', 'Covers'), ct.INT),
+                        (_tr('Models', 'Total amount'), ct.AMOUNT),
+                        (_tr('Models', 'Discount'), ct.AMOUNT),
+                        (_tr('Models', 'Cash'), ct.AMOUNT),
+                        (_tr('Models', 'Change'), ct.AMOUNT),
+                        (_tr('Models', 'Status'), ct.TEXT),
+                        (_tr('Models', 'Fulfillment date'), ct.DATETIME),
+                        (_tr('Models', 'User Ins'), ct.TEXT),
+                        (_tr('Models', 'Date Ins'), ct.DATETIME),
+                        (_tr('Models', 'User Update'), ct.TEXT),
+                        (_tr('Models', 'Date Update'), ct.DATETIME)],
+                       (r[:4] + (day_part.get(r[4], r[4]), r[5], delivery.get(r[6], r[6])) + r[7:17]
+                        + (status.get(r[17], r[17]),) + r[18:] for r in headers))
+            book.table(_tr('Xlsx', 'Order lines'),
+                       order + [(_tr('Models', 'Item'), ct.TEXT),
+                                (_tr('Models', 'Variants'), ct.TEXT),
+                                (_tr('Models', 'Quantity'), ct.QUANTITY),
+                                (_tr('Models', 'Price'), ct.PRICE),
+                                (_tr('Models', 'Amount'), ct.AMOUNT)],
+                       (r[:3] + (day_part.get(r[3], r[3]),) + r[4:] for r in lines))
+            book.table(_tr('Xlsx', 'Department orders'),
+                       order + [(_tr('Models', 'Department'), ct.TEXT),
+                                (_tr('Models', 'Note'), ct.TEXT),
+                                (_tr('Models', 'Other departments'), ct.TEXT),
+                                (_tr('Models', 'Barcode'), ct.TEXT),
+                                (_tr('Models', 'Fulfillment date'), ct.DATETIME)],
+                       (r[:3] + (day_part.get(r[3], r[3]),) + r[4:] for r in departments))
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)
 
     @scriptMethod
     def reprint(self, checked=False):

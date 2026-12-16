@@ -289,3 +289,75 @@ WHERE
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
         return cur.fetchall()
+
+
+def item_export(ids: list[int]) -> tuple[list[tuple], ...]:
+    """The given items for the export, by department and sorting: items, variants, kit parts,
+    menu parts, price lists of the company and prices (item_id, price_list_id, price)"""
+    script_item = t"""
+SELECT
+    i.item_id,
+    i.item_type,
+    i.description,
+    i.customer_description,
+    d.description,
+    i.sorting,
+    i.pos_row,
+    i.pos_column,
+    i.normal_background_color,
+    i.normal_text_color,
+    i.has_variants,
+    i.has_inventory_control,
+    i.has_delivered_control,
+    i.is_kit_part,
+    i.is_menu_part,
+    i.is_salable,
+    i.is_web_available,
+    i.web_sorting,
+    i.is_obsolete
+FROM item i
+JOIN department d ON d.department_id = i.department_id
+WHERE i.item_id = ANY({ids}::bigint[])
+ORDER BY d.sorting, d.description, i.sorting, i.description;"""
+    script_variant = t"""
+SELECT
+    i.description,
+    v.variant_description,
+    v.sorting,
+    v.price_delta
+FROM item_variant v
+JOIN item i ON i.item_id = v.item_id
+WHERE v.item_id = ANY({ids}::bigint[])
+ORDER BY i.description, v.sorting, v.variant_description;"""
+    script_part = t"""
+SELECT
+    k.item_type,
+    i.description,
+    p.description,
+    k.quantity
+FROM item_part k
+JOIN item i ON i.item_id = k.item_id
+JOIN item p ON p.item_id = k.part_id
+WHERE k.item_id = ANY({ids}::bigint[])
+ORDER BY i.description, p.description;"""
+    script_price_list = t"""
+SELECT
+    price_list_id,
+    description
+FROM price_list
+WHERE company_id = system.pa_current_company()
+ORDER BY description;"""
+    script_price = t"""
+SELECT
+    item_id,
+    price_list_id,
+    price
+FROM price_list_item
+WHERE item_id = ANY({ids}::bigint[]);"""
+    # Unified context managers in the recommended evaluation order
+    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+        result = []
+        for script in (script_item, script_variant, script_part, script_price_list, script_price):
+            cur.execute(script)
+            result.append(cur.fetchall())
+        return tuple(result)

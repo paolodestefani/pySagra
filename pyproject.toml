@@ -17,6 +17,7 @@ dependencies = [
     "python-barcode",
     "qrcode",
     "pillow",
+    "XlsxWriter>=3.2.1",   # 3.2.1: check boxes
 ]
 
 [project.optional-dependencies]
@@ -27,5 +28,5 @@ dev = [
 
 [[tool.mypy.overrides]]
 # libraries without type information
-module = ["escpos.*", "barcode.*", "qrcode.*"]
+module = ["escpos.*", "barcode.*", "qrcode.*", "xlsxwriter.*"]
 ignore_missing_imports = true

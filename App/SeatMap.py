@@ -44,10 +44,15 @@ from PySide6.QtWidgets import QSizePolicy
 # application modules
 from App import session
 from App.Database.SeatMap import table_delete
+from App.Database.SeatMap import seat_map_export
 from App.Database.Models import SeatMapModel
 from App.Database.Settings import Settings
 from App.Common.L10n import _tr
 from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 from App.Common.Scripting import scriptInit
 from App.Common.Scripting import scriptMethod
 from App.Ui.SeatMapWidget import Ui_SeatMapWidget
@@ -271,7 +276,39 @@ class SeatMapForm(FormManager[Ui_SeatMapWidget]):
         "Tables report"
         dialog = PrintDialog(self, 'TABLE')
         dialog.show()
-        
+
+    @scriptMethod
+    def export(self) -> None:
+        "The tables shown in an xlsx file: their list and the map drawn as in the order entry"
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        ids = [i for r in range(self.model.rowCount())
+               if (i := self.model.data(self.model.index(r, sm.ID), Qt.ItemDataRole.EditRole)) is not None]
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            rows = seat_map_export(ids)
+            book = XlsxFile(file_name)
+            book.table(_tr('Xlsx', 'Tables'),
+                       [(_tr('Models', 'Table code'), ct.TEXT),
+                        (_tr('Models', 'Row'), ct.INT),
+                        (_tr('Models', 'Column'), ct.INT),
+                        (_tr('Models', 'Text color'), ct.COLOR),
+                        (_tr('Models', 'Background color'), ct.COLOR),
+                        (_tr('Models', 'Unavailable'), ct.BOOL),
+                        (_tr('Models', 'Obsolete'), ct.BOOL)],
+                       rows)
+            # the map: every table in its cell with its colors, the obsolete ones left out
+            sheet = book.book.add_worksheet(_tr('Xlsx', 'Map')[:31])
+            sheet.set_column(0, max((r[2] for r in rows), default=1), 8)
+            for code, row, column, text, background, unavailable, obsolete in rows:
+                if not obsolete:
+                    sheet.write_string(row - 1, column - 1, code, book.color(background, text))
+            sheet.set_landscape()
+            sheet.fit_to_pages(1, 0)
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)
+
     def backgroundColorButtonClicked(self, button: ButtonColor) -> None:
         "Choose the button's background color for example buttons"
         color = QColorDialog.getColor(Qt.GlobalColor.white, self)

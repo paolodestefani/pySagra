@@ -86,3 +86,23 @@ WHERE
         cur.execute(script)
         return cur.fetchone() is not None
 
+
+
+def seat_map_export(ids: list[int]) -> list[tuple]:
+    "The given tables for the export, in grid order"
+    script = t"""
+SELECT
+    table_code,
+    pos_row,
+    pos_column,
+    text_color,
+    background_color,
+    is_unavailable,
+    is_obsolete
+FROM seat_map
+WHERE seat_map_id = ANY({ids}::bigint[])
+ORDER BY pos_row, pos_column;"""
+    # Unified context managers in the recommended evaluation order
+    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+        cur.execute(script)
+        return cur.fetchall()

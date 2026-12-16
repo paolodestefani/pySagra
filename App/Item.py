@@ -44,6 +44,11 @@ from PySide6.QtWidgets import QDialog
 from App import session
 from App import currentIcon
 from App.Common.L10n import _tr
+from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 from App.Common.Scripting import scriptInit
 from App.Common.Scripting import scriptMethod
 from App.Common.Gui import get_colors
@@ -67,6 +72,7 @@ from App.Database.Lookup import menu_part_lookup
 from App.Database.Lookup import department_lookup
 from App.Database.Lookup import price_list_lookup
 from App.Database.Item import get_variants
+from App.Database.Item import item_export
 from App.Ui.ItemWidget import Ui_ItemWidget
 from App.Ui.ChooseItemDialog import Ui_ChooseItemDialog
 
@@ -482,3 +488,58 @@ class ItemForm(FormIndexManager):
         "Items report"
         dialog = PrintDialog(self, 'ITEM')
         dialog.show()
+
+    @scriptMethod
+    def export(self) -> None:
+        "The items of the list in an xlsx file, with variants, parts and a price column for each price list"
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        ids = [r[iti.ID] for r in self.indexModel.dataSet]
+        types = dict(itemType())
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            items, variants, parts, price_lists, prices = item_export(ids)
+            book = XlsxFile(file_name)
+            book.table(_tr('Xlsx', 'Items'),
+                       [(_tr('Models', 'Item type'), ct.TEXT),
+                        (_tr('Models', 'Item description'), ct.TEXT),
+                        (_tr('Models', 'Item description for customer'), ct.TEXT),
+                        (_tr('Models', 'Department'), ct.TEXT),
+                        (_tr('Models', 'Sorting'), ct.INT),
+                        (_tr('Models', 'Row'), ct.INT),
+                        (_tr('Models', 'Column'), ct.INT),
+                        (_tr('Models', 'Background color'), ct.COLOR),
+                        (_tr('Models', 'Text color'), ct.COLOR),
+                        (_tr('Models', 'Item with variants'), ct.BOOL),
+                        (_tr('Models', 'Inventory control'), ct.BOOL),
+                        (_tr('Models', 'Delivered control'), ct.BOOL),
+                        (_tr('Models', 'Kit part'), ct.BOOL),
+                        (_tr('Models', 'Menu part'), ct.BOOL),
+                        (_tr('Models', 'Salable'), ct.BOOL),
+                        (_tr('Models', 'Web available'), ct.BOOL),
+                        (_tr('Models', 'Web sorting'), ct.INT),
+                        (_tr('Models', 'Obsolete'), ct.BOOL)],
+                       ((types.get(r[1], r[1]),) + r[2:] for r in items))
+            book.table(_tr('Xlsx', 'Variants'),
+                       [(_tr('Models', 'Item'), ct.TEXT),
+                        (_tr('Models', 'Variant description'), ct.TEXT),
+                        (_tr('Models', 'Sorting'), ct.INT),
+                        (_tr('Models', 'Price delta'), ct.PRICE)],
+                       variants)
+            for kind, name, column in (('K', _tr('Xlsx', 'Kit parts'), _tr('Models', 'Kit')),
+                                       ('M', _tr('Xlsx', 'Menu parts'), _tr('Models', 'Menu'))):
+                book.table(name,
+                           [(column, ct.TEXT),
+                            (_tr('Models', 'Part'), ct.TEXT),
+                            (_tr('Models', 'Quantity'), ct.QUANTITY)],
+                           (r[1:] for r in parts if r[0] == kind))
+            # one row for each item, one column for each price list
+            price = {(item_id, list_id): p for item_id, list_id, p in prices}
+            book.table(_tr('Xlsx', 'Prices'),
+                       [(_tr('Models', 'Item'), ct.TEXT), (_tr('Models', 'Department'), ct.TEXT)]
+                       + [(desc, ct.PRICE) for _, desc in price_lists],
+                       ((r[2], r[4]) + tuple(price.get((r[0], list_id)) for list_id, _ in price_lists)
+                        for r in items))
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)

@@ -99,3 +99,35 @@ WHERE e.event_id = {event_id}
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
         return next(cur, (None,))[0]
+
+
+def price_list_export(ids: list[int]) -> tuple[list[tuple], list[tuple]]:
+    """The given price lists for the export: the price lists (price_list_id, description) and
+    the items with a price in one of them, by department and sorting
+    (item_id, item type, item, department, price_list_id, price)"""
+    script_price_list = t"""
+SELECT
+    price_list_id,
+    description
+FROM price_list
+WHERE price_list_id = ANY({ids}::bigint[])
+ORDER BY description;"""
+    script_price = t"""
+SELECT
+    i.item_id,
+    i.item_type,
+    i.description,
+    d.description,
+    p.price_list_id,
+    p.price
+FROM price_list_item p
+JOIN item i ON i.item_id = p.item_id
+JOIN department d ON d.department_id = i.department_id
+WHERE p.price_list_id = ANY({ids}::bigint[])
+ORDER BY d.sorting, d.description, i.sorting, i.description;"""
+    # Unified context managers in the recommended evaluation order
+    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+        cur.execute(script_price_list)
+        price_lists = cur.fetchall()
+        cur.execute(script_price)
+        return price_lists, cur.fetchall()

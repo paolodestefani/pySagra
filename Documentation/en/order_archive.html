@@ -53,6 +53,8 @@
     an order with no covers does not generate a covers copy. With no printer set the copy is generated anyway, shown in preview.</p>
     <p>New orders are created only from the <i>Order entry</i> window. Deleting an order also deletes its
     rows, and updates the inventory and the delivered quantities.</p>
+    <h2>Export</h2>
+    <p>The <i>Export</i> button writes the orders of the list, that is the ones of the active filter, in a file with the sheets <i>Orders</i> (the headers), <i>Order lines</i> and <i>Department orders</i>; lines and department orders show event, number, statistic date and lunch/dinner of their order. When the filter has a maximum number of rows and the list reaches it, the filter may hold more orders: the program says so before exporting. The file is an Excel workbook (<i>.xlsx</i>) that LibreOffice and Numbers open too: numbers and dates are real values, with the decimals of the <i>Settings</i>, and the yes/no fields are check boxes (TRUE/FALSE in the programs that do not show them). Every sheet has the first row frozen and the autofilter.</p>
     <br/>
     <table cellpadding="5">
     <tr>

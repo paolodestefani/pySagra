@@ -462,3 +462,79 @@ class Order():
         else:
             appconn.commit()
             return t, used_dep
+
+
+def order_export(ids: list[int]) -> tuple[list[tuple], list[tuple], list[tuple]]:
+    """The given orders for the export, in order of insert: headers, lines and department orders,
+    the lines and the department orders with event, number, statistic date and day part of their order"""
+    script_header = t"""
+SELECT
+    e.description,
+    h.order_number,
+    h.order_date_time,
+    h.stat_order_date,
+    h.stat_order_day_part,
+    h.cash_desk,
+    h.delivery,
+    h.is_electronic_payment,
+    h.is_from_web,
+    h.table_num,
+    h.customer_name,
+    h.customer_contact,
+    h.covers,
+    h.total_amount,
+    h.discount,
+    h.cash,
+    h.change,
+    h.status,
+    h.fulfillment_date,
+    h.created_by,
+    h.created_at,
+    h.updated_by,
+    h.updated_at
+FROM order_header h
+JOIN event e ON e.event_id = h.event_id
+WHERE h.order_header_id = ANY({ids}::bigint[])
+ORDER BY h.order_header_id;"""
+    script_line = t"""
+SELECT
+    e.description,
+    h.order_number,
+    h.stat_order_date,
+    h.stat_order_day_part,
+    i.description,
+    l.variants,
+    l.quantity,
+    l.price,
+    l.amount
+FROM order_line l
+JOIN order_header h ON h.order_header_id = l.order_header_id
+JOIN event e ON e.event_id = h.event_id
+JOIN item i ON i.item_id = l.item_id
+WHERE l.order_header_id = ANY({ids}::bigint[])
+ORDER BY l.order_header_id, l.order_line_id;"""
+    script_department = t"""
+SELECT
+    e.description,
+    h.order_number,
+    h.stat_order_date,
+    h.stat_order_day_part,
+    d.description,
+    hd.note,
+    hd.other_departments,
+    hd.barcode,
+    hd.fulfillment_date
+FROM order_header_department hd
+JOIN order_header h ON h.order_header_id = hd.order_header_id
+JOIN event e ON e.event_id = h.event_id
+JOIN department d ON d.department_id = hd.department_id
+WHERE hd.order_header_id = ANY({ids}::bigint[])
+ORDER BY hd.order_header_id, d.sorting, d.description;"""
+    # Unified context managers in the recommended evaluation order
+    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+        cur.execute(script_header)
+        headers = cur.fetchall()
+        cur.execute(script_line)
+        lines = cur.fetchall()
+        cur.execute(script_department)
+        return headers, lines, cur.fetchall()

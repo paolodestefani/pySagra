@@ -28,6 +28,7 @@ This module provides a form manager for price list and related objects
 """
 
 # standard library
+from decimal import Decimal
 from enum import IntEnum
 import logging
 
@@ -46,6 +47,7 @@ from App.Database.Models import PriceListModel
 from App.Database.Models import PriceListItemModel
 from App.Database.PriceList import duplicate_price_list
 from App.Database.PriceList import events_using
+from App.Database.PriceList import price_list_export
 from App.Widget.Delegate import RelationDelegate
 from App.Widget.Delegate import PriceDelegate
 from App.Widget.Form import FormIndexManager
@@ -53,6 +55,10 @@ from App.Widget.Dialog import PrintDialog
 from App.Ui.PriceListWidget import Ui_PriceListWidget
 from App.Common.L10n import _tr
 from App.Common.ExceptionHandler import gui_exception_context
+from App.Common.Xlsx import XlsxFile
+from App.Common.Xlsx import ct
+from App.Common.Xlsx import xlsxFileName
+from App.Common.Xlsx import xlsxDone
 from App.Common.Scripting import scriptInit
 from App.Common.Scripting import scriptMethod
 
@@ -240,3 +246,27 @@ class PriceListForm(FormIndexManager):
         "Price list report"
         dialog = PrintDialog(self, 'PRICE_LIST')
         dialog.show()
+
+    @scriptMethod
+    def export(self) -> None:
+        "The price lists of the list in an xlsx file: one row for each item, one column for each price list"
+        file_name = xlsxFileName(self, self.tabName)
+        if not file_name:
+            return
+        ids = [r[pli.ID] for r in self.indexModel.dataSet]
+        with gui_exception_context(self, _tr('Xlsx', 'Export')) as outcome:
+            price_lists, prices = price_list_export(ids)
+            items: dict[int, tuple] = {}            # item_id: (item, department), in the query order
+            price: dict[tuple[int, int], Decimal] = {}  # (item_id, price_list_id): price
+            for item_id, _, desc, department, list_id, p in prices:
+                items.setdefault(item_id, (desc, department))
+                price[(item_id, list_id)] = p
+            book = XlsxFile(file_name)
+            book.table(_tr('Xlsx', 'Prices'),
+                       [(_tr('Models', 'Item'), ct.TEXT), (_tr('Models', 'Department'), ct.TEXT)]
+                       + [(desc, ct.PRICE) for _, desc in price_lists],
+                       (row + tuple(price.get((item_id, list_id)) for list_id, _ in price_lists)
+                        for item_id, row in items.items()))
+            book.close()
+        if outcome.ok:
+            xlsxDone(self, file_name)
