@@ -422,7 +422,8 @@ class StatisticalAnalysisForm(QWidget):
                 walk(idx, here)
         walk(QModelIndex(), [])
         try:
-            with open(file_name, 'w', encoding="utf-8", newline='') as f:
+            # with the BOM Excel reads the file as UTF-8, without it the accented letters go wrong
+            with open(file_name, 'w', encoding="utf-8-sig", newline='') as f:
                 writer = csv.writer(f, delimiter=';', quotechar='"', quoting=csv.QUOTE_MINIMAL)
                 writer.writerow([names[i] for i in levels] + [self.model.columns[c] for c in columns])
                 for row in rows:

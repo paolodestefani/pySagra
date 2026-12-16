@@ -697,7 +697,8 @@ class EnhancedTableView(LayoutViewMixin, QTableView):
                 column_delegates[col_idx] = self.itemDelegateForColumn(col_idx)
         # open and write directly to the CSV file safely
         try:
-            with open(file_name, 'w', encoding="utf-8", newline='') as f:
+            # with the BOM Excel reads the file as UTF-8, without it the accented letters go wrong
+            with open(file_name, 'w', encoding="utf-8-sig", newline='') as f:
                 writer = csv.writer(f, delimiter=';', quotechar='"', quoting=csv.QUOTE_MINIMAL)
                 # write Header Row
                 header_row = [model.headerData(col_idx, Qt.Orientation.Horizontal) for col_idx in visible_columns]

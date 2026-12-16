@@ -265,7 +265,8 @@ class StatisticsExportDialog(QDialog):
         with gui_exception_context(self, _tr('Statistics', 'Statistics export')) as outcome:
             for view, fn, hfunc in (('bi_order_header', fnameh, csv_header), ('bi_order_line', fnamel, csv_line)):
                 # write to csv file
-                with open(fn, 'w', encoding="utf-8", newline='') as f:
+                # with the BOM Excel reads the file as UTF-8, without it the accented letters go wrong
+                with open(fn, 'w', encoding="utf-8-sig", newline='') as f:
                     writer = csv.writer(f, delimiter=';', quotechar='"', quoting=csv.QUOTE_MINIMAL)
                     writer.writerow(hfunc())
                     for r in load_statistic_bi_data(view, fromEvent, toEvent):
