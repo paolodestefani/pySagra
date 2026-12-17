@@ -116,6 +116,11 @@ VALUES
 ('m_full_it', 'fst', 'Statistiche', 30, 'M', Null),
 ('m_full_it', 'ftl', 'Strumenti', 40, 'M', Null),
 
+('m_full_th', 'ffi', 'ข้อมูลหลัก', 10, 'M', Null), -- System is 1, Edit is 15, Help is 99
+('m_full_th', 'fac', 'กิจกรรม', 20, 'M', Null),
+('m_full_th', 'fst', 'สถิติ', 30, 'M', Null),
+('m_full_th', 'ftl', 'เครื่องมือ', 40, 'M', Null),
+
 -- file menu
 ('ffi', 'fficdk', Null, 1, 'A', 'app_file_cash_desk'),
 ('ffi', 'ffiesp', Null, 2, 'A', 'app_file_escpos_printer'),
@@ -159,6 +164,11 @@ VALUES
 ('m_default_it', 'dac', 'Attività', 20, 'M', Null),
 ('m_default_it', 'dst', 'Statistiche', 30, 'M', Null),
 ('m_default_it', 'dtl', 'Strumenti', 40, 'M', Null),
+
+('m_default_th', 'dfi', 'ข้อมูลหลัก', 10, 'M', Null), -- System is 1, Edit is 15, Help is 99
+('m_default_th', 'dac', 'กิจกรรม', 20, 'M', Null),
+('m_default_th', 'dst', 'สถิติ', 30, 'M', Null),
+('m_default_th', 'dtl', 'เครื่องมือ', 40, 'M', Null),
 
 -- file menu
 ('dfi', 'dficdk', Null, 1, 'A', 'app_file_cash_desk'),

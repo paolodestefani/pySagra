@@ -4514,11 +4514,15 @@ COPY system.menu_toolbar (created_at, created_by, updated_at, updated_by, object
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	M	m_full_en	Full menu	t
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	M	m_default_en	Default menu	t
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	M	m_full_it	Menu completo	t
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	M	m_full_th	เมนูเต็ม	t
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	M	m_default_it	Menu predefinito	t
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	M	m_default_th	เมนูเริ่มต้น	t
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	T	t_full_en	Full	t
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	T	t_default_en	Default	t
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	T	t_full_it	Completa	t
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	T	t_full_th	เต็ม	t
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	T	t_default_it	Predefinita	t
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	T	t_default_th	เริ่มต้น	t
 \.
 
 
@@ -4531,8 +4535,11 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_full_en	ae	Edit	15	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_full_en	fh	Help	99	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_full_it	fs	Sistema	1	M	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_full_th	fs	ระบบ	1	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_full_it	ae	Modifica	15	M	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_full_th	ae	แก้ไข	15	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_full_it	fh	Aiuto	99	M	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_full_th	fh	ช่วยเหลือ	99	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	fs	fscc	\N	1	A	sys_change_company
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	fs	fss1	\N	2	S	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	fs	fscp	\N	3	A	sys_change_password
@@ -4581,8 +4588,11 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_default_en	ae	Edit	15	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_default_en	dh	Help	99	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_default_it	ds	Sistema	1	M	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_default_th	ds	ระบบ	1	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_default_it	ae	Modifica	15	M	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_default_th	ae	แก้ไข	15	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_default_it	dh	Aiuto	99	M	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	m_default_th	dh	ช่วยเหลือ	99	M	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	ds	dscc	\N	1	A	sys_change_company
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	ds	dss1	\N	2	S	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	ds	dscp	\N	3	A	sys_change_password
@@ -4600,7 +4610,9 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_full_en	tae	Edit	2	T	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_full_en	tfqa	Quick access	4	T	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_full_it	tae	Modifica	2	T	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_full_th	tae	แก้ไข	2	T	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_full_it	tfqa	Accesso rapido	4	T	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_full_th	tfqa	เข้าถึงด่วน	4	T	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	tae	taene	\N	1	A	edit_new
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	tae	taesa	\N	2	A	edit_save
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	tae	taede	\N	3	A	edit_delete
@@ -4620,15 +4632,21 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_default_en	tae	Edit	2	T	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_default_en	tdqa	Quick access	4	T	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_default_it	tae	Modifica	2	T	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_default_th	tae	แก้ไข	2	T	\N
 2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_default_it	tdqa	Accesso rapido	4	T	\N
+2026-12-08 17:51:18.823+01	system	2026-12-08 17:51:18.823+01	system	0	t_default_th	tdqa	เข้าถึงด่วน	4	T	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_en	ffi	File	10	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_en	fac	Activity	20	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_en	fst	Statistics	30	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_en	ftl	Tools	40	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_it	ffi	Archivi	10	M	\N
+2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_th	ffi	ข้อมูลหลัก	10	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_it	fac	Attività	20	M	\N
+2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_th	fac	กิจกรรม	20	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_it	fst	Statistiche	30	M	\N
+2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_th	fst	สถิติ	30	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_it	ftl	Strumenti	40	M	\N
+2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_full_th	ftl	เครื่องมือ	40	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	ffi	fficdk	\N	1	A	app_file_cash_desk
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	ffi	ffiesp	\N	2	A	app_file_escpos_printer
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	ffi	ffidep	\N	3	A	app_file_department
@@ -4662,9 +4680,13 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_en	dst	Statistics	30	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_en	dtl	Tools	40	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_it	dfi	Archivi	10	M	\N
+2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_th	dfi	ข้อมูลหลัก	10	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_it	dac	Attività	20	M	\N
+2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_th	dac	กิจกรรม	20	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_it	dst	Statistiche	30	M	\N
+2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_th	dst	สถิติ	30	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_it	dtl	Strumenti	40	M	\N
+2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	m_default_th	dtl	เครื่องมือ	40	M	\N
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	dfi	dficdk	\N	1	A	app_file_cash_desk
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	dfi	dfiesp	\N	1	A	app_file_escpos_printer
 2026-12-08 17:51:18.907+01	system	2026-12-08 17:51:18.907+01	system	0	dfi	dfidep	\N	2	A	app_file_department

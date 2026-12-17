@@ -129,7 +129,10 @@ VALUES
 ('M', 'm_default_en', 'Default menu', true),
 -- IT menu
 ('M', 'm_full_it', 'Menu completo', true),
-('M', 'm_default_it', 'Menu predefinito', true);
+('M', 'm_default_it', 'Menu predefinito', true),
+-- TH menu
+('M', 'm_full_th', 'เมนูเต็ม', true),
+('M', 'm_default_th', 'เมนูเริ่มต้น', true);
 
 -- MENU ITEMS
 INSERT INTO menu_toolbar_item (parent, child, description, sorting, node_type, action_code) 
@@ -142,6 +145,10 @@ VALUES
 ('m_full_it', 'fs', 'Sistema', 1, 'M', Null),
 ('m_full_it', 'ae', 'Modifica', 15, 'M', Null),
 ('m_full_it', 'fh', 'Aiuto', 99, 'M', Null),
+
+('m_full_th', 'fs', 'ระบบ', 1, 'M', Null),
+('m_full_th', 'ae', 'แก้ไข', 15, 'M', Null),
+('m_full_th', 'fh', 'ช่วยเหลือ', 99, 'M', Null),
 
 ('fs', 'fscc', Null, 1, 'A', 'sys_change_company'),
 ('fs', 'fss1', Null, 2, 'S', Null),
@@ -198,6 +205,10 @@ VALUES
 ('m_default_it', 'ae', 'Modifica', 15, 'M', Null),
 ('m_default_it', 'dh', 'Aiuto', 99, 'M', Null),
 
+('m_default_th', 'ds', 'ระบบ', 1, 'M', Null),
+('m_default_th', 'ae', 'แก้ไข', 15, 'M', Null),
+('m_default_th', 'dh', 'ช่วยเหลือ', 99, 'M', Null),
+
 ('ds', 'dscc', Null, 1, 'A', 'sys_change_company'),
 ('ds', 'dss1', Null, 2, 'S', Null),
 ('ds', 'dscp', Null, 3, 'A', 'sys_change_password'),
@@ -221,7 +232,10 @@ VALUES
 ('T', 't_default_en', 'Default', True),
 -- IT
 ('T', 't_full_it', 'Completa', True),
-('T', 't_default_it', 'Predefinita', True);
+('T', 't_default_it', 'Predefinita', True),
+-- TH
+('T', 't_full_th', 'เต็ม', True),
+('T', 't_default_th', 'เริ่มต้น', True);
 
 -- TOOLBAR ITEMS
 INSERT INTO menu_toolbar_item (parent, child, description, sorting, node_type, action_code) 
@@ -232,6 +246,9 @@ VALUES
 
 ('t_full_it', 'tae', 'Modifica', 2, 'T', Null),
 ('t_full_it', 'tfqa', 'Accesso rapido', 4, 'T', Null),
+
+('t_full_th', 'tae', 'แก้ไข', 2, 'T', Null),
+('t_full_th', 'tfqa', 'เข้าถึงด่วน', 4, 'T', Null),
 
 ('tae', 'taene', Null, 1, 'A', 'edit_new'),
 ('tae', 'taesa', Null, 2, 'A', 'edit_save'),
@@ -254,7 +271,10 @@ VALUES
 ('t_default_en', 'tae', 'Edit', 2, 'T', Null),
 ('t_default_en', 'tdqa', 'Quick access', 4, 'T', Null),
 ('t_default_it', 'tae', 'Modifica', 2, 'T', Null),
-('t_default_it', 'tdqa', 'Accesso rapido', 4, 'T', Null);
+('t_default_it', 'tdqa', 'Accesso rapido', 4, 'T', Null),
+
+('t_default_th', 'tae', 'แก้ไข', 2, 'T', Null),
+('t_default_th', 'tdqa', 'เข้าถึงด่วน', 4, 'T', Null);
 
 
 -- DEFAULT USERS

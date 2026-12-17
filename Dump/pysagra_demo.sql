@@ -8256,15 +8256,23 @@ COPY system.menu_toolbar (created_at, created_by, updated_at, updated_by, object
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	M	m_full_en	Full menu	t
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	M	m_default_en	Default menu	t
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	M	m_full_it	Menu completo	t
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	M	m_full_th	เมนูเต็ม	t
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	M	m_default_it	Menu predefinito	t
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	M	m_default_th	เมนูเริ่มต้น	t
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	T	t_full_en	Full	t
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	T	t_default_en	Default	t
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	T	t_full_it	Completa	t
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	T	t_full_th	เต็ม	t
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	T	t_default_it	Predefinita	t
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	T	t_default_th	เริ่มต้น	t
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	M	m_cashier_it	Solo cassa	f
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	M	m_cashier_th	เฉพาะจุดชำระเงิน	f
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	T	t_cashier_it	Solo cassa	f
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	T	t_cashier_th	เฉพาะจุดชำระเงิน	f
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	M	m_progress_it	Solo avanzamento ordini	f
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	M	m_progress_th	เฉพาะติดตามออร์เดอร์	f
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	T	t_progress_it	Solo avanzamento ordini	f
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	T	t_progress_th	เฉพาะติดตามออร์เดอร์	f
 \.
 
 
@@ -8277,8 +8285,11 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_full_en	ae	Edit	15	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_full_en	fh	Help	99	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_full_it	fs	Sistema	1	M	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_full_th	fs	ระบบ	1	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_full_it	ae	Modifica	15	M	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_full_th	ae	แก้ไข	15	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_full_it	fh	Aiuto	99	M	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_full_th	fh	ช่วยเหลือ	99	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	fs	fscc	\N	1	A	sys_change_company
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	fs	fss1	\N	2	S	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	fs	fscp	\N	3	A	sys_change_password
@@ -8327,8 +8338,11 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_default_en	ae	Edit	15	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_default_en	dh	Help	99	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_default_it	ds	Sistema	1	M	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_default_th	ds	ระบบ	1	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_default_it	ae	Modifica	15	M	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_default_th	ae	แก้ไข	15	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_default_it	dh	Aiuto	99	M	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	m_default_th	dh	ช่วยเหลือ	99	M	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	ds	dscc	\N	1	A	sys_change_company
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	ds	dss1	\N	2	S	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	ds	dscp	\N	3	A	sys_change_password
@@ -8346,7 +8360,9 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_full_en	tae	Edit	2	T	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_full_en	tfqa	Quick access	4	T	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_full_it	tae	Modifica	2	T	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_full_th	tae	แก้ไข	2	T	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_full_it	tfqa	Accesso rapido	4	T	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_full_th	tfqa	เข้าถึงด่วน	4	T	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	tae	taene	\N	1	A	edit_new
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	tae	taesa	\N	2	A	edit_save
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	tae	taede	\N	3	A	edit_delete
@@ -8365,15 +8381,21 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_default_en	tae	Edit	2	T	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_default_en	tdqa	Quick access	4	T	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_default_it	tae	Modifica	2	T	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_default_th	tae	แก้ไข	2	T	\N
 2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_default_it	tdqa	Accesso rapido	4	T	\N
+2026-11-17 20:40:15.545+01	system	2026-11-17 20:40:15.545+01	system	0	t_default_th	tdqa	เข้าถึงด่วน	4	T	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_en	ffi	File	10	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_en	fac	Activity	20	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_en	fst	Statistics	30	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_en	ftl	Tools	40	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_it	ffi	Archivi	10	M	\N
+2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_th	ffi	ข้อมูลหลัก	10	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_it	fac	Attività	20	M	\N
+2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_th	fac	กิจกรรม	20	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_it	fst	Statistiche	30	M	\N
+2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_th	fst	สถิติ	30	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_it	ftl	Strumenti	40	M	\N
+2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_full_th	ftl	เครื่องมือ	40	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	ffi	fficdk	\N	1	A	app_file_cash_desk
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	ffi	ffiesp	\N	2	A	app_file_escpos_printer
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	ffi	ffidep	\N	3	A	app_file_department
@@ -8407,9 +8429,13 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_en	dst	Statistics	30	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_en	dtl	Tools	40	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_it	dfi	Archivi	10	M	\N
+2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_th	dfi	ข้อมูลหลัก	10	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_it	dac	Attività	20	M	\N
+2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_th	dac	กิจกรรม	20	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_it	dst	Statistiche	30	M	\N
+2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_th	dst	สถิติ	30	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_it	dtl	Strumenti	40	M	\N
+2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	m_default_th	dtl	เครื่องมือ	40	M	\N
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	dfi	dficdk	\N	1	A	app_file_cash_desk
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	dfi	dfiesp	\N	1	A	app_file_escpos_printer
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	dfi	dfidep	\N	2	A	app_file_department
@@ -8439,10 +8465,15 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	dtl	dtldel	\N	2	A	app_tools_delete
 2026-11-17 20:40:15.616+01	system	2026-11-17 20:40:15.616+01	system	0	dtl	dtlcpy	\N	3	A	app_tools_copy
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_it	cs	Sistema	10	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_th	cs	ระบบ	10	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_it	cfi	Archivi	20	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_th	cfi	ข้อมูลหลัก	20	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_it	ae	Modifica	30	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_th	ae	แก้ไข	30	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_it	cac	Attività	40	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_th	cac	กิจกรรม	40	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_it	ch	Aiuto	99	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_cashier_th	ch	ช่วยเหลือ	99	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	cs	cscc	\N	1	A	sys_change_company
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	cs	css1	\N	2	S	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	cs	cscp	\N	3	A	sys_change_password
@@ -8464,13 +8495,20 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	cac	cacsp2	\N	6	S	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	cac	cacins	\N	7	A	app_activity_sales_summary
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	t_cashier_it	tae	Modifica	2	T	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	t_cashier_th	tae	แก้ไข	2	T	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	t_cashier_it	tsqa	Accesso rapido	4	T	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	t_cashier_th	tsqa	เข้าถึงด่วน	4	T	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	tsqa	tsqaord	\N	1	T	app_activity_order_entry
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_it	ps	Sistema	10	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_th	ps	ระบบ	10	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_it	pfi	Archivi	20	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_th	pfi	ข้อมูลหลัก	20	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_it	ae	Modifica	30	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_th	ae	แก้ไข	30	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_it	pac	Attività	40	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_th	pac	กิจกรรม	40	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_it	ph	Aiuto	99	M	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	m_progress_th	ph	ช่วยเหลือ	99	M	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	ps	sscc	\N	1	A	sys_change_company
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	ps	pss1	\N	2	S	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	ps	pscp	\N	3	A	sys_change_password
@@ -8489,7 +8527,9 @@ COPY system.menu_toolbar_item (created_at, created_by, updated_at, updated_by, o
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	pfi	pfiord	\N	2	A	app_file_order
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	pac	pacord	\N	1	A	app_activity_order_progress
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	t_progress_it	tae	Modifica	2	T	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	t_progress_th	tae	แก้ไข	2	T	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	t_progress_it	tpqa	Accesso rapido	4	T	\N
+2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	t_progress_th	tpqa	เข้าถึงด่วน	4	T	\N
 2026-11-17 20:40:15.621+01	system	2026-11-17 20:40:15.621+01	system	0	tpqa	tpqaord	\N	1	T	app_activity_order_progress
 2026-11-17 20:40:15.616+01	system	2026-11-25 21:26:36.426+01	system	1	tfqa	tfqaord	\N	1	A	app_activity_order_entry
 2026-11-17 20:40:15.616+01	system	2026-11-25 21:26:36.426+01	system	1	tdqa	tdqaord	\N	1	A	app_activity_order_entry
