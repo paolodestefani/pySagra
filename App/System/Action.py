@@ -396,7 +396,7 @@ def createActionDictionary(mw) -> None:
         'edit_export',
         None,
         _tr("Action", 'Export data'),
-        _tr("Action", 'Export data to a csv file'),
+        _tr("Action", 'Export data to an Excel file'),
         _tr("Action", 'Export data'),
         QAction.MenuRole.NoRole)
 

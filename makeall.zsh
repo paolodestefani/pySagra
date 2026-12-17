@@ -22,11 +22,12 @@ echo "Updating translation file"
 sources=("${(@f)$(find App -name '*.py' -not -path 'App/Ui/*' | sort)}")
 forms=("${(@f)$(find App/Ui -name '*.ui' -not -name 'AnalysisWidget.ui' | sort)}")
 pyside6-lupdate pySagra.py $sources $forms \
-	-tr-function-alias translate+=_tr -noobsolete -ts Translation/ts/pySagra_it.ts
+	-tr-function-alias translate+=_tr -noobsolete -ts Translation/ts/pySagra_it.ts Translation/ts/pySagra_th.ts
 
 pyside6-lrelease Translation/ts/pySagra_it.ts -qm Translation/pySagra_it.qm
+pyside6-lrelease Translation/ts/pySagra_th.ts -qm Translation/pySagra_th.qm
 
-echo "Translation file updated"
+echo "Translation files updated"
 
 echo "Creating resource file"
 

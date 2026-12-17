@@ -429,8 +429,8 @@ insieme a questo programma. In caso contrario, consulta
     </message>
     <message>
         <location filename="../../App/System/Action.py" line="399"/>
-        <source>Export data to a csv file</source>
-        <translation>Esporta i dati su un file csv</translation>
+        <source>Export data to an Excel file</source>
+        <translation>Esporta i dati su un file Excel</translation>
     </message>
     <message>
         <location filename="../../App/System/Action.py" line="405"/>
