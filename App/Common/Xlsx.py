@@ -179,14 +179,6 @@ class XlsxFile:
             case ct.DATE | ct.TIME | ct.DATETIME:
                 if isinstance(value, (QDate, QTime, QDateTime)):   # as the database adapters return them
                     value = value.toPython()
-                elif isinstance(value, str):   # ISO text, as the statistics views return them
-                    match kind:
-                        case ct.DATE:
-                            value = datetime.date.fromisoformat(value)
-                        case ct.TIME:
-                            value = datetime.time.fromisoformat(value)
-                        case _:
-                            value = datetime.datetime.fromisoformat(value)
                 if isinstance(value, datetime.datetime) and value.tzinfo is not None:
                     value = value.astimezone().replace(tzinfo=None)   # local time, Excel has no time zones
                 if isinstance(value, datetime.time):
