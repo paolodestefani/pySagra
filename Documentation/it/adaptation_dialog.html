@@ -15,13 +15,17 @@
     </ul>
     <p>considerare nelle operazioni seguenti:</p>
     <ul>
-      <li><i>Esporta</i>: salva in una cartella le personalizzazioni del tipo scelto; un file esistente viene sovrascritto solo
-      dopo conferma</li>
-      <li><i>Importa</i>: carica le personalizzazioni da un file. L'importazione avviene tutta insieme: se fallisce, non viene
-      caricato nulla</li>
-      <li><i>Cancella</i>: elimina, dopo conferma, tutte le personalizzazioni del tipo scelto presenti nel database corrente</li>
+      <li><i>Esporta</i>: salva in un unico file le personalizzazioni dei tipi scelti; un file esistente viene sovrascritto solo
+      dopo conferma. I predefiniti dei singoli utenti non vengono esportati</li>
+      <li><i>Importa</i>: carica da un file le personalizzazioni dei tipi scelti; una personalizzazione con la stessa classe e
+      descrizione viene sostituita. L'importazione avviene tutta insieme: se fallisce, ad esempio per un report che non esiste
+      nel database, non viene caricato nulla</li>
+      <li><i>Cancella</i>: elimina, dopo conferma, le personalizzazioni dei tipi scelti presenti nel database corrente, insieme ai
+      predefiniti degli utenti; quelle di sistema vengono mantenute</li>
     </ul>
-    <p>Il formato dei file generati/letti ha estensione psa ed &egrave; un json contenente tutti i parametri delle personalizzazioni.</p>
+    <p>I file hanno estensione json e contengono tutti i parametri delle personalizzazioni; i report sono indicati per metodo di
+    stampa, codice e localizzazione, cos&igrave; il file vale per qualsiasi database. Si possono importare anche i file psa delle
+    versioni precedenti.</p>
     <br/>
     <table cellpadding="5">
     <tr>

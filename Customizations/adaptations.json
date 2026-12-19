@@ -1,0 +1,4146 @@
+{
+    "application": "pySagra",
+    "client": "qt",
+    "version": 1,
+    "customizations": [
+        {
+            "kind": "item_view",
+            "class_name": "CashDesk",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        200
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        180
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        360
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "CompanyIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        120
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        80
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        80
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "CompanyUser",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        240
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        240
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        240
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ConnectionsHistory",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        100
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        120
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        120
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        120
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        160
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        120
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        120
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        120
+                    ],
+                    [
+                        9,
+                        9,
+                        true,
+                        240
+                    ],
+                    [
+                        10,
+                        10,
+                        true,
+                        100
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "CurrentConnection",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        100
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        120
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        120
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        150
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        120
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        150
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        120
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        80
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        180
+                    ],
+                    [
+                        9,
+                        9,
+                        true,
+                        120
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "Department",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        200
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        100
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        100
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        100
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "EscposPrinter",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        150
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        150
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        80
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        120
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        80
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        80
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        80
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        80
+                    ],
+                    [
+                        9,
+                        9,
+                        true,
+                        120
+                    ],
+                    [
+                        10,
+                        10,
+                        true,
+                        120
+                    ],
+                    [
+                        11,
+                        11,
+                        true,
+                        120
+                    ],
+                    [
+                        12,
+                        12,
+                        true,
+                        200
+                    ],
+                    [
+                        13,
+                        13,
+                        false,
+                        0
+                    ],
+                    [
+                        14,
+                        14,
+                        false,
+                        0
+                    ],
+                    [
+                        15,
+                        15,
+                        false,
+                        0
+                    ],
+                    [
+                        16,
+                        16,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "EventIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        360
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        120
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        120
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        240
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        100
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "Inventory",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        200
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        240
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        100
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        100
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        100
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        100
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        140
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ],
+                    [
+                        10,
+                        10,
+                        false,
+                        0
+                    ],
+                    [
+                        11,
+                        11,
+                        false,
+                        0
+                    ],
+                    [
+                        12,
+                        12,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ItemComponent",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        300
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ItemIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        100
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        220
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        80
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        60
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        60
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        60
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        110
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        110
+                    ],
+                    [
+                        9,
+                        9,
+                        true,
+                        80
+                    ],
+                    [
+                        10,
+                        10,
+                        true,
+                        80
+                    ],
+                    [
+                        11,
+                        11,
+                        true,
+                        80
+                    ],
+                    [
+                        12,
+                        12,
+                        true,
+                        80
+                    ],
+                    [
+                        13,
+                        13,
+                        true,
+                        80
+                    ],
+                    [
+                        14,
+                        14,
+                        true,
+                        80
+                    ],
+                    [
+                        15,
+                        15,
+                        false,
+                        0
+                    ],
+                    [
+                        16,
+                        16,
+                        false,
+                        0
+                    ],
+                    [
+                        17,
+                        17,
+                        true,
+                        80
+                    ],
+                    [
+                        18,
+                        18,
+                        false,
+                        0
+                    ],
+                    [
+                        19,
+                        19,
+                        false,
+                        0
+                    ],
+                    [
+                        20,
+                        20,
+                        false,
+                        0
+                    ],
+                    [
+                        21,
+                        21,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ItemMenu",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        300
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ItemPrice",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        200
+                    ],
+                    [
+                        2,
+                        2,
+                        false,
+                        0
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "itemsInventoryKit",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        100
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "itemsInventoryMenu",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        100
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ItemVariant",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        300
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        140
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "MenuIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        140
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        280
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        80
+                    ],
+                    [
+                        3,
+                        3,
+                        false,
+                        0
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "MenuItems",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        120
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        120
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        160
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        80
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        80
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        360
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "OrderArchiveDepartment",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        200
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        240
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        240
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        200
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        120
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ],
+                    [
+                        10,
+                        10,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "OrderArchiveDepartmentDetails",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        160
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        240
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "OrderArchiveDetail",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        240
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        240
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        80
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        120
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        120
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ],
+                    [
+                        10,
+                        10,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "OrderArchiveIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        200
+                    ],
+                    [
+                        3,
+                        3,
+                        false,
+                        0
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        100
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        100
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        100
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        100
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        100
+                    ],
+                    [
+                        9,
+                        9,
+                        true,
+                        100
+                    ],
+                    [
+                        10,
+                        10,
+                        true,
+                        100
+                    ],
+                    [
+                        11,
+                        11,
+                        true,
+                        60
+                    ],
+                    [
+                        12,
+                        12,
+                        true,
+                        60
+                    ],
+                    [
+                        13,
+                        13,
+                        true,
+                        100
+                    ],
+                    [
+                        14,
+                        14,
+                        false,
+                        0
+                    ],
+                    [
+                        15,
+                        15,
+                        true,
+                        100
+                    ],
+                    [
+                        16,
+                        16,
+                        true,
+                        100
+                    ],
+                    [
+                        17,
+                        17,
+                        true,
+                        100
+                    ],
+                    [
+                        18,
+                        18,
+                        false,
+                        0
+                    ],
+                    [
+                        19,
+                        19,
+                        false,
+                        0
+                    ],
+                    [
+                        20,
+                        20,
+                        true,
+                        100
+                    ],
+                    [
+                        21,
+                        21,
+                        true,
+                        100
+                    ],
+                    [
+                        22,
+                        22,
+                        false,
+                        0
+                    ],
+                    [
+                        23,
+                        23,
+                        false,
+                        0
+                    ],
+                    [
+                        24,
+                        24,
+                        false,
+                        0
+                    ],
+                    [
+                        25,
+                        25,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "OrderedDelivered",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        240
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        130
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        110
+                    ],
+                    [
+                        3,
+                        3,
+                        false,
+                        0
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        320
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        120
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        120
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "OrderNumbering",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        140
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        140
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        120
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "OrderPrintSettings",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        160
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        100
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        80
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        80
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        80
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        260
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        137
+                    ],
+                    [
+                        9,
+                        9,
+                        true,
+                        260
+                    ],
+                    [
+                        10,
+                        10,
+                        true,
+                        149
+                    ],
+                    [
+                        11,
+                        11,
+                        false,
+                        0
+                    ],
+                    [
+                        12,
+                        12,
+                        false,
+                        0
+                    ],
+                    [
+                        13,
+                        13,
+                        false,
+                        0
+                    ],
+                    [
+                        14,
+                        14,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "OrderProgress",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        false,
+                        0
+                    ],
+                    [
+                        3,
+                        3,
+                        false,
+                        0
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        100
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        100
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        100
+                    ],
+                    [
+                        9,
+                        9,
+                        true,
+                        100
+                    ],
+                    [
+                        10,
+                        10,
+                        true,
+                        100
+                    ],
+                    [
+                        11,
+                        11,
+                        true,
+                        100
+                    ],
+                    [
+                        12,
+                        12,
+                        true,
+                        100
+                    ],
+                    [
+                        13,
+                        13,
+                        true,
+                        100
+                    ],
+                    [
+                        14,
+                        14,
+                        true,
+                        100
+                    ],
+                    [
+                        15,
+                        15,
+                        true,
+                        100
+                    ],
+                    [
+                        16,
+                        16,
+                        true,
+                        100
+                    ],
+                    [
+                        17,
+                        17,
+                        true,
+                        100
+                    ],
+                    [
+                        18,
+                        18,
+                        false,
+                        0
+                    ],
+                    [
+                        19,
+                        19,
+                        false,
+                        0
+                    ],
+                    [
+                        20,
+                        20,
+                        true,
+                        100
+                    ],
+                    [
+                        21,
+                        21,
+                        true,
+                        100
+                    ],
+                    [
+                        22,
+                        22,
+                        true,
+                        100
+                    ],
+                    [
+                        23,
+                        23,
+                        true,
+                        100
+                    ],
+                    [
+                        24,
+                        24,
+                        true,
+                        100
+                    ],
+                    [
+                        25,
+                        25,
+                        true,
+                        100
+                    ],
+                    [
+                        26,
+                        26,
+                        true,
+                        100
+                    ],
+                    [
+                        27,
+                        27,
+                        true,
+                        100
+                    ],
+                    [
+                        28,
+                        28,
+                        false,
+                        0
+                    ],
+                    [
+                        29,
+                        29,
+                        false,
+                        0
+                    ],
+                    [
+                        30,
+                        30,
+                        false,
+                        0
+                    ],
+                    [
+                        31,
+                        31,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "PriceListDetail",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        300
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "PriceListIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        300
+                    ],
+                    [
+                        2,
+                        2,
+                        false,
+                        0
+                    ],
+                    [
+                        3,
+                        3,
+                        false,
+                        0
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ProfileAction",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        460
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        80
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        80
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        80
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ProfileIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        120
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        80
+                    ],
+                    [
+                        3,
+                        3,
+                        false,
+                        0
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ReportIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        60
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        100
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        280
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        120
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        180
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        400
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        80
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ],
+                    [
+                        10,
+                        10,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "SalesSummary",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        80
+                    ],
+                    [
+                        3,
+                        3,
+                        false,
+                        0
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        80
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        80
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ],
+                    [
+                        10,
+                        10,
+                        false,
+                        0
+                    ],
+                    [
+                        11,
+                        11,
+                        true,
+                        120
+                    ],
+                    [
+                        12,
+                        12,
+                        false,
+                        0
+                    ],
+                    [
+                        13,
+                        13,
+                        false,
+                        0
+                    ],
+                    [
+                        14,
+                        14,
+                        true,
+                        120
+                    ],
+                    [
+                        15,
+                        15,
+                        false,
+                        0
+                    ],
+                    [
+                        16,
+                        16,
+                        false,
+                        0
+                    ],
+                    [
+                        17,
+                        17,
+                        true,
+                        120
+                    ],
+                    [
+                        18,
+                        18,
+                        false,
+                        0
+                    ],
+                    [
+                        19,
+                        19,
+                        false,
+                        0
+                    ],
+                    [
+                        20,
+                        20,
+                        true,
+                        100
+                    ],
+                    [
+                        21,
+                        21,
+                        false,
+                        0
+                    ],
+                    [
+                        22,
+                        22,
+                        false,
+                        0
+                    ],
+                    [
+                        23,
+                        23,
+                        true,
+                        120
+                    ],
+                    [
+                        24,
+                        24,
+                        false,
+                        0
+                    ],
+                    [
+                        25,
+                        25,
+                        false,
+                        0
+                    ],
+                    [
+                        26,
+                        26,
+                        true,
+                        120
+                    ],
+                    [
+                        27,
+                        27,
+                        false,
+                        0
+                    ],
+                    [
+                        28,
+                        28,
+                        false,
+                        0
+                    ],
+                    [
+                        29,
+                        29,
+                        true,
+                        120
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ScriptingIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        240
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        200
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        100
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        440
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        100
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        80
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ],
+                    [
+                        10,
+                        10,
+                        false,
+                        0
+                    ],
+                    [
+                        11,
+                        11,
+                        false,
+                        0
+                    ],
+                    [
+                        12,
+                        12,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "SeatMap",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        false,
+                        0
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        100
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        60
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        60
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        120
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        120
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        110
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        110
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ],
+                    [
+                        10,
+                        10,
+                        false,
+                        0
+                    ],
+                    [
+                        11,
+                        11,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "StatisticalAnalysis",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        400
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        120
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        120
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        120
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ToolbarIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        140
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        280
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        80
+                    ],
+                    [
+                        3,
+                        3,
+                        false,
+                        0
+                    ],
+                    [
+                        4,
+                        4,
+                        false,
+                        0
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "ToolbarItems",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        120
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        120
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        160
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        80
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        80
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        360
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ],
+                    [
+                        9,
+                        9,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "UserCompany",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        200
+                    ],
+                    [
+                        1,
+                        1,
+                        false,
+                        0
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        220
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        220
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        220
+                    ],
+                    [
+                        5,
+                        5,
+                        false,
+                        0
+                    ],
+                    [
+                        6,
+                        6,
+                        false,
+                        0
+                    ],
+                    [
+                        7,
+                        7,
+                        false,
+                        0
+                    ],
+                    [
+                        8,
+                        8,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "item_view",
+            "class_name": "UserIndex",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "columns": [
+                    [
+                        0,
+                        0,
+                        true,
+                        100
+                    ],
+                    [
+                        1,
+                        1,
+                        true,
+                        230
+                    ],
+                    [
+                        2,
+                        2,
+                        true,
+                        80
+                    ],
+                    [
+                        3,
+                        3,
+                        true,
+                        110
+                    ],
+                    [
+                        4,
+                        4,
+                        true,
+                        110
+                    ],
+                    [
+                        5,
+                        5,
+                        true,
+                        110
+                    ],
+                    [
+                        6,
+                        6,
+                        true,
+                        110
+                    ],
+                    [
+                        7,
+                        7,
+                        true,
+                        110
+                    ],
+                    [
+                        8,
+                        8,
+                        true,
+                        150
+                    ],
+                    [
+                        9,
+                        9,
+                        true,
+                        120
+                    ],
+                    [
+                        10,
+                        10,
+                        true,
+                        140
+                    ],
+                    [
+                        11,
+                        11,
+                        false,
+                        0
+                    ],
+                    [
+                        12,
+                        12,
+                        false,
+                        0
+                    ],
+                    [
+                        13,
+                        13,
+                        false,
+                        0
+                    ],
+                    [
+                        14,
+                        14,
+                        false,
+                        0
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "COMPANY",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": [
+                    [
+                        0,
+                        "printDetails",
+                        "False"
+                    ],
+                    [
+                        1,
+                        "printImage",
+                        "False"
+                    ]
+                ]
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "company",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "COMPANY",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "company",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "EVENT",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "event",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "EVENT",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "event",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "INVENTORY",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "inventory",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "INVENTORY",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "inventory",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "INVENTORY",
+            "description": "Default Escpos",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "E",
+                "report_code": "escpos_inventory",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "INVENTORY",
+            "description": "Predefinita Escpos",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "E",
+                "report_code": "escpos_inventory",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ITEM",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "item",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ITEM",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "item",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ITEM",
+            "description": "Default detail",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": [
+                    [
+                        0,
+                        "printVariants",
+                        "False"
+                    ],
+                    [
+                        1,
+                        "printKitParts",
+                        "False"
+                    ],
+                    [
+                        2,
+                        "printMenuParts",
+                        "False"
+                    ],
+                    [
+                        3,
+                        "printPrices",
+                        "False"
+                    ]
+                ]
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "item_detail",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ITEM",
+            "description": "Dettagliata",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": [
+                    [
+                        0,
+                        "printVariants",
+                        "False"
+                    ],
+                    [
+                        1,
+                        "printKitParts",
+                        "False"
+                    ],
+                    [
+                        2,
+                        "printMenuParts",
+                        "False"
+                    ],
+                    [
+                        3,
+                        "printPrices",
+                        "True"
+                    ]
+                ]
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "item_detail",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ORDER_LIST",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "order_list",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ORDER_LIST",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "order_list",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ORDER_LIST",
+            "description": "Default Escpos",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": [
+                    [
+                        0,
+                        "print_details",
+                        "False"
+                    ]
+                ]
+            },
+            "report": {
+                "print_method": "E",
+                "report_code": "escpos_order_list_report",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ORDER_LIST",
+            "description": "Predefinita Escpos",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": [
+                    [
+                        0,
+                        "print_details",
+                        "False"
+                    ]
+                ]
+            },
+            "report": {
+                "print_method": "E",
+                "report_code": "escpos_order_list_report",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ORDERED_DELIVERED",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "ordered_delivered_A5",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ORDERED_DELIVERED",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "ordered_delivered_A5",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ORDERED_DELIVERED",
+            "description": "Default Escpos",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "E",
+                "report_code": "escpos_ordered_delivered",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "ORDERED_DELIVERED",
+            "description": "Predefinita Escpos",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "E",
+                "report_code": "escpos_ordered_delivered",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "PRICE_LIST",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "price_list",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "PRICE_LIST",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "price_list",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "PRINT_SETTINGS",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "order_print_settings",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "PRINT_SETTINGS",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "order_print_settings",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "PROFILE",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "profile",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "PROFILE",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "profile",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "SALES_SUMMARY",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "sales_summary",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "SALES_SUMMARY",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "sales_summary",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "SALES_SUMMARY",
+            "description": "Default Escpos",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": [
+                    [
+                        0,
+                        "print_details",
+                        "False"
+                    ]
+                ]
+            },
+            "report": {
+                "print_method": "E",
+                "report_code": "escpos_sales_summary",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "SALES_SUMMARY",
+            "description": "Predefinita Escpos",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": [
+                    [
+                        0,
+                        "print_details",
+                        "False"
+                    ]
+                ]
+            },
+            "report": {
+                "print_method": "E",
+                "report_code": "escpos_sales_summary",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "TABLE",
+            "description": "Default C-R",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "table_cr",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "TABLE",
+            "description": "Predefinita C-R",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "table_cr",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "TABLE",
+            "description": "Default R-C",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "table_rc",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "TABLE",
+            "description": "Predefinita R-C",
+            "is_default": false,
+            "sorting": 2,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "table_rc",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "USER",
+            "description": "Default",
+            "is_default": false,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "user",
+                "l10n": "en_US"
+            }
+        },
+        {
+            "kind": "report",
+            "class_name": "USER",
+            "description": "Predefinita",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "filters": [],
+                "parameters": []
+            },
+            "report": {
+                "print_method": "D",
+                "report_code": "user",
+                "l10n": "it_IT"
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "CashDeskForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "limit": null,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "hostname",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "CompanyForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "company_id",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "ConnectionForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "a.access_date",
+                        "DESC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "ConnectionHistoryForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "login_datetime",
+                        "DESC"
+                    ],
+                    [
+                        1,
+                        "logout_datetime",
+                        "DESC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "DepartmentForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "limit": null,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "sorting",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "EscposPrinterForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 1,
+            "system": false,
+            "data": {
+                "limit": null,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "hostname",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "EventForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": null,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "start_date",
+                        "DESC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "ItemForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 1000,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "department_id",
+                        "ASC"
+                    ],
+                    [
+                        1,
+                        "description",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "MenusForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "is_system_object",
+                        "DESC"
+                    ],
+                    [
+                        1,
+                        "code",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "OrderForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 1000,
+                "filters": [
+                    [
+                        0,
+                        "h.event_id",
+                        false,
+                        "=#LIST",
+                        "2"
+                    ]
+                ],
+                "sorting": [
+                    [
+                        0,
+                        "h.order_header_id",
+                        "DESC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "OrderPrintSettingsForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "hostname",
+                        "ASC"
+                    ],
+                    [
+                        1,
+                        "print_type",
+                        "ASC"
+                    ],
+                    [
+                        2,
+                        "department_id",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "PriceListForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": null,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "price_list_id",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "ProfileForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "is_system_object",
+                        "DESC"
+                    ],
+                    [
+                        1,
+                        "profile_code",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "ReportForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 128,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "report_id",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "ScriptingForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "script_id",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "SeatMapForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 1000,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "seat_map_id",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "ToolbarForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "is_system_object",
+                        "DESC"
+                    ],
+                    [
+                        1,
+                        "code",
+                        "ASC"
+                    ]
+                ]
+            }
+        },
+        {
+            "kind": "sort_filter",
+            "class_name": "UsersForm",
+            "description": "Default",
+            "is_default": true,
+            "sorting": 0,
+            "system": false,
+            "data": {
+                "limit": 100,
+                "filters": [],
+                "sorting": [
+                    [
+                        0,
+                        "is_system_object",
+                        "DESC"
+                    ],
+                    [
+                        1,
+                        "user_code",
+                        "ASC"
+                    ]
+                ]
+            }
+        }
+    ]
+}

@@ -28,12 +28,10 @@ Import/export of report, itemview and sort-filter customizations
 """
 
 # standard library
-import json
 import logging
 
 # PySide6
 from PySide6.QtCore import QDir
-from PySide6.QtCore import QFile
 from PySide6.QtCore import QFileInfo
 from PySide6.QtCore import QSettings
 from PySide6.QtGui import QAction
@@ -48,19 +46,21 @@ from PySide6.QtWidgets import QMessageBox
 from App import session
 from App.Common.L10n import _tr
 from App.Common.ExceptionHandler import gui_exception_context
-from App.Common.Gui import no_wait_cursor_context
-from App.Database.Connect import appconn
-from App.Database.Adaptation import export_adaptation
-from App.Database.Adaptation import export_adaptation_setting
-from App.Database.Adaptation import import_adaptation
-from App.Database.Adaptation import import_adaptation_settings
-from App.Database.Adaptation import clear_adaptation
+from App.Common.Gui import wait_cursor_context
+from App.Database.Exceptions import PyAppDBError
+from App.Database.Adaptation import AdaptationFileError
+from App.Database.Adaptation import export_adaptations
+from App.Database.Adaptation import import_adaptations
+from App.Database.Adaptation import clear_adaptations
 from App.Ui.AdaptationsDialog import Ui_AdaptationsDialog
 from App.System.Help import addHelpAction
 
 
 # logger
 logger = logging.getLogger(__name__)
+
+# the files of the adaptations: the JSON export files and the old .psa files
+FILE_FILTER = 'pySagra Adaptation File (*.json *.psa);;All files (*.*)'
 
 
 def adaptation(action: QAction, checked: bool = False) -> None:
@@ -102,63 +102,48 @@ class AdaptationsDialog(QDialog):
         self.ui.buttonBox.button(QDialogButtonBox.StandardButton.Close).setDefault(True)
                 
 
-    def exportAdaptations(self) -> None:
-        "Export adaptations to a psa files"
+    def adaptationTypes(self) -> list[str]:
+        "The adaptation types checked, after a warning if there are none"
         types = []
         if self.ui.checkBoxItemView.isChecked():
-            types.append(('I', 'itemview')) # itemview
+            types.append('I')
         if self.ui.checkBoxSortFilter.isChecked():
-            types.append(('S', 'sortfilter')) # sortfilter
+            types.append('S')
         if self.ui.checkBoxReport.isChecked():
-            types.append(('R', 'report')) # report
+            types.append('R')
         if not types:
             QMessageBox.warning(
                 self,
                 _tr('MessageDialog', "Warning"),
                 _tr('Adaptations', 'No adaptation type selected')
             )
+        return types
+
+    def exportAdaptations(self) -> None:
+        "Export the adaptations of the checked types to a JSON file"
+        types = self.adaptationTypes()
+        if not types:
             return
         st = QSettings()
         path = st.value("Adaptations/PathExportAdaptations", QDir.current().path(), type=str)
-        directory = QFileDialog.getExistingDirectory(self,
-                                                     _tr('Adaptations', "Select the directory"),
-                                                     str(path))
-        if directory == "":
-            # ---  WORKAROUND FOR MACOS ---
-            self.raise_()
-            self.activateWindow()
+        # the file dialog asks itself before overwriting a file
+        fileName, _ = QFileDialog.getSaveFileName(
+            self,
+            caption=_tr('Adaptations', "Select the file name to save"),
+            dir=f"{path}/adaptations.json",
+            filter=FILE_FILTER
+        )
+        # ---  WORKAROUND FOR MACOS ---
+        self.raise_()
+        self.activateWindow()
+        if fileName == "":
             return
-        completed = False
         with gui_exception_context(self, _tr('Adaptations', 'Export adaptations')) as outcome:
-            for adapt_type, adapt_name in types:
-                fileName = f"{directory}/{adapt_name}.psa" # pySagra Adaptation
-                if QFile.exists(fileName):
-                    with no_wait_cursor_context():   # a question in the middle of the export
-                        overwrite = QMessageBox.question(
-                            self,
-                            _tr('MessageDialog', 'Question'),
-                            _tr('Adaptations', 'File {0} already exists, overwrite?').format(fileName),
-                            QMessageBox.StandardButton.Yes|QMessageBox.StandardButton.No,  # butons
-                            QMessageBox.StandardButton.No  # default botton
-                            ) == QMessageBox.StandardButton.Yes
-                    if not overwrite:
-                        continue
-                export_data = []
-                for adapt in export_adaptation(adapt_type):
-                    adapt['settings'] = export_adaptation_setting(adapt['adaptation_id'])
-                    del adapt['adaptation_id'] # remove id from export
-                    export_data.append(adapt)
-                    
-                with open(fileName, 'w', encoding='utf-8') as f:
-                    json.dump(export_data, f, indent=4, ensure_ascii=False)
-                
-                completed = True
-
-            st.setValue("Adaptations/PathExportAdaptations", directory)
-        if outcome.ok and completed:
-            # ---  WORKAROUND FOR MACOS ---
-            self.raise_() 
-            self.activateWindow() 
+            text = export_adaptations(types)
+            with open(fileName, 'w', encoding='utf-8') as f:
+                f.write(text)
+            st.setValue("Adaptations/PathExportAdaptations", QFileInfo(fileName).path())
+        if outcome.ok:
             QMessageBox.information(
                 self,
                 _tr('MessageDialog', 'Information'),
@@ -166,50 +151,47 @@ class AdaptationsDialog(QDialog):
             )
 
     def importAdaptations(self) -> None:
-        "Import adaptations from psa files"
+        "Import the adaptations of the checked types from a JSON file, or an old .psa file"
+        types = self.adaptationTypes()
+        if not types:
+            return
         st = QSettings()
         path = st.value("Adaptations/PathExportAdaptations", QDir.current().path(), type=str)
         fileName, _ = QFileDialog.getOpenFileName(
             self,
             caption=_tr('Adaptations', "Select the file name to load"),
             dir=str(path),
-            filter= 'pySagra Adaptation File (*.psa);;All files (*.*)'
+            filter=FILE_FILTER
         )
+        # ---  WORKAROUND FOR MACOS ---
+        self.raise_()
+        self.activateWindow()
         if fileName == "":
             return
-        with gui_exception_context(self, _tr('Adaptations', 'Import adaptations')) as outcome:
+        try:
             with open(fileName, 'r', encoding='utf-8') as f:
-                import_data = json.load(f)
-            # one transaction: a file is imported entirely or not at all
-            with appconn.transaction():
-                for adapt in import_data:
-                    adp_id = import_adaptation(adapt)
-                    for setting in adapt.get('settings', []):
-                        setting['adaptation_id'] = adp_id
-                        import_adaptation_settings(setting)
-            st.setValue("Adaptations/PathExportAdaptations", QFileInfo(fileName).path())
-        if outcome.ok:
-            QMessageBox.information(
+                text = f.read()
+            # one transaction: the file is imported entirely or not at all
+            with wait_cursor_context():
+                count = import_adaptations(text, types)
+        except (OSError, UnicodeDecodeError, AdaptationFileError, PyAppDBError) as er:
+            QMessageBox.critical(
                 self,
-                _tr('MessageDialog', 'Information'),
-                _tr('Adaptations', 'Import completed successfully')
+                _tr('MessageDialog', 'Critical'),
+                _tr('Adaptations', 'Import of {0} failed:\n{1}').format(fileName, er)
             )
+            return
+        st.setValue("Adaptations/PathExportAdaptations", QFileInfo(fileName).path())
+        QMessageBox.information(
+            self,
+            _tr('MessageDialog', 'Information'),
+            _tr('Adaptations', '{0} adaptations imported').format(count)
+        )
 
     def clearAdaptations(self) -> None:
-        "Clear current adaptations"
-        types = []
-        if self.ui.checkBoxItemView.isChecked():
-            types.append('I') # itemview
-        if self.ui.checkBoxSortFilter.isChecked():
-            types.append('S') # sortfilter
-        if self.ui.checkBoxReport.isChecked():
-            types.append('R') # report
+        "Delete the adaptations of the checked types, except the system ones"
+        types = self.adaptationTypes()
         if not types:
-            QMessageBox.warning(
-                self,
-                _tr('MessageDialog', "Warning"),
-                _tr('Adaptations', 'No adaptation type selected')
-            )
             return
         if QMessageBox.question(
             self,
@@ -219,14 +201,11 @@ class AdaptationsDialog(QDialog):
             QMessageBox.StandardButton.No  # default botton
             ) == QMessageBox.StandardButton.No:
             return
-        
         with gui_exception_context(self, _tr('Adaptations', "Clear adaptations")) as outcome:
-            for adapt_type in types:
-                clear_adaptation(adapt_type)
+            clear_adaptations(types)
         if outcome.ok:
             QMessageBox.information(
                 self,
                 _tr('MessageDialog', 'Information'),
                 _tr('Adaptations', 'Adaptations deleted')
             )
-

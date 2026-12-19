@@ -719,57 +719,53 @@ insieme a questo programma. In caso contrario, consulta
     <name>Adaptations</name>
     <message>
         <location filename="../../App/System/Adaptation.py" line="118"/>
-        <location filename="../../App/System/Adaptation.py" line="211"/>
         <source>No adaptation type selected</source>
         <translation>Non è stato selezionato nessun tipo di personalizzazione</translation>
     </message>
     <message>
-        <location filename="../../App/System/Adaptation.py" line="124"/>
-        <source>Select the directory</source>
-        <translation>Selezionare la directory</translation>
-    </message>
-    <message>
-        <location filename="../../App/System/Adaptation.py" line="132"/>
+        <location filename="../../App/System/Adaptation.py" line="141"/>
         <source>Export adaptations</source>
         <translation>Esporta personalizzazione</translation>
     </message>
     <message>
-        <location filename="../../App/System/Adaptation.py" line="140"/>
-        <source>File {0} already exists, overwrite?</source>
-        <translation>Il file {0} esiste già, sovrascrivo?</translation>
-    </message>
-    <message>
-        <location filename="../../App/System/Adaptation.py" line="165"/>
+        <location filename="../../App/System/Adaptation.py" line="150"/>
         <source>Export completed successfully</source>
         <translation>Export completato correttamente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Adaptation.py" line="174"/>
+        <location filename="../../App/System/Adaptation.py" line="162"/>
         <source>Select the file name to load</source>
         <translation>Selezionare il file da caricare</translation>
     </message>
     <message>
-        <location filename="../../App/System/Adaptation.py" line="180"/>
-        <source>Import adaptations</source>
-        <translation>Import personalizzazioni</translation>
+        <location filename="../../App/System/Adaptation.py" line="132"/>
+        <source>Select the file name to save</source>
+        <translation>Seleziona il nome del file da salvare</translation>
     </message>
     <message>
-        <location filename="../../App/System/Adaptation.py" line="195"/>
-        <source>Import completed successfully</source>
-        <translation>Import completato correttamente</translation>
+        <location filename="../../App/System/Adaptation.py" line="181"/>
+        <source>Import of {0} failed:
+{1}</source>
+        <translation>Importazione di {0} non riuscita:
+{1}</translation>
     </message>
     <message>
-        <location filename="../../App/System/Adaptation.py" line="217"/>
+        <location filename="../../App/System/Adaptation.py" line="188"/>
+        <source>{0} adaptations imported</source>
+        <translation>{0} personalizzazioni importate</translation>
+    </message>
+    <message>
+        <location filename="../../App/System/Adaptation.py" line="199"/>
         <source>Adaptations will be cleared, continue?</source>
         <translation>La personalizzazione verrà cancellata, continuo?</translation>
     </message>
     <message>
-        <location filename="../../App/System/Adaptation.py" line="223"/>
+        <location filename="../../App/System/Adaptation.py" line="204"/>
         <source>Clear adaptations</source>
         <translation>Cancella personalizzazioni</translation>
     </message>
     <message>
-        <location filename="../../App/System/Adaptation.py" line="230"/>
+        <location filename="../../App/System/Adaptation.py" line="210"/>
         <source>Adaptations deleted</source>
         <translation>Personalizzazioni cancellate</translation>
     </message>
@@ -2735,7 +2731,7 @@ Proseguire ugualmente?</translation>
     </message>
     <message>
         <location filename="../../App/System/MainWindow.py" line="589"/>
-        <location filename="../../App/System/Preferences.py" line="150"/>
+        <location filename="../../App/System/Preferences.py" line="151"/>
         <source>Warning: open tabs will be closed, continue anyway?</source>
         <translation>Avviso: le schede aperte verranno chiuse, procedo comunque?</translation>
     </message>
@@ -2893,6 +2889,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/OrderEntry.py" line="1021"/>
         <location filename="../../App/OrderEntry.py" line="1028"/>
         <location filename="../../App/OrderEntry.py" line="1038"/>
+        <location filename="../../App/System/Adaptation.py" line="180"/>
         <location filename="../../App/System/Company.py" line="231"/>
         <location filename="../../App/System/MainWindow.py" line="575"/>
         <location filename="../../App/System/User.py" line="379"/>
@@ -2968,7 +2965,6 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/System/About.py" line="89"/>
         <location filename="../../App/System/Adaptation.py" line="77"/>
         <location filename="../../App/System/Adaptation.py" line="117"/>
-        <location filename="../../App/System/Adaptation.py" line="210"/>
         <location filename="../../App/System/Company.py" line="108"/>
         <location filename="../../App/System/Company.py" line="195"/>
         <location filename="../../App/System/Company.py" line="344"/>
@@ -3022,9 +3018,9 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/Event.py" line="202"/>
         <location filename="../../App/OrderArchive.py" line="566"/>
         <location filename="../../App/OrderArchive.py" line="584"/>
-        <location filename="../../App/System/Adaptation.py" line="164"/>
-        <location filename="../../App/System/Adaptation.py" line="194"/>
-        <location filename="../../App/System/Adaptation.py" line="229"/>
+        <location filename="../../App/System/Adaptation.py" line="149"/>
+        <location filename="../../App/System/Adaptation.py" line="187"/>
+        <location filename="../../App/System/Adaptation.py" line="209"/>
         <location filename="../../App/System/Company.py" line="225"/>
         <location filename="../../App/System/Company.py" line="261"/>
         <location filename="../../App/System/Company.py" line="268"/>
@@ -3080,7 +3076,7 @@ Proseguire ugualmente?</translation>
         <translation>Informazione</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="224"/>
+        <location filename="../../App/Common/Xlsx.py" line="216"/>
         <location filename="../../App/Event.py" line="259"/>
         <location filename="../../App/Event.py" line="276"/>
         <location filename="../../App/Item.py" line="474"/>
@@ -3102,8 +3098,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/SeatMap.py" line="187"/>
         <location filename="../../App/SeatMap.py" line="201"/>
         <location filename="../../App/Statistics.py" line="238"/>
-        <location filename="../../App/System/Adaptation.py" line="139"/>
-        <location filename="../../App/System/Adaptation.py" line="216"/>
+        <location filename="../../App/System/Adaptation.py" line="198"/>
         <location filename="../../App/System/Company.py" line="275"/>
         <location filename="../../App/System/Company.py" line="283"/>
         <location filename="../../App/System/Company.py" line="370"/>
@@ -3114,7 +3109,7 @@ Proseguire ugualmente?</translation>
         <location filename="../../App/System/MainWindow.py" line="588"/>
         <location filename="../../App/System/MainWindow.py" line="612"/>
         <location filename="../../App/System/Menu.py" line="256"/>
-        <location filename="../../App/System/Preferences.py" line="149"/>
+        <location filename="../../App/System/Preferences.py" line="150"/>
         <location filename="../../App/System/Profile.py" line="216"/>
         <location filename="../../App/System/Report.py" line="230"/>
         <location filename="../../App/System/Report.py" line="282"/>
@@ -6287,7 +6282,7 @@ Devo procedere comunque?</translation>
         <translation>Carica le preferenze utente</translation>
     </message>
     <message>
-        <location filename="../../App/System/Preferences.py" line="181"/>
+        <location filename="../../App/System/Preferences.py" line="182"/>
         <source>Save user preferences</source>
         <translation>Salva le preferenze utente</translation>
     </message>
@@ -9106,7 +9101,7 @@ You can recover data only from a backup copy of the database.</source>
         <translation>Errore nel cancellare la riga</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="211"/>
+        <location filename="../../App/Common/Xlsx.py" line="203"/>
         <location filename="../../App/Widget/View.py" line="686"/>
         <source>Select file name and path</source>
         <translation>Seleziona il nome del file ed il percorso</translation>
@@ -9133,7 +9128,7 @@ Error: {}</source>
         <translation>DATI BINARY</translation>
     </message>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="225"/>
+        <location filename="../../App/Common/Xlsx.py" line="217"/>
         <location filename="../../App/Widget/View.py" line="738"/>
         <source>Export data completed.
 Open the generated file?</source>
@@ -9215,7 +9210,7 @@ Apro il file generato?</translation>
 <context>
     <name>Xlsx</name>
     <message>
-        <location filename="../../App/Common/Xlsx.py" line="212"/>
+        <location filename="../../App/Common/Xlsx.py" line="204"/>
         <source>Excel workbook (*.xlsx);;All files (*.*)</source>
         <translation>Cartella di lavoro Excel (*.xlsx);;Tutti i file (*.*)</translation>
     </message>

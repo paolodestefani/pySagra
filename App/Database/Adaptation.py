@@ -23,18 +23,33 @@
 
 """Database - Adaptation management
 
-This module provides functions to manage adaptations in the database, including
-creating, deleting, listing, exporting, importing adaptations and their settings.   
+The adaptations (item views, sort/filters and report customizations) are rows of
+system.ui_customization, with all their settings in the jsonb column data:
 
+    item_view    {"columns": [[column, visual index, visible, size], ...]}
+    sort_filter  {"filters": [[row, field, negate, operator, value], ...],
+                  "sorting": [[row, field, order], ...],
+                  "limit": rows or null}
+    report       {"parameters": [[row, parameter, value], ...],
+                  "filters": [[row, field, negate, operator, value], ...]}
+                 with the report in the column report_id
+
+The default of a user is a row of kind '<kind>_user' whose default_id is the
+chosen adaptation: deleting the adaptation deletes the user defaults too.
+
+The functions keep the adaptation types of the user interface: I(tem view),
+S(ort/filter) and R(eport).
 """
 
 # standard library
+import json
 import logging
-from typing import List
-from typing import Tuple
-from typing import Any
+from contextlib import contextmanager
+from typing import Any, Iterator
 
-from psycopg.rows import dict_row
+# psycopg
+from psycopg import Cursor
+from psycopg.types.json import Jsonb
 
 # application modules
 from App.Database.Exceptions import PyAppDBError
@@ -45,468 +60,371 @@ from App.Database.Connect import appconn
 # logger
 logger = logging.getLogger(__name__)
 
+# the client of the customizations of this application
+CLIENT = 'qt'
+# adaptation type -> ui_customization kind
+KINDS = {'I': 'item_view', 'S': 'sort_filter', 'R': 'report'}
+# version of the export file
+FILE_VERSION = 1
+# columns of a customization in the export file
+FIELDS = ('kind', 'class_name', 'description', 'is_default', 'sorting', 'system', 'data')
+
+
+class AdaptationFileError(Exception):
+    "The file to import is not an adaptation file"
+
+
+@contextmanager
+def _cursor() -> Iterator[Cursor]:
+    "A cursor in a transaction, with the database errors raised as PyAppDBError"
+    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+        yield cur
+
+
+def _kind(adapt_type: str) -> str:
+    "The ui_customization kind of an adaptation type"
+    return KINDS[adapt_type]
+
+
+def _get_data(cur: Cursor, adapt_id: int) -> dict[str, Any]:
+    "The settings of an adaptation, empty if it does not exist"
+    row = cur.execute(t"SELECT data FROM system.ui_customization WHERE id = {adapt_id};").fetchone()
+    return dict(row[0]) if row else {}
+
+
+def _set_data(cur: Cursor, adapt_id: int, data: dict[str, Any]) -> None:
+    "Replace the settings of an adaptation"
+    cur.execute(t"UPDATE system.ui_customization SET data = {Jsonb(data)} WHERE id = {adapt_id};")
+
+
+# ---------------------------------------------------------------------------
+# adaptations
 
 def create_adaptation(adapt_type: str,
-                      adapt_class: str, 
-                      description: str, 
+                      adapt_class: str,
+                      description: str,
                       report_id: int | None = None,
                       system: bool = False) -> int:
     """Create a new adaptation returning the generated id"""
+    kind = _kind(adapt_type)
     script = t"""
-INSERT INTO system.adaptation (
-    type,
-    class,
-    description,
-    report_id,
-    is_system_object)
-VALUES (
-    {adapt_type},
-    {adapt_class}, 
-    {description}, 
-    {report_id},
-    {system})
-RETURNING adaptation_id;"""
-    # Unified context managers ensuring proper evaluation order:
-    # 1. Error trapping -> 2. Transaction lifecycle -> 3. Cursor allocation
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+INSERT INTO system.ui_customization (client, kind, class_name, description, report_id, system)
+VALUES ({CLIENT}, {kind}, {adapt_class}, {description}, {report_id}, {system})
+RETURNING id;"""
+    with _cursor() as cur:
         result = cur.execute(script).fetchone()
-        if result:
-            return result[0]
-        else:                    
-            # Custom exception raised manually if the INSERT returns no rows
+        if result is None:
             raise PyAppDBError('00000', 'Failed to create adaptation')
+        return result[0]
 
 
-def update_adaptation(adapt_id: int,
-                      report_id: int | None = None
-                      ) -> None:
-    """Update an existing adaptation"""
-    script = t"""
-UPDATE system.adaptation
-SET report_id = {report_id}
-WHERE adaptation_id = {adapt_id};"""
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script)
+def update_adaptation(adapt_id: int, report_id: int | None = None) -> None:
+    """Update the report of an existing adaptation"""
+    with _cursor() as cur:
+        cur.execute(t"UPDATE system.ui_customization SET report_id = {report_id} WHERE id = {adapt_id};")
 
 
 def is_system_object(adapt_id: int) -> bool:
     """Check if the adaptation id is a system object"""
-    script = t"""
-SELECT adaptation_id
-FROM system.adaptation
-WHERE adaptation_id = {adapt_id}
-    AND is_system_object IS true;"""
-    # Unified context managers in the recommended evaluation order
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script)
-        # Using fetchone() is safer than rowcount for SELECT queries in psycopg 3
+    with _cursor() as cur:
+        cur.execute(t"SELECT 1 FROM system.ui_customization WHERE id = {adapt_id} AND system;")
         return cur.fetchone() is not None
 
 
 def delete_adaptation(adapt_id: int) -> None:
-    """Delete adaptation of given id and reset related sequences"""
-    # Also delete adaptation settings (handled via cascade constraint in DB)
-    script1 = t"""
-DELETE FROM system.adaptation
-WHERE adaptation_id = {adapt_id}
-    AND is_system_object = false;"""
-    script2 = """
-SELECT setval(
-    pg_get_serial_sequence('system.adaptation', 'adaptation_id'),
-    COALESCE((SELECT max(adaptation_id) FROM system.adaptation), 1),
-    (SELECT max(adaptation_id) IS NOT NULL FROM system.adaptation)
-);"""
-    script3 = """
-SELECT setval(
-    pg_get_serial_sequence('system.adaptation_settings', 'adaptation_settings_id'),
-    COALESCE((SELECT max(adaptation_settings_id) FROM system.adaptation_settings), 1),
-    (SELECT max(adaptation_settings_id) IS NOT NULL FROM system.adaptation_settings)
-);"""
-    # Unified context managers in the recommended evaluation order
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script1)
-        cur.execute(script2)
-        cur.execute(script3)
-    
-    
-def clear_adaptation(adapt_type: str) -> None:
-    """Delete all adaptations and reset all related sequences"""
-    # Also delete adaptation settings and user defaults (handled via cascade constraints in DB)
-    script1 = t"""
-DELETE FROM system.adaptation WHERE type = {adapt_type};"""
-    script2 = """
-SELECT setval(
-    pg_get_serial_sequence('system.adaptation', 'adaptation_id'),
-    COALESCE((SELECT max(adaptation_id) FROM system.adaptation), 1),
-    (SELECT max(adaptation_id) IS NOT NULL FROM system.adaptation)
-);"""
-    script3 = """
-SELECT setval(
-    pg_get_serial_sequence('system.adaptation_settings', 'adaptation_settings_id'),
-    COALESCE((SELECT max(adaptation_settings_id) FROM system.adaptation_settings), 1),
-    (SELECT max(adaptation_settings_id) IS NOT NULL FROM system.adaptation_settings)
-);"""
-    script4 = """
-SELECT setval(
-    pg_get_serial_sequence('system.adaptation_user_default', 'adaptation_user_default_id'),
-    COALESCE((SELECT max(adaptation_user_default_id) FROM system.adaptation_user_default), 1),
-    (SELECT max(adaptation_user_default_id) IS NOT NULL FROM system.adaptation_user_default)
-);"""
-    # Unified context managers ensuring atomic execution of all clean-up statements
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        for statement in (script1, script2, script3, script4):
-            cur.execute(statement)
+    """Delete the adaptation of the given id, with its user defaults; system ones are kept"""
+    with _cursor() as cur:
+        cur.execute(t"DELETE FROM system.ui_customization WHERE id = {adapt_id} AND NOT system;")
 
 
-def list_adaptation(adapt_type: str, adapt_class: str) -> List[Tuple[Any, ...]]:
-    """Get available adaptations for the given type and class"""
-    script = t""" 
-SELECT
-    adaptation_id,
-    description,
-    is_default_for_class
-FROM system.adaptation
-WHERE 
-        type  = {adapt_type}
-    AND class = {adapt_class}
-ORDER BY class_sorting;"""
-    # Unified context managers in the recommended sequence
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script)
-        return cur.fetchall()
-    
-
-def export_adaptation(adapt_type: str) -> list[dict[str, Any]]:
-    """List all adaptation records for export"""
-    # System objects query
-    script = t""" 
-SELECT
-    adaptation_id,
-    type, 
-    class, 
-    description, 
-    class_sorting, 
-    is_default_for_class,
-    report_id,
-    row_count_limit,
-    is_system_object
-FROM system.adaptation
-WHERE type = {adapt_type}
-ORDER BY adaptation_id;
-"""
-    # Unified context managers for safe execution and clean tracking
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor(row_factory=dict_row) as cur:
-        cur.execute(script)
-        return cur.fetchall()
-
-
-def export_adaptation_setting(adapt_id: int) -> List[Tuple[Any, ...]]:
-    """List all adaptation_setting records for export"""
-    script = t""" 
-SELECT
-    column_number,
-    sorting,
-    is_visible,
-    size,
-    element_type,
-    layout_row,
-    field_name,
-    negate_state,
-    operator_sql,
-    widget_value
-FROM system.adaptation_settings
-WHERE adaptation_id = {adapt_id}
-ORDER BY adaptation_settings_id;"""
-    # Unified context managers handling error trapping, transaction lifecycle, and cursor
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor(row_factory=dict_row) as cur:
-        cur.execute(script)
-        return cur.fetchall()
-
-
-def import_adaptation(apt: dict) -> int|None:
-    """Import a record into adaptation table and return assigned id"""
+def list_adaptation(adapt_type: str, adapt_class: str) -> list[tuple[Any, ...]]:
+    """Get id, description and class default of the adaptations for the given type and class"""
+    kind = _kind(adapt_type)
     script = t"""
-INSERT INTO system.adaptation (
-    type,
-    class,
-    description,
-    class_sorting,
-    is_default_for_class,
-    report_id,
-    row_count_limit,
-    is_system_object)
-VALUES (
-    {apt['type']},
-    {apt['class']},
-    {apt['description']},
-    {apt['class_sorting']},
-    {apt['is_default_for_class']},
-    {apt['report_id']},
-    {apt['row_count_limit']},
-    {apt['is_system_object']})
-RETURNING adaptation_id;"""
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script)
-        result = cur.fetchone()
-        if result is not None:
-            return result[0]
-        return None
-    
-    
-def import_adaptation_settings(stg: dict) -> None:
-    """Import a record into adaptation_setting table"""
-    script = t"""
-INSERT INTO system.adaptation_settings (
-    adaptation_id,
-    column_number,
-    sorting,
-    is_visible,
-    size,
-    element_type,
-    layout_row,
-    field_name,
-    negate_state,
-    operator_sql,
-    widget_value)
-VALUES (
-    {stg['adaptation_id']},
-    {stg['column_number']},
-    {stg['sorting']},
-    {stg['is_visible']},
-    {stg['size']},
-    {stg['element_type']},
-    {stg['layout_row']},
-    {stg['field_name']},
-    {stg['negate_state']},
-    {stg['operator_sql']},
-    {stg['widget_value']});"""
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script)
-   
-
-def get_adapt_limit(adapt_id: int) -> int | None:
-    """Get row count limit for the given adaptation_id"""
-    script = t"""
-SELECT 
-    row_count_limit
-FROM system.adaptation
-WHERE adaptation_id = {adapt_id};"""
-    # Unified context managers including the transaction block for consistency
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        result = cur.execute(script).fetchone()
-        if result:
-            return result[0]
-        return None
-
-
-def set_adapt_limit(adapt_id: int, limit: int | None) -> None:
-    """Set row count limit for the given adaptation_id"""
-    script = t"""
-UPDATE system.adaptation
-SET row_count_limit = {limit}
-WHERE adaptation_id = {adapt_id};"""
-    # Unified context managers ensuring proper execution order and atomicity
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script)
-    
-
-def get_adapt_setting(adapt_id: int) -> Tuple[List[Tuple[Any, ...]], List[Tuple[Any, ...]], List[Tuple[Any, ...]]]:
-    """Get available adaptation settings for the given id split by type"""
-    script = t"""
-SELECT 
-    element_type,
-    layout_row,
-    field_name,
-    negate_state,
-    operator_sql,
-    widget_value
-FROM system.adaptation_settings
-WHERE adaptation_id = {adapt_id}
-ORDER BY layout_row;"""
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script)
-        records = cur.fetchall()
-        # Safe empty state check instead of relying on cur.rowcount
-        if not records:
-            return [], [], []  # No customization found 
-        # Split records dynamically into Parameters, Filters, and Sorting lists
-        p = [row for row in records if row[0] == 'P']  # Parameters
-        f = [row for row in records if row[0] == 'F']  # Filters
-        s = [row for row in records if row[0] == 'S']  # Sorting
-        return p, f, s
-
-
-def set_adapt_setting(adapt_id: int, columns: List[Tuple[Any, ...]]) -> None:
-    """Set available adaptation settings for the given id by rewriting them"""
-    # For executemany operations, traditional placeholder syntax (%s) is required
-    # First, delete all existing settings associated with this adapt_id
-    script1 = t"""
-DELETE FROM system.adaptation_settings
-WHERE adaptation_id = {adapt_id};"""
-    # Then, insert the new bulk configuration settings
-    script2 = """
-INSERT INTO system.adaptation_settings (
-    adaptation_id,
-    column_number,
-    sorting,
-    is_visible,
-    size,
-    element_type,
-    layout_row,
-    field_name,
-    negate_state,
-    operator_sql,
-    widget_value)
-VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s);"""
-    # Unified context managers guarantee that the DELETE and the bulk INSERT
-    # occur within a single atomic transaction block. If any insert fails,
-    # the previous settings are automatically preserved via rollback.
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script1)
-        cur.executemany(script2, columns)
+SELECT id, description, is_default
+FROM system.ui_customization
+WHERE client = {CLIENT}
+    AND kind = {kind}
+    AND class_name = {adapt_class}
+    AND app_user_code IS NULL
+ORDER BY sorting, description;"""
+    with _cursor() as cur:
+        return cur.execute(script).fetchall()
 
 
 def get_adapt_sorting(adapt_id: int) -> int:
     """Returns adaptation sorting index or 0 if not found"""
-    script = t"""
-SELECT class_sorting
-FROM system.adaptation
-WHERE adaptation_id = {adapt_id};"""
-    # Unified context managers in the recommended evaluation order
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        result = cur.execute(script).fetchone()
-        if result:
-            return result[0]
-        return 0
+    with _cursor() as cur:
+        row = cur.execute(t"SELECT sorting FROM system.ui_customization WHERE id = {adapt_id};").fetchone()
+        return row[0] if row else 0
 
 
 def set_adapt_sorting(adapt_id: int, sorting: int) -> None:
     "Set adaptation sorting index"
-    script = t"""
-UPDATE system.adaptation
-SET class_sorting = {sorting}
-WHERE adaptation_id = {adapt_id};"""
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script)
-    
+    with _cursor() as cur:
+        cur.execute(t"UPDATE system.ui_customization SET sorting = {sorting} WHERE id = {adapt_id};")
+
+
+# ---------------------------------------------------------------------------
+# settings
+
+def get_adapt_limit(adapt_id: int) -> int | None:
+    """Get row count limit for the given adaptation_id"""
+    with _cursor() as cur:
+        return _get_data(cur, adapt_id).get('limit')
+
+
+def set_adapt_limit(adapt_id: int, limit: int | None) -> None:
+    """Set row count limit for the given adaptation_id"""
+    with _cursor() as cur:
+        data = _get_data(cur, adapt_id)
+        data['limit'] = limit
+        _set_data(cur, adapt_id, data)
+
+
+def get_adapt_setting(adapt_id: int) -> tuple[list[tuple[Any, ...]], list[tuple[Any, ...]], list[tuple[Any, ...]]]:
+    """Get the parameters, filters and sorting of a sort/filter or report adaptation
+
+    Every row is (type, row, field, negate, operator, value), type P, F or S"""
+    with _cursor() as cur:
+        data = _get_data(cur, adapt_id)
+    p = [('P', row, name, None, None, value) for row, name, value in data.get('parameters', [])]
+    f = [('F', row, field, negate, operator, value)
+         for row, field, negate, operator, value in data.get('filters', [])]
+    s = [('S', row, field, None, order, None) for row, field, order in data.get('sorting', [])]
+    return p, f, s
+
+
+def set_adapt_setting(adapt_id: int, columns: list[tuple[Any, ...]]) -> None:
+    """Replace the settings of an adaptation
+
+    Every row is (id, column, visual index, visible, size, type, row, field, negate,
+    operator, value): type None for the columns of an item view, else P(arameter),
+    F(ilter) or S(orting). The keys not given, as the limit, are kept."""
+    new: dict[str, list[list[Any]]] = {}
+    for _, column, visual, visible, size, kind, row, field, negate, operator, value in columns:
+        if kind is None:
+            new.setdefault('columns', []).append([column, visual, visible, size])
+        elif kind == 'P':
+            new.setdefault('parameters', []).append([row, field, value])
+        elif kind == 'F':
+            new.setdefault('filters', []).append([row, field, negate, operator, value])
+        elif kind == 'S':
+            new.setdefault('sorting', []).append([row, field, operator])
+    with _cursor() as cur:
+        data = _get_data(cur, adapt_id)
+        # a sort/filter or report adaptation always rewrites all its lists
+        if 'columns' not in new:
+            for key in ('parameters', 'filters', 'sorting'):
+                data.pop(key, None)
+        data.update(new)
+        _set_data(cur, adapt_id, data)
+
+
+def get_view_columns(adapt_id: int) -> list[tuple[Any, ...]]:
+    """Returns the (column, visual index, visible, size) of an item view, by visual index"""
+    with _cursor() as cur:
+        columns = _get_data(cur, adapt_id).get('columns', [])
+    return sorted((tuple(c) for c in columns), key=lambda c: (c[1] is None, c[1] or 0))
+
+
+# ---------------------------------------------------------------------------
+# defaults
 
 def set_adapt_class_default(adapt_id: int) -> None:
-    """Set the adaptation class default for its specific type and class"""
-    script1 = t"""
-SELECT type, class 
-FROM system.adaptation
-WHERE adaptation_id = {adapt_id};"""
-    script2 = """
-UPDATE system.adaptation
-SET is_default_for_class = false
-WHERE type = %s AND class = %s;"""
-    script3 = t"""
-UPDATE system.adaptation
-SET is_default_for_class = true
-WHERE adaptation_id = {adapt_id};"""
-    # Unified context managers guarantee that the initial SELECT and both UPDATE
-    # statements are executed within a single, isolated atomic transaction block.
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        result = cur.execute(script1).fetchone()
-        if not result:
-            return None
-        adapt_type = result[0]
-        adapt_class = result[1]
-        cur.execute(script2, (adapt_type, adapt_class))
-        cur.execute(script3)
+    """Set the adaptation as the default of its type and class"""
+    script = t"""
+UPDATE system.ui_customization c
+SET is_default = (c.id = {adapt_id})
+FROM system.ui_customization a
+WHERE a.id = {adapt_id}
+    AND c.client = a.client
+    AND c.kind = a.kind
+    AND c.class_name = a.class_name
+    AND c.app_user_code IS NULL
+    AND c.is_default IS DISTINCT FROM (c.id = {adapt_id});"""
+    with _cursor() as cur:
+        cur.execute(script)
 
 
 def get_adapt_default(adapt_type: str, adapt_class: str, user: str) -> int | None:
-    """Get the default adaptation for type/class/user, or fallback to type/class global default"""
+    """Get the default adaptation of the user, or else the default of the class"""
+    user_kind = _kind(adapt_type) + '_user'
+    kind = _kind(adapt_type)
     script1 = t"""
-SELECT adaptation_id
-FROM system.adaptation_user_default
-WHERE 
-        type = {adapt_type}
-    AND class = {adapt_class}
+SELECT default_id
+FROM system.ui_customization
+WHERE client = {CLIENT}
+    AND kind = {user_kind}
+    AND class_name = {adapt_class}
     AND app_user_code = {user};"""
     script2 = t"""
-SELECT adaptation_id
-FROM system.adaptation
-WHERE 
-        type = {adapt_type}
-    AND class = {adapt_class}
-    AND is_default_for_class IS true;"""
-    # Unified context managers execution within a single isolated transaction
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        # 1. Try to fetch user-specific default configuration
-        result = cur.execute(script1).fetchone()
-        if result is not None:
-            return result[0]
-        # 2. Fallback to system-wide default configuration
-        result = cur.execute(script2).fetchone()
-        if result is not None:
-            return result[0]
+SELECT id
+FROM system.ui_customization
+WHERE client = {CLIENT}
+    AND kind = {kind}
+    AND class_name = {adapt_class}
+    AND app_user_code IS NULL
+    AND is_default
+ORDER BY sorting
+LIMIT 1;"""
+    with _cursor() as cur:
+        for script in (script1, script2):
+            row = cur.execute(script).fetchone()
+            if row is not None:
+                return row[0]
         return None
 
 
 def set_adapt_user_default(adapt_type: str, adapt_class: str, user: str, adapt_id: int) -> None:
-    """Set the given adaptation id as the default configuration for a specific user"""
-    # 1. Clear any pre-existing user default for this specific type and class
-    script1 = t"""
-DELETE FROM system.adaptation_user_default 
-WHERE 
-        type = {adapt_type} 
-    AND class = {adapt_class}
-    AND app_user_code = {user};"""
-    # 2. Insert the new user default assignment
-    script2 = t"""
-INSERT INTO system.adaptation_user_default (
-    type, 
-    class, 
-    app_user_code, 
-    adaptation_id)
-VALUES (
-    {adapt_type},
-    {adapt_class},
-    {user},
-    {adapt_id});"""
-    # Unified context managers guarantee that both the DELETE and the INSERT
-    # statement are executed within a single, isolated atomic transaction block.
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script1)
-        cur.execute(script2)
-
-
-def get_view_columns(adapt_id: int) -> List[Tuple[Any, ...]]:
-    """Returns the itemview configuration layout definition"""
+    """Set the given adaptation as the default of the user"""
+    user_kind = _kind(adapt_type) + '_user'
     script = t"""
-SELECT 	
-    column_number,
-    sorting,
-    is_visible,
-    size
-FROM system.adaptation_settings
-WHERE adaptation_id = {adapt_id}
-ORDER BY sorting;"""
-    # Unified context managers including the transaction block for structural consistency
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
+INSERT INTO system.ui_customization (client, kind, class_name, description, app_user_code, default_id)
+VALUES ({CLIENT}, {user_kind}, {adapt_class}, 'default', {user}, {adapt_id})
+ON CONFLICT (client, kind, class_name, description, coalesce(app_user_code, ''))
+DO UPDATE SET default_id = EXCLUDED.default_id;"""
+    with _cursor() as cur:
         cur.execute(script)
-        return cur.fetchall()
 
 
-def set_view_columns(adapt_id: int, columns: List[Tuple[Any, ...]]) -> None:
-    """Set the view configuration layout definition by overwriting old settings"""
-    # For executemany operations, traditional placeholder syntax (%s) is required
-    # First, clear any pre-existing column settings for this specific adapt_id
-    script1 = t"""
-DELETE FROM system.adaptation_settings
-WHERE adaptation_id = {adapt_id};"""
-    # Then, insert the new block of column configuration definitions
-    script2 = """
-INSERT INTO system.adaptation_settings (
-    adaptation_id,
-    column_number,
-    sorting,
-    is_visible,
-    size)
-VALUES (%s, %s, %s, %s, %s);"""
-    # Unified context managers guarantee that both statements run in a single atomic transaction
-    with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
-        cur.execute(script1)
-        cur.executemany(script2, columns)
+# ---------------------------------------------------------------------------
+# export, import and clear
+
+def _kinds(adapt_types: list[str]) -> list[str]:
+    "The ui_customization kinds of the adaptation types"
+    return [_kind(t) for t in adapt_types]
+
+
+def export_adaptations(adapt_types: list[str]) -> str:
+    """The shared adaptations of the given types as the text of a JSON file
+
+    The defaults of the users are not exported. A report is named by print method,
+    code and localization, since its id changes from a database to another."""
+    kinds = _kinds(adapt_types)
+    script = t"""
+SELECT c.kind, c.class_name, c.description, c.is_default, c.sorting, c.system, c.data,
+    r.print_method, r.report_code, r.l10n
+FROM system.ui_customization c
+LEFT JOIN system.report r ON r.report_id = c.report_id
+WHERE c.client = {CLIENT}
+    AND c.kind = ANY({kinds})
+    AND c.app_user_code IS NULL
+ORDER BY c.kind, c.class_name, c.sorting, c.description;"""
+    with _cursor() as cur:
+        rows = cur.execute(script).fetchall()
+    customizations = []
+    for row in rows:
+        item = dict(zip(FIELDS, row[:len(FIELDS)]))
+        if item['kind'] == 'report':
+            item['report'] = {'print_method': row[7], 'report_code': row[8], 'l10n': row[9]}
+        customizations.append(item)
+    return json.dumps({'application': 'pySagra', 'client': CLIENT, 'version': FILE_VERSION,
+                       'customizations': customizations}, indent=4, ensure_ascii=False)
+
+
+def _legacy(adaptations: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    "The adaptations of an old .psa file as customizations of the export file"
+    kinds = {'I': 'item_view', 'S': 'sort_filter', 'R': 'report'}
+    customizations = []
+    for a in adaptations:
+        settings = a.get('settings', [])
+        def of(t: str) -> list[dict[str, Any]]:
+            return sorted((s for s in settings if s.get('element_type') == t),
+                          key=lambda s: s.get('layout_row') or 0)
+        kind = kinds[a['type']]
+        if kind == 'item_view':
+            data: dict[str, Any] = {'columns': [
+                [s['column_number'], s['sorting'], s['is_visible'], s['size']]
+                for s in sorted(settings, key=lambda s: s.get('column_number') or 0)
+                if s.get('element_type') is None]}
+        else:
+            data = {'filters': [[s['layout_row'], s['field_name'], s['negate_state'],
+                                 s['operator_sql'], s['widget_value']] for s in of('F')]}
+            if kind == 'sort_filter':
+                data['sorting'] = [[s['layout_row'], s['field_name'], s['operator_sql']] for s in of('S')]
+                data['limit'] = a.get('row_count_limit')
+            else:
+                data['parameters'] = [[s['layout_row'], s['field_name'], s['widget_value']] for s in of('P')]
+        item = {'kind': kind, 'class_name': a['class'], 'description': a['description'],
+                'is_default': bool(a.get('is_default_for_class')),
+                'sorting': a.get('class_sorting') or 0,
+                'system': bool(a.get('is_system_object')), 'data': data}
+        if kind == 'report':
+            item['report_id'] = a.get('report_id')
+        customizations.append(item)
+    return customizations
+
+
+def import_adaptations(text: str, adapt_types: list[str]) -> int:
+    """Import the adaptations of the given types from the text of an export file
+
+    An adaptation with the same class and description is replaced. Also the
+    old .psa files are accepted. Everything is imported in one transaction:
+    a report not found stops the import. Returns the adaptations imported."""
+    try:
+        content = json.loads(text)
+    except ValueError as er:
+        raise AdaptationFileError(str(er)) from er
+    if isinstance(content, list):  # old .psa file
+        try:
+            customizations = _legacy(content)
+        except (KeyError, TypeError) as er:
+            raise AdaptationFileError(f'Invalid adaptation: {er}') from er
+    elif (isinstance(content, dict) and content.get('client') == CLIENT
+          and isinstance(content.get('customizations'), list)):
+        if content.get('version', 0) > FILE_VERSION:
+            raise AdaptationFileError(f"File version {content.get('version')} not supported")
+        customizations = content['customizations']
+    else:
+        raise AdaptationFileError('Not an adaptation file of this application')
+    kinds = _kinds(adapt_types)
+    count = 0
+    with _cursor() as cur:
+        for item in customizations:
+            if not isinstance(item, dict) or any(f not in item for f in FIELDS):
+                raise AdaptationFileError(f'Invalid adaptation: {item}')
+            if item['kind'] not in kinds:
+                continue
+            report_id = None
+            if item['kind'] == 'report':
+                if 'report' in item:
+                    r = item['report']
+                    row = cur.execute(t"""
+SELECT report_id FROM system.report
+WHERE print_method = {r['print_method']} AND report_code = {r['report_code']} AND l10n = {r['l10n']};""").fetchone()
+                    name = f"{r['print_method']} {r['report_code']} {r['l10n']}"
+                else:  # old file: the id of the database it came from
+                    row = cur.execute(t"SELECT report_id FROM system.report WHERE report_id = {item.get('report_id')};").fetchone()
+                    name = str(item.get('report_id'))
+                if row is None:
+                    raise AdaptationFileError(f"Report {name} of '{item['description']}' not found")
+                report_id = row[0]
+            cid = cur.execute(t"""
+INSERT INTO system.ui_customization
+    (client, kind, class_name, description, is_default, sorting, system, data, report_id)
+VALUES ({CLIENT}, {item['kind']}, {item['class_name']}, {item['description']},
+    {bool(item['is_default'])}, {int(item['sorting'] or 0)}, {bool(item['system'])},
+    {Jsonb(item['data'])}, {report_id})
+ON CONFLICT (client, kind, class_name, description, coalesce(app_user_code, ''))
+DO UPDATE SET is_default = EXCLUDED.is_default, sorting = EXCLUDED.sorting,
+    system = EXCLUDED.system, data = EXCLUDED.data, report_id = EXCLUDED.report_id
+RETURNING id;""").fetchone()[0]
+            if item['is_default']:  # only one default for each class
+                cur.execute(t"""
+UPDATE system.ui_customization SET is_default = false
+WHERE client = {CLIENT} AND kind = {item['kind']} AND class_name = {item['class_name']}
+    AND app_user_code IS NULL AND id <> {cid} AND is_default;""")
+            count += 1
+    return count
+
+
+def clear_adaptations(adapt_types: list[str]) -> None:
+    """Delete the adaptations of the given types but the system ones; their user defaults go with them"""
+    kinds = _kinds(adapt_types)
+    with _cursor() as cur:
+        cur.execute(t"""
+DELETE FROM system.ui_customization
+WHERE client = {CLIENT}
+    AND kind = ANY({kinds})
+    AND NOT system;""")

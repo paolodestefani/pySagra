@@ -15,13 +15,17 @@
     </ul>
     <p>to include in the following operations:</p>
     <ul>
-      <li><i>Export</i>: saves the customizations of the chosen type into a folder; an existing file is overwritten only
-      after confirmation</li>
-      <li><i>Import</i>: loads the customizations from a file. The import is done all together: if it fails, nothing
-      is loaded</li>
-      <li><i>Delete</i>: deletes, after confirmation, all the customizations of the chosen type in the current database</li>
+      <li><i>Export</i>: saves the customizations of the chosen types into one file; an existing file is overwritten only
+      after confirmation. The defaults of the single users are not exported</li>
+      <li><i>Import</i>: loads the customizations of the chosen types from a file; a customization with the same class and
+      description is replaced. The import is done all together: if it fails, for example for a report that is not in the
+      database, nothing is loaded</li>
+      <li><i>Delete</i>: deletes, after confirmation, the customizations of the chosen types in the current database, with the
+      defaults of the users; the system ones are kept</li>
     </ul>
-    <p>The files written and read have the psa extension and are json files with all the parameters of the customizations.</p>
+    <p>The files have the json extension and contain all the parameters of the customizations; the reports are named by print
+    method, code and localization, so a file is good for any database. Also the psa files of the previous versions can be
+    imported.</p>
     <br/>
     <table cellpadding="5">
     <tr>

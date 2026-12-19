@@ -123,15 +123,17 @@ ORDER BY r.print_method, v.i, r.report_code, r.l10n;"""
 def report_class_adapt_list(class_code: str, l10n: str='en_US') -> list:
     "Return id and description of all the report customizations for the input class"
     script = t"""
-SELECT 
-    ra.adaptation_id, 
+SELECT
+    ra.id,
     ra.description
-FROM system.adaptation ra
+FROM system.ui_customization ra
 JOIN system.report r ON ra.report_id = r.report_id
-WHERE 
-        r.report_class = {class_code}
+WHERE
+        ra.kind = 'report'
+    AND ra.app_user_code IS NULL
+    AND r.report_class = {class_code}
     AND r.l10n = {l10n}
-ORDER BY ra.class_sorting;"""
+ORDER BY ra.sorting, ra.description;"""
     # Unified context managers in the recommended evaluation order
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
@@ -233,8 +235,8 @@ SELECT
     r.description,
     r.l10n
 FROM system.report r
-JOIN system.adaptation ra ON r.report_id = ra.report_id AND ra.type = 'R'
-WHERE ra.adaptation_id = {adapt_id};"""
+JOIN system.ui_customization ra ON r.report_id = ra.report_id AND ra.kind = 'report'
+WHERE ra.id = {adapt_id};"""
     # Unified context managers in the recommended evaluation order
     with db_exception_context(logger), appconn.transaction(), appconn.cursor() as cur:
         cur.execute(script)
