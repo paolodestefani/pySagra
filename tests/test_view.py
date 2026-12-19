@@ -147,7 +147,10 @@ class ExportTest(ViewTestCase):
              mock.patch.object(View.QMessageBox, 'question', lambda *a: QMessageBox.StandardButton.No):
             self.view().exportView()
         self.settings = settings
-        with open(file_name, encoding='utf-8') as f:
+        with open(file_name, 'rb') as f:
+            self.bom = f.read(3) == b'\xef\xbb\xbf'
+        # the file starts with the BOM, for Excel: utf-8-sig skips it
+        with open(file_name, encoding='utf-8-sig') as f:
             return list(csv.reader(f, delimiter=';'))
 
     def test_values_with_the_user_locale(self) -> None:
@@ -157,6 +160,10 @@ class ExportTest(ViewTestCase):
         self.assertEqual(rows[2][:4], ['2', 'O', '3,00', '2,25'])
         self.assertEqual(rows[1][4], QLocale('it').toString(QTime(12, 30), QLocale.FormatType.ShortFormat))
         self.assertEqual(rows[2][4:], ['', ''])
+
+    def test_utf8_with_bom(self) -> None:
+        self.export('it')
+        self.assertTrue(self.bom)
 
     def test_english_locale(self) -> None:
         rows = self.export('en')
