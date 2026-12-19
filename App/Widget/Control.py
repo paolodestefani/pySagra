@@ -275,7 +275,9 @@ class DateEdit(QLineEdit):
     def setDate(self, date: QDate|None) -> None:
         "Set date in the line edit"
         if date:
-            self.setText(date.toString(QLocale.system().toString(date, QLocale.FormatType.ShortFormat)))
+            # the same layout as the input mask, whatever the locale: the formatted date
+            # is not a format (its digits would be copied as they are)
+            self.setText(date.toString('dd/MM/yyyy'))
         else:
             self.setText("")
 
