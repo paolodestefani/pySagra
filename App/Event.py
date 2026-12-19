@@ -125,8 +125,9 @@ class EventForm(FormIndexManager):
         self.mapper.addMapping(self.ui.lineEditDescription, evn.DESCRIPTION)
         self.mapper.addMapping(self.ui.dateTimeEditStart, evn.DATE_START)
         self.mapper.addMapping(self.ui.dateTimeEditEnd, evn.DATE_END)
-        self.ui.comboBoxPriceList.setFunction(price_list_lookup)
+        # nullable before the function: setFunction fills the list at once
         self.ui.comboBoxPriceList.setNullable(True)
+        self.ui.comboBoxPriceList.setFunction(price_list_lookup)
         self.mapper.addMapping(self.ui.comboBoxPriceList, evn.PRICELIST)
         self.mapper.addMapping(self.ui.labelEventImage, evn.IMAGE)
         # messages for the user on save and delete errors, by constraint name
