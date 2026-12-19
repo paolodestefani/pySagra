@@ -115,10 +115,11 @@ class PreferencesDialog(QDialog):
         self.ui.comboBoxTheme.setCurrentText(theme)
         self.ui.comboBoxColorScheme.modelDataStr = color or 'S'
         self.ui.comboBoxIcons.modelDataStr = icon or 'oxygen'
+        # Null ffamily = default (the form starts with the check box checked)
         if ffamily:
             self.ui.comboBoxFontFamily.setCurrentFont(QFont(ffamily))
-        else:
-            self.ui.checkBoxDefaultFont.setChecked(True) # Null ffamily = default
+        self.ui.checkBoxDefaultFont.setChecked(not ffamily)
+        self.ui.comboBoxFontFamily.setDisabled(not ffamily)
         self.ui.spinBoxFontSize.setValue(fsize or QFont().pointSize())
         self.ui.comboBoxToolButtonStyle.modelDataStr = tbstyle or 'I'
         self.ui.comboBoxTabPosition.modelDataStr = tabposition or 'N'
