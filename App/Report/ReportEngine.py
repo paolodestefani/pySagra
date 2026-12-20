@@ -380,9 +380,6 @@ class BaseRenderer():
         self.color = paramdict.get("color", options['color'])
         self.opacity = float(paramdict.get("opacity", options['opacity']))
         self.aspectRatio = AspectRatio[paramdict.get("aspectRatio", options['aspectRatio'])]
-        # macOS dark mode and color scheme conflicts workaround
-        if self.color in ('black', '#000000'):
-            self.color = '???' # an invalid color that Qt interpret as black on any platforms
         self.canGrow = paramdict.get("canGrow", "False") == 'True'
         self.quantityDecimals = int(paramdict.get("quantityDecimals", options['quantityDecimals']))
         self.priceDecimals = int(paramdict.get("priceDecimals", options['priceDecimals']))
@@ -1591,7 +1588,13 @@ class Report():
         for pn, page in enumerate(self.pages, 1):
             if fromPage <= pn <= toPage:
                 painter.save()
-                page.play(painter) 
+                # a QPicture records only the changes from the initial state of its painter
+                # (black pen, no brush): a black pen is not recorded, so the replay starts
+                # from the same state, or the text takes the pen of the target device
+                # (white in the macOS dark mode preview)
+                painter.setPen(QPen(Qt.GlobalColor.black))
+                painter.setBrush(Qt.BrushStyle.NoBrush)
+                page.play(painter)
                 painter.restore()
                 if pn != toPage:
                     paintDevice.newPage() # type: ignore
