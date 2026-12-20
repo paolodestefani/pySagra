@@ -667,7 +667,6 @@ class PrintDialog(QDialog):
         self.ui.lineEditDirectory.setText(st.value("PrintDialog/PDFDirectory", QDir().currentPath()))
         self.ui.checkBoxOpenPDF.setChecked(st.value("PrintDialog/PDFOpenFileAfterCreate", 'false') == 'true')
         self.ui.comboBoxPDFVersion.setCurrentIndex(st.value("PrintDialog/PDFVersion", 1, type=int))
-        self.ui.spinBoxResolution.setValue(st.value("PrintDialog/PDFResolution", 100, type=int))
         # set report list
         self.report: Report | ReportEscpos | None = None # report object instantiated in setReport()
         self.ui.comboBoxReportList.blockSignals(True)
@@ -1148,8 +1147,9 @@ class PrintDialog(QDialog):
         pdf_version = self.ui.comboBoxPDFVersion.currentData()
         if pdf_version is not None:
             paintDevice.setPdfVersion(pdf_version)
-        # set the resolution based on the value in the spin box
-        paintDevice.setResolution(self.ui.spinBoxResolution.value())
+        # only the unit of the coordinates: the content is vector and Report.print() scales the pages
+        # to the device, so any resolution gives the same file; a high one keeps the rounding negligible
+        paintDevice.setResolution(1200)
         # render the report to the PDF writer
         with gui_exception_context(self, _tr('ReportDialog', 'Print PDF')) as outcome:
             self.report.print(paintDevice)
@@ -1190,7 +1190,6 @@ class PrintDialog(QDialog):
         st.setValue("PrintDialog/PDFDirectory", self.ui.lineEditDirectory.text())
         st.setValue("PrintDialog/PDFOpenFileAfterCreate", self.ui.checkBoxOpenPDF.isChecked())
         st.setValue("PrintDialog/PDFVersion", self.ui.comboBoxPDFVersion.currentIndex())
-        st.setValue("PrintDialog/PDFResolution", self.ui.spinBoxResolution.value())
         super().done(r)
 
 

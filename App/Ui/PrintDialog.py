@@ -250,24 +250,6 @@ class Ui_PrintDialog(object):
 
         self.horizontalLayout_2.addWidget(self.comboBoxPDFVersion)
 
-        self.label_5 = QLabel(self.groupBoxPDFExport)
-        self.label_5.setObjectName(u"label_5")
-
-        self.horizontalLayout_2.addWidget(self.label_5)
-
-        self.spinBoxResolution = QSpinBox(self.groupBoxPDFExport)
-        self.spinBoxResolution.setObjectName(u"spinBoxResolution")
-        self.spinBoxResolution.setMinimum(20)
-        self.spinBoxResolution.setMaximum(300)
-        self.spinBoxResolution.setValue(96)
-
-        self.horizontalLayout_2.addWidget(self.spinBoxResolution)
-
-        self.label_9 = QLabel(self.groupBoxPDFExport)
-        self.label_9.setObjectName(u"label_9")
-
-        self.horizontalLayout_2.addWidget(self.label_9)
-
 
         self.verticalLayout_13.addLayout(self.horizontalLayout_2)
 
@@ -460,8 +442,7 @@ class Ui_PrintDialog(object):
         QWidget.setTabOrder(self.pushButtonSelectDirectory, self.lineEditFileName)
         QWidget.setTabOrder(self.lineEditFileName, self.checkBoxOpenPDF)
         QWidget.setTabOrder(self.checkBoxOpenPDF, self.comboBoxPDFVersion)
-        QWidget.setTabOrder(self.comboBoxPDFVersion, self.spinBoxResolution)
-        QWidget.setTabOrder(self.spinBoxResolution, self.scrollAreaCustomize)
+        QWidget.setTabOrder(self.comboBoxPDFVersion, self.scrollAreaCustomize)
         QWidget.setTabOrder(self.scrollAreaCustomize, self.pushButtonUpdate)
         QWidget.setTabOrder(self.pushButtonUpdate, self.pushButtonDelete)
         QWidget.setTabOrder(self.pushButtonDelete, self.pushButtonClassDefault)
@@ -511,8 +492,6 @@ class Ui_PrintDialog(object):
         self.label_8.setText(QCoreApplication.translate("PrintDialog", u".pdf", None))
         self.checkBoxOpenPDF.setText(QCoreApplication.translate("PrintDialog", u"Open PDF file after creation", None))
         self.label_4.setText(QCoreApplication.translate("PrintDialog", u"PDF version", None))
-        self.label_5.setText(QCoreApplication.translate("PrintDialog", u"Resolution", None))
-        self.label_9.setText(QCoreApplication.translate("PrintDialog", u"dpi", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tabPintOptions), QCoreApplication.translate("PrintDialog", u"Options", None))
         self.groupBoxCurrent.setTitle(QCoreApplication.translate("PrintDialog", u"Current customization", None))
         self.pushButtonUpdate.setText(QCoreApplication.translate("PrintDialog", u"Update", None))
