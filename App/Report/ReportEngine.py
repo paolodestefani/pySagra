@@ -66,7 +66,6 @@ from typing import Any
 from contextlib import contextmanager
 
 # PySide6
-from PySide6.QtCore import QOperatingSystemVersion
 from PySide6.QtCore import QLocale
 from PySide6.QtCore import Qt
 from PySide6.QtCore import QByteArray
@@ -269,6 +268,25 @@ BrushStyle = {'NoBrush':            Qt.BrushStyle.NoBrush, # default
 AspectRatio = {'IgnoreAspectRatio':             Qt.AspectRatioMode.IgnoreAspectRatio,
                'KeepAspectRatio':               Qt.AspectRatioMode.KeepAspectRatio, # default
                'KeepAspectRatioByExpanding':    Qt.AspectRatioMode.KeepAspectRatioByExpanding}
+
+def image_rect(image: QImage, target: QRectF, mode: Qt.AspectRatioMode,
+               align: Qt.AlignmentFlag = Qt.AlignmentFlag.AlignCenter) -> QRectF:
+    "Rectangle where to draw the image inside target, as the aspect ratio mode says"
+    size = QSizeF(image.size()).scaled(target.size(), mode)
+    if align & Qt.AlignmentFlag.AlignLeft:
+        x = target.left()
+    elif align & Qt.AlignmentFlag.AlignRight:
+        x = target.right() - size.width()
+    else:
+        x = target.left() + (target.width() - size.width()) / 2
+    if align & Qt.AlignmentFlag.AlignTop:
+        y = target.top()
+    elif align & Qt.AlignmentFlag.AlignBottom:
+        y = target.bottom() - size.height()
+    else:
+        y = target.top() + (target.height() - size.height()) / 2
+    return QRectF(x, y, size.width(), size.height())
+
 
 # Default global options
 
@@ -546,12 +564,11 @@ class BaseRenderer():
         
         if isinstance(self.value, QImage):
             if not self.value.isNull(): # avoid null images
-                img = self.value.scaled(int(target_rect.width()),
-                                        int(target_rect.height()),
-                                        self.aspectRatio,
-                                        Qt.TransformationMode.SmoothTransformation)
+                # the original image, scaled by the painter at the device resolution
                 painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-                painter.drawImage(target_rect, img)
+                painter.setClipRect(target_rect, Qt.ClipOperation.IntersectClip)  # KeepAspectRatioByExpanding
+                painter.drawImage(image_rect(self.value, target_rect, self.aspectRatio, self.textAlign),
+                                  self.value)
         elif self.isBarcode():
             self.renderBarcode(painter, target_rect)
         else:
@@ -592,14 +609,8 @@ class Field(BaseRenderer):
             if image.isNull():
                 self.value = QImage() # null image
                 return
-            # scale image if necessary
-            if image.width != int(self.width) or image.height() != int(self.height):
-                self.value = image.scaled(int(self.width),
-                                          int(self.height),
-                                          self.aspectRatio,
-                                          Qt.TransformationMode.SmoothTransformation)
-            else:
-                self.value = image
+            # kept at its own resolution: render() scales it in the field rectangle
+            self.value = image
         else:
             self.value = value
 
@@ -924,10 +935,8 @@ class Image():
             image.loadFromData(QByteArray.fromBase64(bytearray(text.encode('utf-8')))) # Image in base64 encoding
         if self.fromResource:
             image.load(f":/{self.fromResource}")  # from resource
-        if not image.isNull():
-            self.image = image.scaled(int(self.width), int(self.height), self.aspectRatio, Qt.TransformationMode.SmoothTransformation)
-        else:
-            self.image = QImage()
+        # kept at its own resolution: render() scales it in the image rectangle
+        self.image = image
         raw_param = paramdict.get("isVisibleParameter", "").strip()
         if raw_param:
             # it recognizes "not" only if it is a standalone word at the beginning
@@ -953,12 +962,11 @@ class Image():
         painter.save()
         painter.setOpacity(self.opacity)
         # draw
-        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        painter.drawImage(QRectF(self.left,
-                                 self.top,
-                                 self.width,
-                                 self.height),
-                          self.image)
+        if not self.image.isNull():
+            target = QRectF(self.left, self.top, self.width, self.height)
+            painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+            painter.setClipRect(target, Qt.ClipOperation.IntersectClip)  # KeepAspectRatioByExpanding
+            painter.drawImage(image_rect(self.image, target, self.aspectRatio), self.image)
         painter.restore()
 
 
@@ -1545,12 +1553,6 @@ class Report():
         elif isinstance(paintDevice, QPdfWriter ): # for PDFWriter
             paintDevice.setTitle(self.options['documentName']) #type: ignore
             
-        dpr = QGuiApplication.primaryScreen().devicePixelRatio()
-        
-        # On macOS, `devicePixelRatio` is already handled natively by Qt, so there is no need to scale the painter.
-        if QOperatingSystemVersion.currentType() == QOperatingSystemVersion.OSType.MacOS:
-            dpr = 1.0 
-            
         paintDevice.setPageLayout(self.pageLayout) # type: ignore
         
         # Dynamically chooses the correct logical area set upstream in the report: 
@@ -1560,12 +1562,17 @@ class Report():
         
         painter = QPainter(paintDevice)
         
-        scale_x = paintDevice.width() / rect.width() / dpr
+        # the pages were recorded at the logical dpi of the QPicture (the screen one,
+        # 72 on macOS, 96 on Windows): compensate it with the dpi of the target device,
+        # so the result is the same at any resolution and on any platform
+        picture_dpi = self.pages[0].logicalDpiX() if self.pages else paintDevice.logicalDpiX()
+        dpi_factor = picture_dpi / paintDevice.logicalDpiX()
+        scale_x = paintDevice.width() / rect.width() * dpi_factor
         
         if isinstance(paintDevice, QPrinter) and self.options['pageLayoutMode'] == 'Standard':
             scale_y = scale_x
         else:
-            scale_y = paintDevice.height() / rect.height() / dpr
+            scale_y = paintDevice.height() / rect.height() * dpi_factor
     
         painter.scale(scale_x, scale_y)
         
