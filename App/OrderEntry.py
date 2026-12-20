@@ -388,13 +388,7 @@ class BaseOrderDialog(QDialog):
             self.ui.pushButtonTablesSwitch.setDisabled(True)
             self.ui.lineEditCustomerName.setFocus()
             self._showPage(vw.ORDER)
-            depta = department_takeaway_list()
-            for i in range(self.ui.tabWidgetList.count()):
-                if self.ui.tabWidgetList.tabText(i) in depta:
-                    self.ui.tabWidgetList.setTabEnabled(i, True)
-                else:
-                    self.ui.tabWidgetList.setTabEnabled(i, False)
-            self.ui.tabWidgetList.setCurrentIndex(0)
+            self.enableTakeawayDepartments()
         else: # = table
             self.ui.lineEditTable.setEnabled(True)
             self.ui.spinBoxCovers.setEnabled(True)
@@ -403,6 +397,18 @@ class BaseOrderDialog(QDialog):
                 self._showPage(vw.TABLES)
             for i in range(self.ui.tabWidgetList.count()):
                 self.ui.tabWidgetList.setTabEnabled(i, True)
+
+    def enableTakeawayDepartments(self) -> None:
+        """Only the departments valid for takeaway are enabled: if the one shown is not,
+        show the first enabled one, a disabled tab would show its items disabled"""
+        takeaway = department_takeaway_list()
+        tabs = self.ui.tabWidgetList
+        for i in range(tabs.count()):
+            tabs.setTabEnabled(i, tabs.tabText(i) in takeaway)
+        if not tabs.isTabEnabled(tabs.currentIndex()):
+            enabled = [i for i in range(tabs.count()) if tabs.isTabEnabled(i)]
+            if enabled:
+                tabs.setCurrentIndex(enabled[0])
 
     def resetAdvice(self) -> None:
         "Reset dialog advice from idle timer"
@@ -658,10 +664,7 @@ class BaseOrderDialog(QDialog):
         self.ui.bgi.buttonClicked.connect(self.buttonClicked)
         # enable or disable tabs selectively for takeaway mode constraints
         if self.ui.radioButtonTakeAway.isChecked():
-            takeaway_depts = department_takeaway_list()
-            for i in range(self.ui.tabWidgetList.count()):
-                is_takeaway_valid = self.ui.tabWidgetList.tabText(i) in takeaway_depts
-                self.ui.tabWidgetList.widget(i).setEnabled(is_takeaway_valid)
+            self.enableTakeawayDepartments()
         # clear specific notes and reset operational icons
         self.ui.depnote.clear()
         for button in self.ui.bgnotes.buttons():
