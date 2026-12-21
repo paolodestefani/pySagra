@@ -17,8 +17,10 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QAbstractButton, QApplication, QDialog, QDialogButtonBox,
     QHBoxLayout, QLabel, QLineEdit, QSizePolicy,
-    QSlider, QSpacerItem, QTextBrowser, QToolButton,
-    QVBoxLayout, QWidget)
+    QSlider, QSpacerItem, QToolButton, QVBoxLayout,
+    QWidget)
+
+from App.Widget.Control import HelpBrowser
 import resources_rc
 
 class Ui_HelpDialog(object):
@@ -105,7 +107,7 @@ class Ui_HelpDialog(object):
 
         self.verticalLayout.addLayout(self.horizontalLayout)
 
-        self.textBrowserContent = QTextBrowser(HelpDialog)
+        self.textBrowserContent = HelpBrowser(HelpDialog)
         self.textBrowserContent.setObjectName(u"textBrowserContent")
         self.textBrowserContent.setOpenExternalLinks(True)
 

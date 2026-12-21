@@ -43,6 +43,7 @@ from PySide6.QtCore import QLocale
 from PySide6.QtCore import QDate
 from PySide6.QtCore import QDateTime
 from PySide6.QtCore import QSize
+from PySide6.QtCore import QUrl
 from PySide6.QtCore import QModelIndex
 from PySide6.QtCore import QPersistentModelIndex
 from PySide6.QtCore import QEvent
@@ -56,6 +57,8 @@ from PySide6.QtGui import QWheelEvent
 from PySide6.QtGui import QResizeEvent
 from PySide6.QtGui import QBrush
 from PySide6.QtGui import QPixmap
+from PySide6.QtGui import QImage
+from PySide6.QtGui import QTextDocument
 from PySide6.QtGui import QIcon
 from PySide6.QtGui import QColor
 from PySide6.QtGui import QColorConstants
@@ -70,6 +73,7 @@ from PySide6.QtWidgets import QApplication
 from PySide6.QtWidgets import QStyledItemDelegate
 from PySide6.QtWidgets import QStyleOptionViewItem
 from PySide6.QtWidgets import QLabel
+from PySide6.QtWidgets import QTextBrowser
 from PySide6.QtWidgets import QCheckBox
 from PySide6.QtWidgets import QComboBox
 from PySide6.QtWidgets import QSpinBox
@@ -132,6 +136,37 @@ class LabelImage(QLabel):
         self.setText(_tr("Controls", "NO IMAGE"))
         self.imageChanged.emit()
         
+
+class HelpBrowser(QTextBrowser):
+    """Text browser with smooth images on scaled screens
+
+    With a display scaling (125%, 150%, Retina...) QTextBrowser enlarges the images
+    without interpolation, repeating pixels: here they are enlarged smoothly when loaded,
+    keeping the same size on the page"""
+
+    def loadResource(self, type: int, name: QUrl) -> Any:
+        "Return the images already scaled to the pixels of the screen"
+        ratio = self.devicePixelRatioF()
+        if type == QTextDocument.ResourceType.ImageResource.value and ratio != 1:
+            image = QImage(self.source().resolved(name).toLocalFile())
+            if not image.isNull():
+                image = image.scaled(round(image.width() * ratio),
+                                     round(image.height() * ratio),
+                                     Qt.AspectRatioMode.IgnoreAspectRatio,
+                                     Qt.TransformationMode.SmoothTransformation)
+                image.setDevicePixelRatio(ratio)
+                return image
+        return super().loadResource(type, name)
+
+    def event(self, event: QEvent) -> bool:
+        "Reload the page, in the same position, on a screen with a different scaling"
+        result = super().event(event)
+        if event.type() == QEvent.Type.DevicePixelRatioChange and not self.source().isEmpty():
+            position = self.verticalScrollBar().value()
+            self.reload()
+            self.verticalScrollBar().setValue(position)
+        return result
+
 
 class SpinBoxDecimal(QDoubleSpinBox):
     "Custom doublespinbox for show decimal values with None option"
